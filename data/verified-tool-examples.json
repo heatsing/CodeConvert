@@ -1136,5 +1136,71 @@
       "input": "unchanged\nold line\n---\nunchanged\nnew line",
       "output": "  unchanged\n- old line\n+ new line"
     }
+  ],
+  "minify-json": [
+    {
+      "title": "Compact nested JSON",
+      "description": "Keep string spaces and numeric tokens while removing formatting whitespace.",
+      "input": "{ \"id\": 9007199254740993, \"text\": \"two words\" }",
+      "output": "{\"id\":9007199254740993,\"text\":\"two words\"}"
+    }
+  ],
+  "text-to-hex": [
+    {
+      "title": "UTF-8 bytes",
+      "description": "Represent multilingual text and emoji as hexadecimal bytes.",
+      "input": "Hi 中文 😀",
+      "output": "486920e4b8ade6968720f09f9880"
+    }
+  ],
+  "text-to-binary": [
+    {
+      "title": "UTF-8 binary",
+      "description": "Represent each byte as eight binary digits.",
+      "input": "Hi 😀",
+      "output": "01001000 01101001 00100000 11110000 10011111 10011000 10000000"
+    }
+  ],
+  "html-beautifier": [
+    {
+      "title": "Nested tags",
+      "description": "Markup is formatted without rendering or executing it.",
+      "input": "<section><h1>Hello</h1><p>你好 😀</p></section>",
+      "output": "<section>\n  <h1>Hello</h1>\n  <p>你好 😀</p>\n</section>\n"
+    },
+    {
+      "title": "Attribute value",
+      "description": "An ampersand entity in an attribute remains part of the markup.",
+      "input": "<a href=\"/?a=1&amp;b=2\">Open</a>",
+      "output": "<a href=\"/?a=1&amp;b=2\">Open</a>\n"
+    }
+  ],
+  "xml-beautifier": [
+    {
+      "title": "Nested elements",
+      "description": "Add indentation to nested elements.",
+      "input": "<catalog><item id=\"1\"><name>Ada</name></item></catalog>",
+      "output": "<catalog>\n  <item id=\"1\">\n    <name>Ada</name>\n  </item>\n</catalog>"
+    },
+    {
+      "title": "Mixed content",
+      "description": "Preserve spacing around an inline element.",
+      "input": "<p>Hello <b>world</b> today</p>",
+      "output": "<p>Hello <b>world</b> today</p>"
+    }
+  ],
+  "javascript-beautifier": [
+    {
+      "title": "URL and comment-like string",
+      "description": "The URL and comment-like characters inside the string remain literal text.",
+      "input": "const data={url:\"https://example.com/a//b\",text:\"/* literal */\"};",
+      "output": "const data = { url: \"https://example.com/a//b\", text: \"/* literal */\" };\n"
+    },
+    {
+      "title": "Array and function",
+      "description": "The source is parsed and formatted without executing the function.",
+      "input": "function double(values){return values.map(value=>value*2)}",
+      "output": "function double(values) {\n  return values.map((value) => value * 2);\n}\n"
+    }
   ]
 }

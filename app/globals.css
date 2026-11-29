@@ -234,3 +234,16 @@ input {
 iframe#nl-badge-frame[title="Powered by Netlify"] {
   display: none !important;
 }
+
+@font-face {
+  font-family: "CodeConvert Hieroglyphs";
+  src: url("/fonts/hieroglyphs.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+1308B, U+130A7, U+130C0, U+130ED, U+1313F, U+13153, U+13171, U+13191, U+13193, U+131CB, U+131CC, U+1320E, U+13216, U+13254, U+13283, U+132AA, U+132F4, U+133A1, U+133BC, U+133CF;
+}
+
+.hieroglyph-output {
+  font-family: "CodeConvert Hieroglyphs", system-ui, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.75;
+}

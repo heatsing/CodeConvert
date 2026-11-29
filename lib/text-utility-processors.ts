@@ -131,6 +131,7 @@ export async function asciiArt(value: string) {
 const glyphs = Array.from("𓄿𓃀𓎡𓂧𓇋𓆑𓎼𓉔𓇋𓆓𓎡𓃭𓅓𓈖𓅱𓊪𓈎𓂋𓋴𓏏𓅱𓆑𓅱𓎡𓇌𓊃");
 
 export function hieroglyphicText(value: string) {
+  if (!/[a-z]/i.test(value)) throw new Error("Enter at least one English letter (A–Z).");
   return value.replace(/[a-z]/gi, (letter) => glyphs[letter.toLowerCase().charCodeAt(0) - 97]);
 }
 

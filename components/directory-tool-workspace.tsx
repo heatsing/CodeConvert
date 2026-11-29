@@ -732,9 +732,9 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name === "caesar cipher decoder") return caesarDecode(value);
   if (name === "url encode and decode") return urlCodec(value, mode);
   if (name === "utf-8 encoder/decoder") return utf8Codec(value, mode);
-  if (name === "xml formatter") return formatXml(value);
+  if (name === "xml formatter" || name === "xml beautifier") return formatXml(value);
   if (name === "html formatter" && mode === "minify") return minifyHtml(value);
-  if (name === "json formatter" && mode === "minify") return minifyJson(value);
+  if (name === "minify json" || (name === "json formatter" && mode === "minify")) return minifyJson(value);
   if (name === "md5 hash generator") return md5Hash(value);
   if (name === "json to yaml") return jsonToYaml(value);
   const unavailable = unavailableToolReason(name);
@@ -1091,6 +1091,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
     "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
     "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks.",
+    "hieroglyphics-translator": "Enter English letters (A–Z). Spaces, numbers, and punctuation are kept.",
     "compare-two-lists": "Paste one item per line and separate the two lists with --- on its own line.",
     "text-compare": "Separate the two versions with --- on its own line.",
     "apa-citation-generator": "Use five lines: author, date, page title, website, and URL. Leave an unknown field blank.",
@@ -1309,8 +1310,8 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                   aria-label={t("online.output")}
                   value={output}
                   readOnly
-                  placeholder={`Type or paste text to ${tool.name.toLowerCase()}...`}
-                  className="min-h-[420px] w-full resize-y bg-white p-4 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-500"
+                  placeholder={t("online.outputPlaceholder")}
+                  className={`min-h-[420px] w-full resize-y bg-white p-4 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-500 ${slug === "hieroglyphics-translator" ? "hieroglyph-output" : ""}`}
                   spellCheck={false}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t-8 border-slate-300 bg-white px-4 py-3">
