@@ -1,0 +1,57 @@
+{
+  "slug": "morse-code-decoder",
+  "title": "Morse Code Decoder",
+  "h1": "Morse Code Decoder",
+  "description": "Decode Morse code online. Separate letters with spaces and words with a slash.",
+  "intro": "Morse Code Decoder turns dots and dashes into letters and digits. A slash in the input becomes a space between words.",
+  "audience": "Morse code learners and puzzle solvers",
+  "input": "Morse code written with dots, dashes, spaces, and slashes.",
+  "outcome": "Readable letters and digits with spaces between words.",
+  "review": "Check that every letter is separated by a space.",
+  "bestFor": "Reading short Morse code messages.",
+  "steps": [
+    "Paste the Morse code into the input editor.",
+    "Use spaces between letters and a slash between words.",
+    "Select Run Tool to decode the message.",
+    "Copy or download the decoded text."
+  ],
+  "useCases": [
+    "Check a short Morse code practice exercise.",
+    "Decode a message in a puzzle.",
+    "Look up the letter represented by a Morse sequence.",
+    "Read a message containing both letters and digits."
+  ],
+  "tips": [
+    "Use a period for a dot.",
+    "Use a hyphen for a dash.",
+    "Keep each letter's dots and dashes together.",
+    "Separate words with a slash."
+  ],
+  "commonMistakes": [
+    "Joining two letters without a space.",
+    "Using visual dash characters in place of hyphens.",
+    "Omitting a slash between words."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I separate words in Morse Code Decoder?",
+      "answer": "Use a slash. Put a space between the sequences for individual letters."
+    },
+    {
+      "question": "Can Morse Code Decoder read digits?",
+      "answer": "Yes. It recognizes the Morse code sequences for 0 through 9."
+    }
+  ],
+  "relatedTools": [
+    "morse-code-translator",
+    "binary-code-translator"
+  ],
+  "keywords": [
+    "morse code decoder",
+    "decode morse code",
+    "morse code to text"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}

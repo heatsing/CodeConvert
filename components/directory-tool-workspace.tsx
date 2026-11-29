@@ -124,7 +124,7 @@ function sampleFor(tool: DirectoryTool) {
   if (name.includes("base32 decode")) return "JBSWY3DPEBLW64TMMQ";
   if (name.includes("base58 decode")) return "2NEpo7TZRRrLZSi2U";
   if (name.includes("base32 encode") || name.includes("base58 encode")) return "Hello World";
-  if (name.includes("morse decode")) return ".... . .-.. .-.. --- / .-- --- .-. .-.. -..";
+  if (name === "morse code decoder") return ".... . .-.. .-.. --- / .-- --- .-. .-.. -..";
   if (name.includes("morse encode")) return "hello world";
   if (name.includes("jwt decode") || name.includes("jwt verify")) return "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjoiQ29kZVRvb2xzIEFJIn0.sample-signature";
   if (name.includes("json to xml") || name.includes("json to yaml") || name.includes("json to toml") || name.includes("json to ini") || name.includes("json to csv") || name.includes("minify json")) return '{"name":"CodeTools","count":3}';
@@ -836,7 +836,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name.includes("base58 decode")) return base58Decode(value);
   if (name.includes("morse code translator")) return /^[.\-/\s]+$/.test(value) ? morseDecode(value) : morseEncode(value);
   if (name.includes("morse encode")) return morseEncode(value);
-  if (name.includes("morse decode")) return morseDecode(value);
+  if (name === "morse code decoder") return morseDecode(value);
   if (name.includes("quoted printable encode")) {
     return Array.from(value).map((char) => /[A-Za-z0-9 ]/.test(char) ? char : `=${char.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`).join("");
   }

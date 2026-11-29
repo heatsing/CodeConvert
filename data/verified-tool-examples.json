@@ -635,7 +635,7 @@
       "output": "UNVERIFIED: decoding does not verify the signature, issuer, audience, or expiry. Do not use this result to authorize access.\n\nHeader\n{\n  \"alg\": \"HS256\"\n}\n\nPayload\n{\n  \"sub\": \"demo\"\n}\n\nSignature\nsample"
     }
   ],
-  "morse-decode": [
+  "morse-code-decoder": [
     {
       "title": "Morse code words",
       "description": "A slash separates words.",

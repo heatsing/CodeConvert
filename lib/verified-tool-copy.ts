@@ -28,6 +28,7 @@ const descriptions: Record<string, string> = {
   "/base64-encode-and-decode": "converts UTF-8 text to Base64 or decodes Base64 back to text. Choose the mode before running.",
   "/base64-to-json": "decodes Base64 containing JSON and returns readable, formatted JSON.",
   "/base32-decode": "decodes Base32 containing UTF-8 text. Standard padding is optional.",
+  "/morse-code-decoder": "converts dots and dashes to text. Separate letters with spaces and words with a slash.",
   "/base58-decode": "decodes UTF-8 text using the Bitcoin Base58 alphabet.",
   "/jwt-decode": "shows the JSON header and payload of a JWT. The decoded token is unverified.",
   "/utf-8-encoder-decoder": "converts text to hexadecimal UTF-8 bytes or converts those bytes back to text.",

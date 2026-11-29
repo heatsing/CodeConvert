@@ -43,6 +43,7 @@
   "markdown-formatter",
   "markdown-to-html",
   "mdx-formatter",
+  "morse-code-decoder",
   "query-string-parser",
   "regex-explainer",
   "regex-extractor",

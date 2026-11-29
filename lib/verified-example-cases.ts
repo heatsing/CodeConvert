@@ -90,7 +90,7 @@ add(["unicode-decode"], [
 add(["jwt-decode"], [
   sample("Inspect claims", "Read only. A decoded JWT is unverified.", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIn0.sample")
 ], decodeJwt);
-add(["morse-decode"], [
+add(["morse-code-decoder"], [
   sample("Morse code words", "A slash separates words.", "... --- ... / .---- ..---")
 ], morseDecode);
 add(["morse-code-translator"], [

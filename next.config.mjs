@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/morse-decode", destination: "/morse-code-decoder", permanent: true }];
+  },
   async headers() {
     const isDevelopment = process.env.NODE_ENV === "development";
     const contentSecurityPolicy = [

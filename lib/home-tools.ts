@@ -125,7 +125,7 @@ const rawDirectoryTools: DirectoryTool[] = [
   { name: "Base85 Encoder/Decoder", description: "Convert text with Base85", category: "Encode", href: "/tools/code-converter", iconName: "code", accent: "text-purple-700 bg-purple-50" },
   { name: "Base91 Encoder/Decoder", description: "Convert text with Base91", category: "Encode", href: "/tools/code-converter", iconName: "code", accent: "text-pink-700 bg-pink-50" },
   { name: "Morse Encode", description: "Convert text to Morse code", category: "Encode", href: "/tools/code-generator", iconName: "code", accent: "text-slate-700 bg-slate-100" },
-  { name: "Morse Decode", description: "Convert Morse code to text", category: "Decode", href: "/tools/code-explainer", iconName: "message", accent: "text-slate-700 bg-slate-100" },
+  { name: "Morse Code Decoder", description: "Convert Morse code to text", category: "Decode", href: "/tools/code-explainer", iconName: "message", accent: "text-slate-700 bg-slate-100" },
   { name: "Morse Code Translator", description: "Translate Morse code", category: "Convert", href: "/tools/code-converter", iconName: "message", accent: "text-slate-700 bg-slate-100" },
   { name: "Text Compression Tool", description: "Compress or expand text", category: "Encode", href: "/tools/code-converter", iconName: "code", accent: "text-emerald-700 bg-emerald-50" },
   { name: "Gzip Text Compressor", description: "Preview gzip-style compression", category: "Encode", href: "/tools/code-converter", iconName: "code", accent: "text-emerald-700 bg-emerald-50" },
