@@ -904,5 +904,237 @@
       "input": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>",
       "output": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>\n"
     }
+  ],
+  "apa-citation-generator": [
+    {
+      "title": "Website citation",
+      "description": "Website citation.",
+      "input": "Example Organization\n2026, November 29\nA guide to public records\nExample Organization\nhttps://example.com/guide",
+      "output": "Example Organization. (2026, November 29). *A guide to public records*. https://example.com/guide"
+    }
+  ],
+  "ascii-art-generator": [
+    {
+      "title": "ASCII text banner",
+      "description": "ASCII text banner.",
+      "input": "Hi",
+      "output": "  _   _ _ \n | | | (_)\n | |_| | |\n |  _  | |\n |_| |_|_|\n          "
+    }
+  ],
+  "character-remover": [
+    {
+      "title": "Remove selected characters",
+      "description": "Remove selected characters.",
+      "input": "-!\nwell-known!",
+      "output": "wellknown"
+    }
+  ],
+  "compare-two-lists": [
+    {
+      "title": "Shared and unique items",
+      "description": "Shared and unique items.",
+      "input": "red\nblue\nred\n---\nblue\ngreen",
+      "output": "In both lists (1)\nblue\n\nOnly in list 1 (1)\nred\n\nOnly in list 2 (1)\ngreen"
+    }
+  ],
+  "duplicate-line-remover": [
+    {
+      "title": "Keep the earliest occurrence",
+      "description": "Keep the earliest occurrence.",
+      "input": "alpha\nbeta\nalpha",
+      "output": "alpha\nbeta"
+    }
+  ],
+  "duplicate-word-finder": [
+    {
+      "title": "Find repeated words",
+      "description": "Find repeated words.",
+      "input": "Tea, tea; coffee. COFFEE. Chocolate.",
+      "output": "tea: 2\ncoffee: 2"
+    }
+  ],
+  "em-dash-remover": [
+    {
+      "title": "Replace only the em dash",
+      "description": "Replace only the em dash.",
+      "input": "Hello—world. Keep 2024–2026.",
+      "output": "Hello-world. Keep 2024–2026."
+    }
+  ],
+  "email-extractor": [
+    {
+      "title": "Find and deduplicate addresses",
+      "description": "Find and deduplicate addresses.",
+      "input": "Write to support@example.com or help+docs@example.org. support@example.com",
+      "output": "support@example.com\nhelp+docs@example.org"
+    }
+  ],
+  "find-and-replace-text": [
+    {
+      "title": "Replace literal text",
+      "description": "Replace literal text.",
+      "input": "dog\ncat\nA dog and another dog.",
+      "output": "A cat and another cat."
+    }
+  ],
+  "hieroglyphics-translator": [
+    {
+      "title": "Decorative Unicode glyphs",
+      "description": "Decorative Unicode glyphs.",
+      "input": "ABC",
+      "output": "𓄿𓃀𓎡"
+    }
+  ],
+  "invisible-text-generator": [
+    {
+      "title": "Three zero-width spaces",
+      "description": "Three zero-width spaces.",
+      "input": "3",
+      "output": "​​​"
+    }
+  ],
+  "lorem-ipsum-generator": [
+    {
+      "title": "Two filler paragraphs",
+      "description": "Two filler paragraphs.",
+      "input": "2",
+      "output": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    }
+  ],
+  "nato-phonetic-alphabet-translator": [
+    {
+      "title": "Spell letters by radio",
+      "description": "Spell letters by radio.",
+      "input": "CAT 7",
+      "output": "Charlie Alfa Tango 7"
+    }
+  ],
+  "number-sorter": [
+    {
+      "title": "Sort signed numbers and decimals",
+      "description": "Sort signed numbers and decimals.",
+      "input": "7, -1; 2.5 02",
+      "output": "-1\n02\n2.5\n7"
+    }
+  ],
+  "number-to-words-converter": [
+    {
+      "title": "Write a negative decimal",
+      "description": "Write a negative decimal.",
+      "input": "-25.07",
+      "output": "minus twenty-five point zero seven"
+    }
+  ],
+  "online-sentence-counter": [
+    {
+      "title": "Count sentences",
+      "description": "Count sentences.",
+      "input": "Hello there. Are you ready? Great!",
+      "output": "Sentences: 3"
+    }
+  ],
+  "phonetic-spelling-tool": [
+    {
+      "title": "Spell words with NATO letter names",
+      "description": "Spell words with NATO letter names.",
+      "input": "A B C",
+      "output": "Alfa Bravo Charlie"
+    }
+  ],
+  "pig-latin-translator": [
+    {
+      "title": "Convert English words",
+      "description": "Convert English words.",
+      "input": "Hello, apple!",
+      "output": "Ellohay, appleway!"
+    }
+  ],
+  "plain-text-converter": [
+    {
+      "title": "Convert HTML to plain text",
+      "description": "Convert HTML to plain text.",
+      "input": "<p>Hello <strong>world</strong>.</p>",
+      "output": "Hello world."
+    }
+  ],
+  "remove-line-breaks": [
+    {
+      "title": "Join text lines",
+      "description": "Join text lines.",
+      "input": "One\nTwo\n\nThree",
+      "output": "One Two Three"
+    }
+  ],
+  "remove-text-formatting": [
+    {
+      "title": "Remove HTML markup",
+      "description": "Remove HTML markup.",
+      "input": "<p>Tea &amp; coffee</p>",
+      "output": "Tea & coffee"
+    }
+  ],
+  "remove-underscores": [
+    {
+      "title": "Replace underscores",
+      "description": "Replace underscores.",
+      "input": "hello_world",
+      "output": "hello world"
+    }
+  ],
+  "repeat-text-generator": [
+    {
+      "title": "Repeat three times",
+      "description": "Repeat three times.",
+      "input": "3\nhello",
+      "output": "hello\nhello\nhello"
+    }
+  ],
+  "reverse-text-generator": [
+    {
+      "title": "Reverse text with Unicode",
+      "description": "Reverse text with Unicode.",
+      "input": "Hi 👩‍💻",
+      "output": "👩‍💻 iH"
+    }
+  ],
+  "roman-numeral-dates": [
+    {
+      "title": "Convert a complete date",
+      "description": "Convert a complete date.",
+      "input": "2026-11-29",
+      "output": "MMXXVI-XI-XXIX"
+    }
+  ],
+  "sentence-case-converter": [
+    {
+      "title": "Normalize sentence case",
+      "description": "Normalize sentence case.",
+      "input": "HELLO THERE. HOW ARE YOU?",
+      "output": "Hello there. How are you?"
+    }
+  ],
+  "shakespeare-translator": [
+    {
+      "title": "Replace familiar phrases",
+      "description": "Replace familiar phrases.",
+      "input": "Good morning! Thank you.",
+      "output": "Good morrow! I thank thee."
+    }
+  ],
+  "sort-words-alphabetically": [
+    {
+      "title": "Sort words by English collation",
+      "description": "Sort words by English collation.",
+      "input": "Pear apple banana",
+      "output": "apple\nbanana\nPear"
+    }
+  ],
+  "text-compare": [
+    {
+      "title": "Compare edited lines",
+      "description": "Compare edited lines.",
+      "input": "unchanged\nold line\n---\nunchanged\nnew line",
+      "output": "  unchanged\n- old line\n+ new line"
+    }
   ]
 }

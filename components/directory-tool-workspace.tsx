@@ -1,6 +1,9 @@
 ﻿"use client";
 
 import Image from "next/image";
+import { readPreference, writePreference } from "@/lib/client-preferences";
+import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
+import { ownEntry } from "@/lib/own-entry";
 import { useEffect, useId, useRef, useState } from "react";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
 import { Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
@@ -42,11 +45,11 @@ function countWords(value: string) {
 
 function defaultTextOption(tool: DirectoryTool) {
   const name = tool.name.toLowerCase();
-  if (name.includes("character remover")) return "aeiou";
-  if (name.includes("repeat text")) return "3";
+  if (name.includes("character remover")) return sampleFor(tool).split(/\r?\n/)[0];
+  if (name.includes("repeat text")) return sampleFor(tool).split(/\r?\n/)[0];
   if (name.includes("text line length filter")) return "5";
   if (name.includes("fixed length text lines")) return "12";
-  if (name.includes("find and replace text")) return "old\nnew";
+  if (name.includes("find and replace text")) return sampleFor(tool).split(/\r?\n/).slice(0, 2).join("\n");
   return "";
 }
 
@@ -723,6 +726,8 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   const value = input;
   const name = tool.name.toLowerCase();
   if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
+  const textProcessor = ownEntry(textUtilityProcessors, tool.href.slice(1));
+  if (textProcessor) return textProcessor(value);
   if (name === "a1z26 cipher decoder") return a1z26Decode(value);
   if (name === "caesar cipher decoder") return caesarDecode(value);
   if (name === "url encode and decode") return urlCodec(value, mode);
@@ -1057,6 +1062,10 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const [textOption, setTextOption] = useState(defaultTextOption(tool));
   const slug = tool.href.slice(1);
   const documentKind = slug === "pdf-to-markdown-converter" ? "pdf" : slug === "word-to-markdown-converter" ? "docx" : null;
+  const isOcr = slug === "image-to-text-converter";
+  const isNotepad = slug === "online-notepad";
+  const isSymbols = slug === "copy-and-paste-symbols";
+  const fileType = isOcr ? "image/png,image/jpeg,image/webp" : documentKind ? `.${documentKind}` : null;
   const [file, setFile] = useState<File | null>(null);
   const isQr = slug === "qr-code-generator";
   const codec = ["base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
@@ -1081,7 +1090,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     "regex-tester": "Put a pattern such as /[a-z]+/gi on line 1 and the text to test below.",
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
     "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
-    "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks."
+    "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks.",
+    "compare-two-lists": "Paste one item per line and separate the two lists with --- on its own line.",
+    "text-compare": "Separate the two versions with --- on its own line.",
+    "apa-citation-generator": "Use five lines: author, date, page title, website, and URL. Leave an unknown field blank.",
+    "invisible-text-generator": "Enter the number of zero-width spaces to generate (1–1,000).",
+    "lorem-ipsum-generator": "Enter a paragraph count between 1 and 20.",
+    "roman-numeral-dates": "Enter a year or a complete date in YYYY-MM-DD format."
   };
   const inputHelp = tool.name.toLowerCase().includes("unix to date")
     ? "Enter a whole Unix timestamp in seconds, not milliseconds. The output uses UTC; mixed text is rejected."
@@ -1096,7 +1111,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   useEffect(() => {
     requestId.current += 1;
     running.current = false;
-    setInput(tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
+    setInput(isNotepad ? (readPreference("codetools-notepad") ?? "") : tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
     setTextOption(defaultTextOption(tool));
     setMode(defaultMode);
     setFile(null);
@@ -1104,7 +1119,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setError("");
     setStatus("");
     setLoading(false);
-  }, [tool, defaultMode]);
+  }, [tool, defaultMode, isNotepad]);
 
   const invalidate = () => {
     requestId.current += 1;
@@ -1118,6 +1133,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const updateInput = (value: string) => {
     invalidate();
     setInput(value);
+    if (isNotepad) writePreference("codetools-notepad", value);
     if (value.length > maxToolInputLength) setError("Input must be 100,000 characters or fewer. Your input has been retained.");
   };
 
@@ -1135,10 +1151,11 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setError("");
     setStatus("");
     try {
-      if (documentKind) {
-        if (!file) throw new Error(`Choose a .${documentKind} file to convert.`);
-        const { documentToMarkdown } = await import("@/lib/document-markdown");
-        const result = await documentToMarkdown(file, documentKind);
+      if (isOcr || documentKind) {
+        if (!file) throw new Error(isOcr ? "Choose an image to recognize." : `Choose a .${documentKind} file to convert.`);
+        const result = isOcr
+          ? await (await import("@/lib/image-text-tool")).recognizeImageText(file)
+          : await (await import("@/lib/document-markdown")).documentToMarkdown(file, documentKind!);
         if (currentRequest === requestId.current) {
           setOutput(result);
           setStatus("Conversion complete.");
@@ -1166,20 +1183,22 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     }
   };
 
-  const copy = async () => {
+  const copyText = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(output);
+      await navigator.clipboard.writeText(value);
       setStatus("Copied to clipboard.");
     } catch {
       setError("Clipboard access was denied. Select the output and copy it manually.");
     }
   };
 
+  const copy = () => { void copyText(isNotepad ? input : output); };
+
   const download = () => {
     const isCsv = tool.name.toLowerCase().includes("to csv");
     const mime = isQr ? "image/svg+xml" : isCsv ? "text/csv" : "text/plain";
     const extension = isQr ? "svg" : documentKind || slug.endsWith("-to-markdown") ? "md" : isCsv ? "csv" : "txt";
-    const blob = new Blob([output], { type: `${mime};charset=utf-8` });
+    const blob = new Blob([isNotepad ? input : output], { type: `${mime};charset=utf-8` });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -1204,10 +1223,53 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const clearAll = () => {
     invalidate();
     setInput("");
+    if (isNotepad) writePreference("codetools-notepad", "");
     setFile(null);
   };
 
-  if (tool.category === "Text") {
+  if (isNotepad || isSymbols) {
+    return (
+      <main className="page-column">
+        {breadcrumbs}
+        <section className="tool-workspace rounded-xl border bg-slate-50 p-4 sm:p-7">
+          <h1 className="text-3xl font-black text-slate-950">{headerCopy.title}</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{pageDescription}</p>
+          {isNotepad ? (
+            <>
+              <label htmlFor={inputId} className="mt-5 block text-sm font-semibold">Notes</label>
+              <textarea id={inputId} value={input} onChange={(event) => updateInput(event.target.value)}
+                className="mt-2 min-h-80 w-full resize-y rounded-md border bg-white p-4 text-sm" />
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button type="button" variant="outline" disabled={!input} onClick={copy}>Copy</Button>
+                <Button type="button" variant="outline" disabled={!input} onClick={download}>Download</Button>
+                <Button type="button" variant="outline" disabled={!input} onClick={clearAll}>Clear</Button>
+              </div>
+            </>
+          ) : (
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {Object.entries(symbolGroups).map(([label, symbols]) => (
+                <section key={label}>
+                  <h2 className="mb-2 text-sm font-semibold">{label}</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {symbols.split(" ").map((symbol) => (
+                      <Button key={symbol} type="button" variant="outline" aria-label={`Copy ${symbol}`}
+                        className="w-10 p-0 text-base" onClick={() => { void copyText(symbol); }}>
+                        {symbol}
+                      </Button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+          <p role="status" className="mt-3 text-sm text-slate-600">{status}</p>
+          {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
+        </section>
+      </main>
+    );
+  }
+
+  if (tool.category === "Text" && !isOcr) {
     const inputLines = input ? input.split(/\r?\n/).length : 0;
     const outputLines = output ? output.split(/\r?\n/).length : 0;
     const hasOption = hasTextOption(tool);
@@ -1293,7 +1355,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                     )}
                   </label>
                 )}
-                <p className="text-sm leading-6 text-slate-600">{textOptionHelp(tool)}</p>
+                <p className="text-sm leading-6 text-slate-600">{inputHints[slug] || textOptionHelp(tool)}</p>
                 <div className="flex flex-wrap gap-3">
                   <Button type="button" variant="gradient" onClick={run} disabled={loading || Boolean(availabilityNote)}>
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
@@ -1345,16 +1407,16 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <div className="grid min-w-0 content-start gap-3">
-            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{documentKind ? "Document" : t("online.input")}</label>
-            {documentKind ? (
+            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{isOcr ? "Image" : documentKind ? "Document" : t("online.input")}</label>
+            {fileType ? (
               <div className="grid min-h-[320px] content-start gap-3 rounded-md border bg-white p-4 text-sm">
-                <input id={inputId} type="file" accept={`.${documentKind}`} onChange={(event) => {
+                <input id={inputId} type="file" accept={fileType} onChange={(event) => {
                   invalidate();
                   setFile(event.target.files?.[0] ?? null);
                   event.target.value = "";
                 }} />
                 {file && <p className="break-all font-semibold">{file.name}</p>}
-                <p className="text-slate-600">{documentKind === "pdf" ? "Choose a text-based PDF (up to 15 MB and 100 pages). Scanned pages require OCR." : "Choose a .docx file (up to 15 MB). Text and basic formatting are converted."}</p>
+                <p className="text-slate-600">{isOcr ? "Choose a PNG, JPEG or WebP image with English text (up to 10 MB)." : documentKind === "pdf" ? "Choose a text-based PDF (up to 15 MB and 100 pages). Scanned pages require OCR." : "Choose a .docx file (up to 15 MB). Text and basic formatting are converted."}</p>
               </div>
             ) : <textarea
               id={inputId}
