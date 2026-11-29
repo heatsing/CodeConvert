@@ -987,8 +987,12 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   if (name.includes("xml to json")) return xmlToJson(value);
   if (name.includes("csv to xml")) return jsonToXml(csvToJson(value));
 
-  if (name.includes("markdown to html")) return value.split(/\r?\n/).map((line) => line.startsWith("# ") ? `<h1>${line.slice(2)}</h1>` : `<p>${line}</p>`).join("\n");
-  if (name.includes("html to markdown")) return htmlDecode(value.replace(/<h1>(.*?)<\/h1>/gi, "# $1\n").replace(/<[^>]+>/g, ""));
+  if (name === "markdown to html" || name === "html to markdown" || name === "csv to markdown") {
+    const { markdownToHtml, htmlToMarkdown, csvToMarkdown } = await import("@/lib/markdown-converters");
+    if (name === "markdown to html") return markdownToHtml(value);
+    if (name === "html to markdown") return htmlToMarkdown(value);
+    return csvToMarkdown(value);
+  }
   if (name.includes("word to markdown")) return wordToMarkdown(value);
   if (name.includes("html to text")) return htmlDecode(value.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
   if (name.includes("text to html")) return value.split(/\r?\n/).map((line) => `<p>${htmlEncode(line)}</p>`).join("\n");

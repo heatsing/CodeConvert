@@ -14,3 +14,11 @@ test("representative examples keep Unicode, exact integers and genuine output", 
   assert.equal(examples["html-decode"][0].output, "© 中文 😀 &");
   for (const entries of Object.values(examples)) for (const example of entries) assert.doesNotMatch(example.output, /Review note:|processed result appears here|Compare this result with the expected/);
 });
+
+test("Markdown converters preserve text and reject malformed CSV", async () => {
+  const { csvToMarkdown, htmlToMarkdown, markdownToHtml } = await import("../lib/markdown-converters.ts");
+  assert.match(markdownToHtml("<b>literal</b>"), /&lt;b&gt;literal&lt;\/b&gt;/);
+  assert.equal(htmlToMarkdown("<p>&lt;tag&gt;</p><style>body {color: red}</style>"), "&lt;tag>");
+  assert.match(csvToMarkdown('Title,Notes\r\nAda,"a|b\nc"'), /a\\\|b c/);
+  assert.throws(() => csvToMarkdown("Name,Status\nAda"), /Row 2 has 1 fields; expected 2/);
+});

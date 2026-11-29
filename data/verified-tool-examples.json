@@ -492,5 +492,47 @@
       "input": "2026-11-08T08:00:00+08:00",
       "output": "1794096000"
     }
+  ],
+  "markdown-to-html": [
+    {
+      "title": "Headings and links",
+      "description": "Headings, emphasis and a relative link become HTML tags.",
+      "input": "# Notes\n\nRead the **latest** [guide](/guide).",
+      "output": "<h1>Notes</h1>\n<p>Read the <strong>latest</strong> <a href=\"/guide\">guide</a>.</p>\n"
+    },
+    {
+      "title": "Markdown table",
+      "description": "A Markdown table becomes an HTML table.",
+      "input": "| Name | Status |\n| --- | --- |\n| 中文 | Ready |",
+      "output": "<table>\n<thead>\n<tr>\n<th>Name</th>\n<th>Status</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>中文</td>\n<td>Ready</td>\n</tr>\n</tbody>\n</table>\n"
+    }
+  ],
+  "html-to-markdown": [
+    {
+      "title": "Headings and links",
+      "description": "Convert a heading and formatting to Markdown.",
+      "input": "<h2>Notes</h2><p>Read the <strong>latest</strong> <a href=\"/guide\">guide</a>.</p>",
+      "output": "## Notes\n\nRead the **latest** [guide](/guide)."
+    },
+    {
+      "title": "Lists and code",
+      "description": "Retain list items and preformatted text.",
+      "input": "<ul><li>One</li><li>Two</li></ul><pre><code>const n = 2;</code></pre>",
+      "output": "-   One\n-   Two\n\n```\nconst n = 2;\n```"
+    }
+  ],
+  "csv-to-markdown": [
+    {
+      "title": "Simple table",
+      "description": "The first CSV row becomes the table header.",
+      "input": "Name,Status\nAda,Ready\nLin,Pending",
+      "output": "| Name | Status |\n| --- | --- |\n| Ada | Ready |\n| Lin | Pending |"
+    },
+    {
+      "title": "Quoted cells",
+      "description": "Quoted commas stay within a cell. Pipes are escaped.",
+      "input": "Name,Note\n\"Li, Mei\",\"A | B\"",
+      "output": "| Name | Note |\n| --- | --- |\n| Li, Mei | A \\| B |"
+    }
   ]
 }
