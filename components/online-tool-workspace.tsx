@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Copy, Download, Loader2, Play, Trash2 } from "lucide-react";
+import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
+import { Copy, Download, Loader2, Play, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import type { OnlineTool } from "@/lib/online-tools";
@@ -103,21 +103,17 @@ export function OnlineToolWorkspace({ tool }: { tool: OnlineTool }) {
   };
 
   return (
-      <main className="mx-auto max-w-[1200px] px-4 py-8">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700">
-          <ArrowLeft className="h-4 w-4" />
-          {t("online.back")}
-        </Link>
+      <main className="page-column">
+        <ToolBreadcrumbs name={tool.name} />
 
-        <section className="mt-5 rounded-lg border bg-white p-5 shadow-soft sm:p-7">
-        <div className="flex gap-4">
-          <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-md ${tool.accent}`}>
+        <section className="tool-workspace rounded-xl border bg-slate-50 p-4 sm:p-7">
+        <div className="tool-workspace-heading">
+          <span className={`mx-auto grid h-10 w-10 place-items-center rounded-md ${tool.accent}`}>
             <Icon className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-blue-700">{headerCopy.eyebrow}</p>
             <h1 className="mt-2 text-3xl font-black text-slate-950">{headerCopy.title}</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{headerCopy.description}</p>
+            <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-600">{headerCopy.description}</p>
           </div>
         </div>
 

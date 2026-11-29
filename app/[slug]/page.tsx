@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DirectoryToolWorkspace } from "@/components/directory-tool-workspace";
 import { OnlineToolWorkspace } from "@/components/online-tool-workspace";
 import { OtherTools } from "@/components/other-tools";
+import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolSeoContent } from "@/components/tool-seo-content";
 import { getCategoryId, getCategoryLabel } from "@/lib/home-tools";
@@ -86,7 +87,8 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
             { name: coreTool.name, url }
           ])
         ])}
-        <main className="mx-auto grid max-w-[1200px] gap-8 px-4 py-8 sm:py-10">
+        <main className="page-column">
+          <ToolBreadcrumbs name={coreTool.name} />
           <ToolLayout key={coreTool.slug} tool={coreTool} />
           <ToolSeoContent title={headerCopy.title} description={headerCopy.description} category="Code" content={content} />
           <OtherTools currentSlug={coreTool.slug} />

@@ -124,7 +124,7 @@ export function ToolLayout({ tool }: ToolLayoutProps) {
 
   return (
     <>
-      <section className="rounded-lg border bg-white p-5 shadow-soft sm:p-7">
+      <section className="tool-workspace rounded-xl border bg-slate-50 p-4 sm:p-7">
         <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-start">
           <div className="flex gap-4">
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-700">
