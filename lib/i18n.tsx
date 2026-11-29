@@ -23,6 +23,9 @@ type Dictionary = Record<string, string>;
 
 const dictionaries: Record<LanguageCode, Dictionary> = {
   EN: {
+    "nav.pinned": "Pinned",
+    "nav.pinTool": "Pin",
+    "nav.unpinTool": "Unpin",
     "nav.home": "Home",
     "nav.encode": "Encode",
     "nav.decode": "Decode",

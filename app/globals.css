@@ -221,3 +221,11 @@ input {
     padding-top: 1.5rem;
   }
 }
+
+.tool-nav-pin[aria-pressed="true"] {
+  color: #9a3412;
+}
+
+.dark .tool-nav-pin[aria-pressed="true"] {
+  color: #fed7aa;
+}
