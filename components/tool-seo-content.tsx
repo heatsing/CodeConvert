@@ -157,7 +157,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           <div>
             <h2 className="text-xl font-black text-slate-950">{currentWhatHeading}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">
-              {content.intro} {description}
+              {content.seoScore > 0 ? content.intro : description}
             </p>
             <p className="mt-3 text-sm leading-6 text-slate-700">
               Start with <strong>{input}</strong> A useful result is <strong>{outcome.charAt(0).toLowerCase()}
