@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Globe2, Moon, Sun } from "lucide-react";
-import { translationLanguages, useI18n, type LanguageCode } from "@/lib/i18n";
+import { Moon, Sun } from "lucide-react";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 
 type ThemeMode = "light" | "dark";
@@ -40,31 +39,6 @@ function ThemeToggle() {
   );
 }
 
-function LanguageSwitcher() {
-  const { language, setLanguage, t } = useI18n();
-
-  return (
-    <label
-      className="flex h-8 items-center gap-2 rounded-md border border-slate-200 bg-white px-2 text-[12px] font-black text-slate-900 shadow-sm"
-      title={t("language.select")}
-    >
-      <Globe2 className="h-4 w-4 text-slate-500" />
-      <select
-        value={language}
-        onChange={(event) => setLanguage(event.target.value as LanguageCode)}
-        className="h-full cursor-pointer bg-transparent pr-1 font-black text-slate-900 outline-none"
-        aria-label={t("language.select")}
-      >
-        {translationLanguages.map((item) => (
-          <option key={item.code} value={item.code} title={item.label} className="text-slate-900">
-            {item.code}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-white text-slate-950">
@@ -81,7 +55,6 @@ export function SiteHeader() {
         </Link>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-          <LanguageSwitcher />
           <ThemeToggle />
         </div>
       </div>

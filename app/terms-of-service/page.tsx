@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
-import { siteOpenGraphAlternateLocales, siteOpenGraphLocale, siteUrl } from "@/lib/site";
+import { siteOpenGraphLocale, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -26,8 +26,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/terms-of-service`,
     siteName: "CodeConvert.net",
     type: "website",
-    locale: siteOpenGraphLocale,
-    alternateLocale: siteOpenGraphAlternateLocales
+    locale: siteOpenGraphLocale
   }
 };
 
