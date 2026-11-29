@@ -60,15 +60,19 @@ for (const pathname of ghostChecks) {
 const codelf = await fetch(`${baseUrl}/codelf`, { redirect: "manual" });
 if (codelf.status !== 200) failures.push(`/codelf: expected 200, received ${codelf.status}`);
 
-const homepage = await (await fetch(baseUrl)).text();
-const homepageIds = new Set([...homepage.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-for (const match of homepage.matchAll(/<a\b[^>]*href="\/?#([^"]+)"/g)) {
-  if (!homepageIds.has(match[1])) failures.push(`#${match[1]}: homepage navigation has no destination`);
-}
-const homepageLinks = [...homepage.matchAll(/<a\b[^>]*href="(\/[^"#?]+)"/g)].map((match) => match[1]);
-for (const path of homepageLinks) {
-  if (["/privacy-policy", "/terms-of-service", "/sitemap.xml"].includes(path)) continue;
-  if (!getToolCapability(path).discoverable) failures.push(`${path}: unaccepted tool appears on homepage`);
+for (const pagePath of ["/", "/all-tools"]) {
+  const response = await fetch(new URL(pagePath, baseUrl));
+  if (response.status !== 200) failures.push(`${pagePath}: expected 200, received ${response.status}`);
+  const html = await response.text();
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  for (const match of html.matchAll(/<a\b[^>]*href="\/?#([^"]+)"/g)) {
+    if (!ids.has(match[1])) failures.push(`${pagePath}#${match[1]}: navigation has no destination`);
+  }
+  const links = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]+)"/g)].map((match) => match[1]);
+  for (const path of new Set(links)) {
+    if (["/all-tools", "/privacy-policy", "/terms-of-service", "/sitemap.xml"].includes(path)) continue;
+    if (!getToolCapability(path).discoverable) failures.push(`${path}: unaccepted tool appears on ${pagePath}`);
+  }
 }
 for (const path of ["/code-converter", "/code-generator", "/css-minifier", "/sql-formatter", "/regex-generator", "/css-to-inline", "/python-to-rust-converter"]) {
   const response = await fetch(`${baseUrl}${path}`);

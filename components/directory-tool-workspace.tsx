@@ -1183,7 +1183,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   throw new Error("This operation is not implemented yet. Your input has been kept unchanged; no result has been generated.");
 }
 
-export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
+export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: DirectoryTool; standalone?: boolean }) {
   const [input, setInput] = useState(tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -1198,7 +1198,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const pageDescription = headerCopy.description;
   const availabilityNote = unavailableToolReason(tool.name);
   const category = tool.category === "Popular" ? "Code" : tool.category;
-  const breadcrumbs = <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
+  const breadcrumbs = !standalone && <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
   const inputId = useId();
   const inputHelpId = useId();
   const outputId = useId();

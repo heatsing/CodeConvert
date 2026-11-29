@@ -14,7 +14,7 @@ export function ToolBreadcrumbs({ name, category, section }: { name: string; cat
         {category && section && (
           <li className="flex items-center gap-2">
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <Link href={`/#${section}`} className="hover:underline">{category}</Link>
+            <Link href={`/all-tools#${section}`} className="hover:underline">{category}</Link>
           </li>
         )}
         <li className="flex min-w-0 items-center gap-2" aria-current="page">

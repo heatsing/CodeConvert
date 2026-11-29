@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, House, List } from "lucide-react";
+import { ChevronDown, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { categories, directoryTools, getCategoryId } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
@@ -42,10 +42,11 @@ export function ToolNavigation() {
 
 function NavigationPanel({ pathname, t }: { pathname: string; t: (key: string) => string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const activeToolPath = pathname === "/" ? "/json-formatter" : pathname;
 
   function toolLink(tool: Pick<(typeof directory)[number], "name" | "href" | "iconName">, markCurrent: boolean) {
     const Icon = toolIcons[tool.iconName];
-    const current = markCurrent && pathname === tool.href;
+    const current = markCurrent && activeToolPath === tool.href;
 
     return (
       <Link key={tool.href} href={tool.href} prefetch={false} aria-current={current ? "page" : undefined}
@@ -65,8 +66,8 @@ function NavigationPanel({ pathname, t }: { pathname: string; t: (key: string) =
         <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
       </button>
       <nav id="tool-navigation" aria-label={t("home.sidebar")} className={`${mobileOpen ? "block" : "hidden"} p-3 lg:block`}>
-        <Link href="/" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
-          <House className="h-4 w-4" aria-hidden="true" /> {t("nav.home")}
+        <Link href="/all-tools" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/all-tools" ? "page" : undefined}>
+          <LayoutGrid className="h-4 w-4" aria-hidden="true" /> {t("nav.freeTools")}
         </Link>
         {quickTools.length > 0 && (
           <div className="my-3 border-y py-2">
@@ -75,7 +76,7 @@ function NavigationPanel({ pathname, t }: { pathname: string; t: (key: string) =
           </div>
         )}
         {groups.map(({ id, tools }) => (
-          <details key={id} open={tools.some((tool) => tool.href === pathname)}>
+          <details key={id} open={tools.some((tool) => tool.href === activeToolPath)}>
             <summary className="tool-nav-link cursor-pointer list-none font-semibold">
               {t(labels[id])}
               <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />

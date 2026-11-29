@@ -118,7 +118,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
           }),
           buildBreadcrumbJsonLd([
             { name: "CodeConvert.net", url: siteUrl },
-            { name: "Developer Tools", url: `${siteUrl}/#online` },
+            { name: "Developer Tools", url: `${siteUrl}/all-tools#online` },
             { name: onlineTool.name, url }
           ])
         ])}
@@ -147,7 +147,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
         }),
         buildBreadcrumbJsonLd([
           { name: "CodeConvert.net", url: siteUrl },
-          { name: categoryLabel, url: `${siteUrl}/#${getCategoryId(tool.category)}` },
+          { name: categoryLabel, url: `${siteUrl}/all-tools#${getCategoryId(tool.category)}` },
           { name: tool.name, url }
         ])
       ])}
