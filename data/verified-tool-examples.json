@@ -971,6 +971,29 @@
       "output": "Text with **bold**.\n\n```text\nhello 😀\n```\n"
     }
   ],
+  "wingdings-translator": [
+    {
+      "title": "Encode letters",
+      "description": "Convert ASCII letters to their Wingdings symbols.",
+      "input": "ABC",
+      "mode": "encode",
+      "output": "✌🖏👍"
+    },
+    {
+      "title": "Decode symbols",
+      "description": "Unicode presentation selectors are optional.",
+      "input": "✌️🖏👍",
+      "mode": "decode",
+      "output": "ABC"
+    },
+    {
+      "title": "Decode legacy symbols",
+      "description": "Decode Wingdings symbols copied with private-use code points.",
+      "input": "",
+      "mode": "decode",
+      "output": "ABC"
+    }
+  ],
   "apa-citation-generator": [
     {
       "title": "Website citation",

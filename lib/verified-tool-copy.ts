@@ -1,11 +1,14 @@
 import type { DirectoryTool } from "@/lib/home-tools";
 
 const titles: Record<string, string> = {
-  "/json-beautifier": "JSON Beautify"
+  "/json-beautifier": "JSON Beautify",
+  "/sentence-case-converter": "Sentence Case"
 };
 
 const descriptions: Record<string, string> = {
   "/json-to-any": "converts or parses JSON in one workspace. Choose CSV, JSON Parse, YAML, XML, TypeScript, Java, or Python, then copy or download the result.",
+  "/wingdings-translator": "converts characters to their Unicode Wingdings symbols and back. Choose Encode or Decode before running.",
+  "/sentence-case-converter": "capitalizes the first letter of each sentence and lowercases the remaining letters.",
   "/csv-to-json": "turns CSV rows into a JSON array. The first row provides field names, and each remaining row becomes an object.",
   "/csv-to-markdown": "turns comma-separated rows into a Markdown table. The first row becomes the table header.",
   "/markdown-table-generator": "builds a Markdown table from comma-separated rows. Put the column names in the first row.",

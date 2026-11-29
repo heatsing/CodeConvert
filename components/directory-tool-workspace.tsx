@@ -4,6 +4,7 @@ import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
 import { ownEntry } from "@/lib/own-entry";
+import { translateWingdings } from "@/lib/wingdings";
 import { defaultJsonFormat, jsonFormats, jsonToAny, parseJsonFormat } from "@/lib/json-to-any";
 import { useEffect, useId, useRef, useState } from "react";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
@@ -725,6 +726,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   assertToolInput(input);
   const value = input;
   const name = tool.name.toLowerCase();
+  if (name === "wingdings translator") return translateWingdings(value, mode);
   if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
   const textProcessor = ownEntry(textUtilityProcessors, tool.href.slice(1));
   if (textProcessor) return textProcessor(value);
@@ -1064,8 +1066,9 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const isJsonToAny = slug === "json-to-any";
   const [jsonTarget, setJsonTarget] = useState(defaultJsonFormat);
   const isCsvOutput = isJsonToAny && jsonTarget === "csv";
+  const isWingdings = slug === "wingdings-translator";
   const combinedBase64 = slug === "base64-encode";
-  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
+  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder", "wingdings-translator"].includes(slug);
   const minifier = ["json-formatter", "html-formatter"].includes(slug);
   const defaultMode = minifier ? "format" : "encode";
   const [mode, setMode] = useState<ToolMode>(defaultMode);
@@ -1090,6 +1093,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
     "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
     "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks.",
+    "wingdings-translator": mode === "decode" ? "Paste Unicode Wingdings symbols to recover the source characters." : "Enter characters to convert to Unicode Wingdings symbols.",
     "hieroglyphics-translator": "Enter English letters (A–Z). Spaces, numbers, and punctuation are kept.",
     "compare-two-lists": "Paste one item per line and separate the two lists with --- on its own line.",
     "text-compare": "Separate the two versions with --- on its own line.",
@@ -1279,7 +1283,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     );
   }
 
-  if (tool.category === "Text" && !isOcr) {
+  if (tool.category === "Text" && !isOcr && !isWingdings) {
     const inputLines = input ? input.split(/\r?\n/).length : 0;
     const outputLines = output ? output.split(/\r?\n/).length : 0;
     const hasOption = hasTextOption(tool);
@@ -1468,7 +1472,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
               <div className="grid h-[320px] place-items-center rounded-md border bg-white">
                 <Image unoptimized width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
               </div>
-            ) : <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
+            ) : <pre aria-labelledby={outputId} tabIndex={0} className={`code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 ${isWingdings ? "wingdings-output" : ""}`}>
               {output || <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
             </pre>}
             {error && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}

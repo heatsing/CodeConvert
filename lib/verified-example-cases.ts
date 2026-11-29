@@ -1,3 +1,4 @@
+import { translateWingdings } from "./wingdings.ts";
 import { jsonToAny } from "./json-to-any.ts";
 import { textUtilityProcessors } from "./text-utility-processors.ts";
 import { a1z26Decode, base64Codec, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
@@ -169,6 +170,12 @@ add(["json-to-any"], [...combinedJsonExamples, ...jsonSamples.map((example) => (
 for (const [slug, parser] of [["typescript", "typescript"], ["scss", "scss"], ["yaml", "yaml"], ["markdown", "markdown"]]) {
   add([`${slug}-beautifier`], verifiedExampleCases[`${slug}-formatter`].examples, (input) => formatSource(input, parser));
 }
+
+add(["wingdings-translator"], [
+  sample("Encode letters", "Convert ASCII letters to their Wingdings symbols.", "ABC", "encode"),
+  sample("Decode symbols", "Unicode presentation selectors are optional.", "✌️🖏👍", "decode"),
+  sample("Decode legacy symbols", "Decode Wingdings symbols copied with private-use code points.", "\uF041\uF042\uF043", "decode")
+], translateWingdings);
 
 const textSamplesBySlug: Record<string, [string, string]> = {
   "apa-citation-generator": ["Website citation", "Example Organization\n2026, November 29\nA guide to public records\nExample Organization\nhttps://example.com/guide"],

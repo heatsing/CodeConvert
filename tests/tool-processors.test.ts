@@ -105,7 +105,7 @@ test("Base64 decoding rejects invalid input instead of silently encoding it", ()
 });
 
 test("unimplemented generators and unsafe fallback conversions cannot claim success", () => {
-  for (const name of ["Unit Test Generator", "Code Summarizer", "Code Commenter", "API Code Generator", "SQL Query Generator", "Shell Script Generator", "Dockerfile Generator", "Code Snippet Generator", "Minify HTML", "XML Minifier", "Base64 to Image", "Curl to PHP", "Quoted Printable Encode", "Wingdings Translator"]) {
+  for (const name of ["Unit Test Generator", "Code Summarizer", "Code Commenter", "API Code Generator", "SQL Query Generator", "Shell Script Generator", "Dockerfile Generator", "Code Snippet Generator", "Minify HTML", "XML Minifier", "Base64 to Image", "Curl to PHP", "Quoted Printable Encode"]) {
     assert.ok(unavailableToolReason(name), name);
   }
 });
