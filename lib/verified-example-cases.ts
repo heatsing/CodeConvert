@@ -1,3 +1,4 @@
+import { csvToMarkdown, htmlToMarkdown, markdownToHtml } from "./markdown-converters.ts";
 import { binaryToText, textToBinary, formatJson, formatSource, minifyJavaScript, csvToJson, jsonToCsv, jsonToXml, jsonToClass, decodeBase64Text, digestText } from "./tool-processors.ts";
 import { removeJavaScriptComments } from "./source-comments.ts";
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "./browser-text-codecs.ts";
@@ -38,6 +39,19 @@ for (const [slug, algorithm] of [["sha1-generator", "SHA-1"], ["sha256-generator
 add(["comment-remover"], [sample("JavaScript literals", "Select JavaScript. Comment characters inside the URL and string are preserved; removed comments leave spaces.", 'const url = "https://example.com/*literal*/"; // comment\nconsole.log(url);', "JavaScript"), sample("TypeScript annotation", "Select TypeScript. The type annotation and line structure are retained.", 'const value: string = "/* literal */"; /* remove */\nexport { value };', "TypeScript")], (input, language) => removeJavaScriptComments(input, language ?? "JavaScript"));
 add(["unix-to-date"], [sample("Unix epoch", "Integer seconds are converted to an ISO date in UTC.", "0"), sample("Before the epoch", "Negative seconds represent instants before 1970-01-01.", "-1")], unixSecondsToIso);
 add(["date-to-unix"], [sample("Explicit UTC", "Use an ISO date with an explicit timezone for an unambiguous instant.", "2026-11-08T00:00:00Z"), sample("Timezone offset", "Equivalent timezone offsets map to the same Unix instant.", "2026-11-08T08:00:00+08:00")], dateToUnixSeconds);
+
+add(["markdown-to-html"], [
+  sample("Headings and links", "Headings, emphasis and a relative link become HTML tags.", "# Notes\n\nRead the **latest** [guide](/guide)."),
+  sample("Markdown table", "A Markdown table becomes an HTML table.", "| Name | Status |\n| --- | --- |\n| 中文 | Ready |")
+], markdownToHtml);
+add(["html-to-markdown"], [
+  sample("Headings and links", "Convert a heading and formatting to Markdown.", '<h2>Notes</h2><p>Read the <strong>latest</strong> <a href="/guide">guide</a>.</p>'),
+  sample("Lists and code", "Retain list items and preformatted text.", "<ul><li>One</li><li>Two</li></ul><pre><code>const n = 2;</code></pre>")
+], htmlToMarkdown);
+add(["csv-to-markdown"], [
+  sample("Simple table", "The first CSV row becomes the table header.", "Name,Status\nAda,Ready\nLin,Pending"),
+  sample("Quoted cells", "Quoted commas stay within a cell. Pipes are escaped.", 'Name,Note\n"Li, Mei","A | B"')
+], csvToMarkdown);
 
 export async function generateVerifiedExamples() {
   const results: Record<string, VerifiedExample[]> = {};
