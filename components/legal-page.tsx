@@ -30,7 +30,7 @@ export function LegalPage({ kind }: { kind: LegalPageKind }) {
   const copy = kind === "privacy" ? privacyCopy : termsCopy;
 
   return (
-    <main className="bg-slate-50 px-4 py-10">
+    <main className="px-4 py-10">
       <article className="mx-auto max-w-4xl rounded-lg border bg-white p-6 text-slate-700 shadow-soft sm:p-8">
         <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700">CodeConvert.net</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{copy.title}</h1>

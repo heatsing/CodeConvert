@@ -6,7 +6,7 @@ export function SiteFooter() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t bg-white px-4 py-5 text-center text-[13px] leading-7 text-slate-950">
+    <footer className="border-t site-chrome px-4 py-5 text-center text-[13px] leading-7 text-slate-950">
       <div>
         <span>{t("footer.copyrightLine")}</span>
         <span> | {t("footer.lastUpdated")} | {t("footer.conceptBy")} </span>

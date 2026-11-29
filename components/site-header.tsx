@@ -41,7 +41,7 @@ function ThemeToggle() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-white text-slate-950">
+    <header className="sticky top-0 z-40 border-b site-chrome text-slate-950">
       <div className="flex h-14 w-full items-center gap-4 px-4">
         <Link href="/" className="flex shrink-0 items-center" aria-label="CodeConvert.net home">
           <Image
