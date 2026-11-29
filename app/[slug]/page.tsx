@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DirectoryToolWorkspace } from "@/components/directory-tool-workspace";
 import { OnlineToolWorkspace } from "@/components/online-tool-workspace";
-import { OtherTools } from "@/components/other-tools";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolSeoContent } from "@/components/tool-seo-content";
@@ -91,7 +90,6 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
           <ToolBreadcrumbs name={coreTool.name} />
           <ToolLayout key={coreTool.slug} tool={coreTool} />
           <ToolSeoContent title={headerCopy.title} description={headerCopy.description} category="Code" content={content} />
-          <OtherTools currentSlug={coreTool.slug} />
         </main>
       </>
     );
@@ -118,7 +116,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
           }),
           buildBreadcrumbJsonLd([
             { name: "CodeConvert.net", url: siteUrl },
-            { name: "Developer Tools", url: `${siteUrl}/all-tools#online` },
+            { name: "Developer Tools", url: `${siteUrl}/#online` },
             { name: onlineTool.name, url }
           ])
         ])}
@@ -147,7 +145,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
         }),
         buildBreadcrumbJsonLd([
           { name: "CodeConvert.net", url: siteUrl },
-          { name: categoryLabel, url: `${siteUrl}/all-tools#${getCategoryId(tool.category)}` },
+          { name: categoryLabel, url: `${siteUrl}/#${getCategoryId(tool.category)}` },
           { name: tool.name, url }
         ])
       ])}

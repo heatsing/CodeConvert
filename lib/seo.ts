@@ -174,8 +174,11 @@ export function buildToolMetadata(tool: ToolConfig): Metadata {
 }
 
 export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
-  const title = getDirectoryToolHeader(tool).title;
-  const description = buildDirectoryMetaDescription(tool);
+  const isCssFormatter = tool.href === "/css-formatter";
+  const title = isCssFormatter ? "CSS Formatter online | CodeConvert" : getDirectoryToolHeader(tool).title;
+  const description = isCssFormatter
+    ? "CSS Formatter online. Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing."
+    : buildDirectoryMetaDescription(tool);
 
   return buildMetadata({
     title,

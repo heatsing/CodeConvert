@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readdirSync } from "node:fs";
-import { getToolCapability, isDiscoverableTool, unavailableToolReason } from "../lib/tool-capabilities.ts";
+import { browserVerifiedTools, getToolCapability, isDiscoverableTool, unavailableToolReason } from "../lib/tool-capabilities.ts";
 import { directoryTools } from "../lib/home-tools.ts";
 import examples from "../data/verified-tool-examples.json" with { type: "json" };
 import contentSlugs from "../data/tool-content-manifest.json" with { type: "json" };
@@ -13,13 +13,13 @@ test("unsupported operations and limited workspaces never enter recommendations 
   }
 });
 
-test("every promoted directory tool has executable examples and a working capability", () => {
+test("every promoted directory tool has executable text examples or browser fixture coverage", () => {
   const accepted = directoryTools.filter(isDiscoverableTool);
   assert.ok(accepted.length > 10);
   assert.equal(new Set(accepted.map((tool) => tool.href)).size, accepted.length, "Directory entries must not duplicate a canonical tool URL");
   for (const tool of accepted) {
     const slug = tool.href.slice(1);
-    assert.ok(Object.hasOwn(examples, slug), slug);
+    assert.ok(Object.hasOwn(examples, slug) || browserVerifiedTools.has(slug), slug);
     assert.equal(unavailableToolReason(tool.name), null, slug);
     if (getToolCapability(slug).indexable) assert.ok(contentSlugs.includes(slug), slug);
   }

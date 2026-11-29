@@ -351,9 +351,9 @@ export async function formatSource(value: string, language: string) {
     const graphql = await import("prettier/plugins/graphql");
     return format(value, { parser: "graphql", plugins: [graphql] });
   }
-  if (language === "markdown") {
+  if (language === "markdown" || language === "mdx") {
     const markdown = await import("prettier/plugins/markdown");
-    return format(value, { parser: "markdown", plugins: [markdown] });
+    return format(value, { parser: language, plugins: [markdown] });
   }
   throw new Error("A parser for this language is not available. Your source has been preserved unchanged.");
 }

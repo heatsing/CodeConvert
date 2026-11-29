@@ -1,0 +1,116 @@
+import { decodeUrlText } from "./browser-text-codecs.ts";
+import { hexToText, parseJsonSafely, textToHex } from "./tool-processors.ts";
+
+export type ToolMode = "encode" | "decode" | "format" | "minify";
+
+export function a1z26Decode(input: string) {
+  const text = input.trim();
+  if (!text) return "";
+  return text.split(/\s*\/\s*/).map((word) => word.split(/[\s-]+/).map((token) => {
+    if (!/^(?:[1-9]|1\d|2[0-6])$/.test(token)) throw new Error("Use numbers 1–26, separated by spaces or hyphens. Use / between words.");
+    return String.fromCharCode(64 + Number(token));
+  }).join("")).join(" ");
+}
+
+export function caesarDecode(value: string) {
+  const [shiftText, ...lines] = value.split(/\r?\n/);
+  if (!/^(?:[0-9]|1\d|2[0-5])$/.test(shiftText.trim()) || !lines.length) {
+    throw new Error("Enter a shift from 0 to 25 on the first line, followed by the text to decode.");
+  }
+  return caesarCipher(lines.join("\n"), -Number(shiftText));
+}
+
+export function caesarCipher(value: string, shift: number) {
+  const offset = ((shift % 26) + 26) % 26;
+  return value.replace(/[A-Z]/gi, (letter) => {
+    const base = letter >= "a" ? 97 : 65;
+    return String.fromCharCode(base + (letter.charCodeAt(0) - base + offset) % 26);
+  });
+}
+
+export function rot13(value: string) {
+  return value.replace(/[A-Z]/gi, (letter) => {
+    const base = letter >= "a" ? 97 : 65;
+    return String.fromCharCode(base + (letter.charCodeAt(0) - base + 13) % 26);
+  });
+}
+
+export function wordsForCase(value: string) {
+  return value
+    .replace(new RegExp(String.raw`(\p{Lu})(\p{Lu}\p{Ll})`, "gu"), "$1 $2")
+    .replace(new RegExp(String.raw`([\p{Ll}\p{N}])(\p{Lu})`, "gu"), "$1 $2")
+    .match(new RegExp(String.raw`[\p{L}\p{M}\p{N}]+`, "gu"))?.map((word) => word.toLowerCase()) ?? [];
+}
+
+function capitalize(word: string) {
+  const initial = Array.from(word)[0];
+  return initial ? initial.toUpperCase() + word.slice(initial.length) : "";
+}
+
+export function toCamelCase(value: string) {
+  const [first = "", ...rest] = wordsForCase(value);
+  return first + rest.map(capitalize).join("");
+}
+
+export function toPascalCase(value: string) {
+  return wordsForCase(value).map(capitalize).join("");
+}
+
+export function urlSlug(value: string) {
+  return value.normalize("NFKD").replace(new RegExp(String.raw`\p{M}`, "gu"), "").toLowerCase()
+    .replace(new RegExp(String.raw`[^\p{L}\p{N}]+`, "gu"), "-").replace(/^-|-$/g, "");
+}
+
+export function utmUrl(value: string) {
+  const [base, source, medium, campaign, term, content] = value.split(/\r?\n/).map((line) => line.trim());
+  if (!base || !source || !medium || !campaign) {
+    throw new Error("Enter the URL, source, medium, and campaign on separate lines.");
+  }
+  const url = new URL(base);
+  if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) throw new Error("Enter an HTTP or HTTPS URL without credentials.");
+  for (const [key, part] of Object.entries({ source, medium, campaign, term, content })) {
+    if (part) url.searchParams.set(`utm_${key}`, part);
+  }
+  return url.href;
+}
+
+export function unstringifyJson(value: string) {
+  const decoded = parseJsonSafely(value);
+  if (typeof decoded !== "string") throw new Error("Enter a JSON string surrounded by double quotes.");
+  return decoded;
+}
+
+export function urlCodec(value: string, mode: ToolMode) {
+  return mode === "decode" ? decodeUrlText(value) : encodeURIComponent(value);
+}
+
+export function utf8Codec(value: string, mode: ToolMode) {
+  return mode === "decode" ? hexToText(value) : textToHex(value).match(/.{2}/g)?.join(" ") ?? "";
+}
+
+export async function jsonToYaml(value: string) {
+  const { stringify } = await import("yaml");
+  const data = parseJsonSafely(value);
+  return stringify(data, { lineWidth: 0 });
+}
+
+export async function md5Hash(value: string) {
+  const { md5 } = await import("js-md5");
+  return md5(value);
+}
+
+export async function formatXml(value: string) {
+  if (/<!DOCTYPE|<!ENTITY/i.test(value)) throw new Error("XML document types and entities are not supported.");
+  const [{ default: format }, { SaxesParser }] = await Promise.all([import("xml-formatter"), import("saxes")]);
+  new SaxesParser({ xmlns: true }).write(value).close();
+  return format(value, { indentation: "  ", lineSeparator: "\n", collapseContent: true, throwOnFailure: true });
+}
+
+export async function minifyHtml(value: string) {
+  const { minify } = await import("#html-minifier");
+  return minify(value, {
+    collapseWhitespace: true,
+    conservativeCollapse: true,
+    removeComments: true
+  });
+}
