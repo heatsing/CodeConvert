@@ -13,7 +13,7 @@ const limited: Record<string, string> = {
 };
 
 // Browser fixture checks cover uploaded binary files and the isolated regex worker.
-export const browserVerifiedTools = new Set(["pdf-to-markdown-converter", "word-to-markdown-converter", "regex-tester"]);
+export const browserVerifiedTools = new Set(["pdf-to-markdown-converter", "word-to-markdown-converter", "regex-tester", "image-to-text-converter", "online-notepad", "copy-and-paste-symbols"]);
 
 // Promotion requires executable examples. Navigation, metadata and sitemap share this rule.
 export function getToolCapability(path: string): ToolCapability {
@@ -41,6 +41,6 @@ export function unavailableToolReason(name: string) {
   if (/css minifier|minify css|yaml to json|toml to json|ini to json|yaml to xml|xml to yaml|yaml to csv|csv to yaml|xml to csv|json to toml|json to ini/.test(title)) return "This conversion needs a format-specific parser that is not available yet. Your input has been kept unchanged.";
   if (/minify html|minify xml|html minifier|xml minifier|curl to php|quoted printable|wingdings translator|base64 to image|image to base64/.test(title)) return "This conversion is not implemented reliably yet. Your input has been kept unchanged; no result has been generated.";
   if (/^(css|scss|less|sass|stylus) to (css|scss|less|sass|stylus)/.test(title)) return "This preprocessor conversion is not implemented. Use a compiler for the requested language; your source has been kept unchanged.";
-  if (/apa citation generator|unit test|code summarizer|code commenter|api code|sql query|shell script|dockerfile|code snippet|readme generator|code refactor|code optimizer/.test(title)) return "This generator is not connected to a code analysis or generation engine. No result has been generated from your input.";
+  if (/unit test|code summarizer|code commenter|api code|sql query|shell script|dockerfile|code snippet|readme generator|code refactor|code optimizer/.test(title)) return "This generator is not connected to a code analysis or generation engine. No result has been generated from your input.";
   return null;
 }

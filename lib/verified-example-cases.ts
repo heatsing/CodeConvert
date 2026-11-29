@@ -1,3 +1,4 @@
+import { textUtilityProcessors } from "./text-utility-processors.ts";
 import { a1z26Decode, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
 import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
 import { qrCodeSvg } from "./qr-code-tool.ts";
@@ -155,6 +156,41 @@ for (const [slug, parser, input] of [
   ["mdx-formatter", "mdx", '# Heading\n\n<Component title="Hi" enabled={true}/>' ]
 ]) {
   add([slug], [sample("Format a sample", "Normalize spacing and indentation with the language parser.", input)], (value) => formatSource(value, parser));
+}
+
+const textSamplesBySlug: Record<string, [string, string]> = {
+  "apa-citation-generator": ["Website citation", "Example Organization\n2026, November 29\nA guide to public records\nExample Organization\nhttps://example.com/guide"],
+  "ascii-art-generator": ["ASCII text banner", "Hi"],
+  "character-remover": ["Remove selected characters", "-!\nwell-known!"],
+  "compare-two-lists": ["Shared and unique items", "red\nblue\nred\n---\nblue\ngreen"],
+  "duplicate-line-remover": ["Keep the earliest occurrence", "alpha\nbeta\nalpha"],
+  "duplicate-word-finder": ["Find repeated words", "Tea, tea; coffee. COFFEE. Chocolate."],
+  "em-dash-remover": ["Replace only the em dash", "Hello—world. Keep 2024–2026."],
+  "email-extractor": ["Find and deduplicate addresses", "Write to support@example.com or help+docs@example.org. support@example.com"],
+  "find-and-replace-text": ["Replace literal text", "dog\ncat\nA dog and another dog."],
+  "hieroglyphics-translator": ["Decorative Unicode glyphs", "ABC"],
+  "invisible-text-generator": ["Three zero-width spaces", "3"],
+  "lorem-ipsum-generator": ["Two filler paragraphs", "2"],
+  "nato-phonetic-alphabet-translator": ["Spell letters by radio", "CAT 7"],
+  "number-sorter": ["Sort signed numbers and decimals", "7, -1; 2.5 02"],
+  "number-to-words-converter": ["Write a negative decimal", "-25.07"],
+  "online-sentence-counter": ["Count sentences", "Hello there. Are you ready? Great!"],
+  "phonetic-spelling-tool": ["Spell words with NATO letter names", "A B C"],
+  "pig-latin-translator": ["Convert English words", "Hello, apple!"],
+  "plain-text-converter": ["Convert HTML to plain text", "<p>Hello <strong>world</strong>.</p>"],
+  "remove-line-breaks": ["Join text lines", "One\nTwo\n\nThree"],
+  "remove-text-formatting": ["Remove HTML markup", "<p>Tea &amp; coffee</p>"],
+  "remove-underscores": ["Replace underscores", "hello_world"],
+  "repeat-text-generator": ["Repeat three times", "3\nhello"],
+  "reverse-text-generator": ["Reverse text with Unicode", "Hi 👩‍💻"],
+  "roman-numeral-dates": ["Convert a complete date", "2026-11-29"],
+  "sentence-case-converter": ["Normalize sentence case", "HELLO THERE. HOW ARE YOU?"],
+  "shakespeare-translator": ["Replace familiar phrases", "Good morning! Thank you."],
+  "sort-words-alphabetically": ["Sort words by English collation", "Pear apple banana"],
+  "text-compare": ["Compare edited lines", "unchanged\nold line\n---\nunchanged\nnew line"],
+};
+for (const [slug, [title, input]] of Object.entries(textSamplesBySlug)) {
+  add([slug], [sample(title, title + ".", input)], textUtilityProcessors[slug]);
 }
 
 export async function generateVerifiedExamples() {
