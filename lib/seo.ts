@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
 import type { OnlineTool } from "@/lib/online-tools";
 import { intentKeywords, keywordVariants, uniqueKeywords } from "@/lib/seo-keywords";
-import { siteAvailableLanguages, siteIconUrl, siteLogoUrl, siteOpenGraphAlternateLocales, siteOpenGraphLocale, siteUrl } from "@/lib/site";
+import { siteAvailableLanguages, siteIconUrl, siteLogoUrl, siteOpenGraphLocale, siteUrl } from "@/lib/site";
 import {
   getCoreToolHeader,
   getCoreToolMetaDescription,
@@ -110,7 +110,6 @@ export function buildMetadata({
       siteName: brandName,
       type: "website",
       locale: siteOpenGraphLocale,
-      alternateLocale: siteOpenGraphAlternateLocales,
       images: [
         {
           url: imageUrl,

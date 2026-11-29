@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { I18nProvider } from "@/lib/i18n";
 import { SiteHeader } from "@/components/site-header";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { SiteFooter } from "@/components/site-footer";
@@ -51,16 +50,14 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <GoogleAnalytics />
-        <I18nProvider>
-          <SiteHeader />
-          <div className="site-columns">
-            <ToolNavigation />
-            <div className="flex min-w-0 flex-col">
-              <div className="flex-1">{children}</div>
-              <SiteFooter />
-            </div>
+        <SiteHeader />
+        <div className="site-columns">
+          <ToolNavigation />
+          <div className="flex min-w-0 flex-col">
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
           </div>
-        </I18nProvider>
+        </div>
       </body>
     </html>
   );
