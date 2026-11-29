@@ -76,7 +76,7 @@ export function HomeDirectory() {
 
   return (
     <main id="top" className="page-column grid gap-6 text-sm">
-      <section className="rounded-xl border bg-slate-50 px-4 py-7 sm:px-7">
+      <section className="rounded-xl border px-4 py-7 sm:px-7">
         <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
           {t("home.title.prefix")} <span className="text-orange-600">{t("home.title.highlight")}</span>
         </h1>
