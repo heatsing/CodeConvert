@@ -1,0 +1,68 @@
+{
+  "slug": "json-to-any",
+  "title": "JSON to Any",
+  "h1": "JSON to Any",
+  "description": "Convert JSON to CSV, YAML, XML, TypeScript, Java, or Python, or parse and format JSON in your browser.",
+  "intro": "JSON to Any converts the same JSON input to multiple formats. Choose CSV for spreadsheet rows, YAML for configuration, XML for markup, or JSON Parse to check the syntax and format the original data.",
+  "audience": "Developers, data analysts, and documentation writers",
+  "input": "Valid JSON text. Use a JSON object or an array of objects for CSV.",
+  "outcome": "CSV, formatted JSON, YAML, XML, or a code model in the selected language.",
+  "review": "Check the selected format and how it represents nested data and types.",
+  "bestFor": "Reusing a JSON sample across spreadsheets, configuration files, and source code.",
+  "steps": [
+    "Paste valid JSON into the input editor.",
+    "Choose the output format.",
+    "Select Run Tool to convert or parse the input.",
+    "Review the result, then copy or download it."
+  ],
+  "useCases": [
+    "Convert JSON to CSV for use in a spreadsheet.",
+    "Parse JSON and read deeply nested objects.",
+    "Convert JSON to YAML for a configuration file.",
+    "Generate a data model from a sample JSON object."
+  ],
+  "tips": [
+    "Use a JSON object or a list of objects for CSV.",
+    "Quote large identifiers before converting to formats that use JavaScript number values.",
+    "Use XML-compatible keys when converting to XML.",
+    "Review inferred field types before using a generated model."
+  ],
+  "commonMistakes": [
+    "Pasting JavaScript syntax instead of valid JSON.",
+    "Selecting CSV for an array of scalar values.",
+    "Treating a model inferred from one sample as a complete schema."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I convert JSON to CSV?",
+      "answer": "Choose CSV, paste a JSON object or an array of objects, and run the tool. The object keys become column headers."
+    },
+    {
+      "question": "Can JSON to Any parse JSON?",
+      "answer": "Choose JSON Parse to check JSON syntax and display the same data with readable indentation."
+    },
+    {
+      "question": "Can I switch between YAML and XML without re-entering JSON?",
+      "answer": "Yes. The input stays in the editor when you change the output format."
+    }
+  ],
+  "relatedTools": [
+    "csv-to-json",
+    "json-formatter",
+    "json-validator"
+  ],
+  "keywords": [
+    "json to any",
+    "json to csv",
+    "json to parse",
+    "json to yaml",
+    "json to xml",
+    "convert json",
+    "json to typescript",
+    "json to java",
+    "json to python"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "csv", "label": "CSV", "extension": "csv", "legacy": ["json-to-csv"] },
+  { "id": "parse", "label": "JSON Parse", "extension": "json", "legacy": ["json-to-parse", "json-parser"] },
+  { "id": "yaml", "label": "YAML", "extension": "yaml", "legacy": ["json-to-yaml", "json-to-yaml-converter"] },
+  { "id": "xml", "label": "XML", "extension": "xml", "legacy": ["json-to-xml"] },
+  { "id": "typescript", "label": "TypeScript", "extension": "ts", "legacy": ["json-to-typescript"] },
+  { "id": "java", "label": "Java", "extension": "java", "legacy": ["json-to-java"] },
+  { "id": "python", "label": "Python", "extension": "py", "legacy": ["json-to-python"] }
+]

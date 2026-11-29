@@ -323,20 +323,6 @@
       "output": "&copy; <script> ≂̸"
     }
   ],
-  "json-to-csv": [
-    {
-      "title": "Quoted values",
-      "description": "Commas, quotes and newlines are quoted correctly in CSV cells.",
-      "input": "[{\"name\":\"Smith, Alice\",\"note\":\"She said \\\"hi\\\"\\nagain\"}]",
-      "output": "\"name\",\"note\"\r\n\"Smith, Alice\",\"She said \"\"hi\"\"\nagain\""
-    },
-    {
-      "title": "Spreadsheet formula protection",
-      "description": "Formula-like text is prefixed with an apostrophe for spreadsheet safety.",
-      "input": "[{\"name\":\"=1+1\",\"count\":2},{\"name\":\"李😀\",\"count\":3}]",
-      "output": "\"name\",\"count\"\r\n\"'=1+1\",\"2\"\r\n\"李😀\",\"3\""
-    }
-  ],
   "csv-to-json": [
     {
       "title": "Quoted multiline cells",
@@ -349,62 +335,6 @@
       "description": "Empty cells remain empty strings; values are not silently coerced into numbers.",
       "input": "name,id,note\n李😀,001,",
       "output": "[\n  {\n    \"name\": \"李😀\",\n    \"id\": \"001\",\n    \"note\": \"\"\n  }\n]"
-    }
-  ],
-  "json-to-xml": [
-    {
-      "title": "Nested values",
-      "description": "Arrays become item elements under the containing key.",
-      "input": "{\"user\":{\"name\":\"李\"},\"roles\":[\"editor\",\"reader\"]}",
-      "output": "<root><user><name>李</name></user><roles><item>editor</item><item>reader</item></roles></root>"
-    },
-    {
-      "title": "Escaped text",
-      "description": "Markup punctuation in string values is escaped as XML text.",
-      "input": "{\"message\":\"<b> & hello\"}",
-      "output": "<root><message>&lt;b&gt; &amp; hello</message></root>"
-    }
-  ],
-  "json-to-typescript": [
-    {
-      "title": "Model fields",
-      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
-      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
-      "output": "interface GeneratedModel {\n  \"name\": string;\n  \"count\": number;\n  \"active\": boolean;\n}"
-    },
-    {
-      "title": "Containers and null",
-      "description": "Unknown container values and null receive general types.",
-      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
-      "output": "interface GeneratedModel {\n  \"items\": unknown[];\n  \"meta\": Record<string, unknown>;\n  \"optional\": null;\n}"
-    }
-  ],
-  "json-to-java": [
-    {
-      "title": "Model fields",
-      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
-      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
-      "output": "import java.util.List;\nimport java.util.Map;\n\npublic class GeneratedModel {\n  public String name;\n  public double count;\n  public boolean active;\n}"
-    },
-    {
-      "title": "Containers and null",
-      "description": "Unknown container values and null receive general types.",
-      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
-      "output": "import java.util.List;\nimport java.util.Map;\n\npublic class GeneratedModel {\n  public List<Object> items;\n  public Map<String, Object> meta;\n  public Object optional;\n}"
-    }
-  ],
-  "json-to-python": [
-    {
-      "title": "Model fields",
-      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
-      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
-      "output": "from dataclasses import dataclass\nfrom typing import Any\n\n@dataclass\nclass GeneratedModel:\n    name: str\n    count: int\n    active: bool"
-    },
-    {
-      "title": "Containers and null",
-      "description": "Unknown container values and null receive general types.",
-      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
-      "output": "from dataclasses import dataclass\nfrom typing import Any\n\n@dataclass\nclass GeneratedModel:\n    items: list[Any]\n    meta: dict[str, Any]\n    optional: Any"
     }
   ],
   "binary-code-translator": [
@@ -783,20 +713,6 @@
       "output": "Hello\nworld"
     }
   ],
-  "json-to-yaml": [
-    {
-      "title": "Nested JSON",
-      "description": "Objects and arrays stay structured.",
-      "input": "{\"owner\":\"Ada\",\"ready\":true,\"tags\":[\"docs\",\"dev\"]}",
-      "output": "owner: Ada\nready: true\ntags:\n  - docs\n  - dev\n"
-    },
-    {
-      "title": "String literals",
-      "description": "YAML quotes a string when needed to retain its type.",
-      "input": "{\"text\":\"123\",\"state\":\"true\",\"empty\":null}",
-      "output": "text: \"123\"\nstate: \"true\"\nempty: null\n"
-    }
-  ],
   "markdown-table-generator": [
     {
       "title": "Markdown table from rows",
@@ -903,6 +819,156 @@
       "description": "Normalize spacing and indentation with the language parser.",
       "input": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>",
       "output": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>\n"
+    }
+  ],
+  "json-to-any": [
+    {
+      "title": "Quoted values",
+      "description": "Commas, quotes and newlines are quoted correctly in CSV cells.",
+      "input": "[{\"name\":\"Smith, Alice\",\"note\":\"She said \\\"hi\\\"\\nagain\"}]",
+      "mode": "csv",
+      "output": "\"name\",\"note\"\r\n\"Smith, Alice\",\"She said \"\"hi\"\"\nagain\""
+    },
+    {
+      "title": "Spreadsheet formula protection",
+      "description": "Formula-like text is prefixed with an apostrophe for spreadsheet safety.",
+      "input": "[{\"name\":\"=1+1\",\"count\":2},{\"name\":\"李😀\",\"count\":3}]",
+      "mode": "csv",
+      "output": "\"name\",\"count\"\r\n\"'=1+1\",\"2\"\r\n\"李😀\",\"3\""
+    },
+    {
+      "title": "Nested JSON",
+      "description": "Objects and arrays stay structured.",
+      "input": "{\"owner\":\"Ada\",\"ready\":true,\"tags\":[\"docs\",\"dev\"]}",
+      "mode": "yaml",
+      "output": "owner: Ada\nready: true\ntags:\n  - docs\n  - dev\n"
+    },
+    {
+      "title": "String literals",
+      "description": "YAML quotes a string when needed to retain its type.",
+      "input": "{\"text\":\"123\",\"state\":\"true\",\"empty\":null}",
+      "mode": "yaml",
+      "output": "text: \"123\"\nstate: \"true\"\nempty: null\n"
+    },
+    {
+      "title": "Nested values",
+      "description": "Arrays become item elements under the containing key.",
+      "input": "{\"user\":{\"name\":\"李\"},\"roles\":[\"editor\",\"reader\"]}",
+      "mode": "xml",
+      "output": "<root><user><name>李</name></user><roles><item>editor</item><item>reader</item></roles></root>"
+    },
+    {
+      "title": "Escaped text",
+      "description": "Markup punctuation in string values is escaped as XML text.",
+      "input": "{\"message\":\"<b> & hello\"}",
+      "mode": "xml",
+      "output": "<root><message>&lt;b&gt; &amp; hello</message></root>"
+    },
+    {
+      "title": "Model fields",
+      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
+      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
+      "mode": "typescript",
+      "output": "interface GeneratedModel {\n  \"name\": string;\n  \"count\": number;\n  \"active\": boolean;\n}"
+    },
+    {
+      "title": "Containers and null",
+      "description": "Unknown container values and null receive general types.",
+      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
+      "mode": "typescript",
+      "output": "interface GeneratedModel {\n  \"items\": unknown[];\n  \"meta\": Record<string, unknown>;\n  \"optional\": null;\n}"
+    },
+    {
+      "title": "Model fields",
+      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
+      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
+      "mode": "java",
+      "output": "import java.util.List;\nimport java.util.Map;\n\npublic class GeneratedModel {\n  public String name;\n  public double count;\n  public boolean active;\n}"
+    },
+    {
+      "title": "Containers and null",
+      "description": "Unknown container values and null receive general types.",
+      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
+      "mode": "java",
+      "output": "import java.util.List;\nimport java.util.Map;\n\npublic class GeneratedModel {\n  public List<Object> items;\n  public Map<String, Object> meta;\n  public Object optional;\n}"
+    },
+    {
+      "title": "Model fields",
+      "description": "Types are inferred from this sample only; the result is not a schema guarantee.",
+      "input": "{\"name\":\"Alice\",\"count\":2,\"active\":true}",
+      "mode": "python",
+      "output": "from dataclasses import dataclass\nfrom typing import Any\n\n@dataclass\nclass GeneratedModel:\n    name: str\n    count: int\n    active: bool"
+    },
+    {
+      "title": "Containers and null",
+      "description": "Unknown container values and null receive general types.",
+      "input": "{\"items\":[],\"meta\":{},\"optional\":null}",
+      "mode": "python",
+      "output": "from dataclasses import dataclass\nfrom typing import Any\n\n@dataclass\nclass GeneratedModel:\n    items: list[Any]\n    meta: dict[str, Any]\n    optional: Any"
+    },
+    {
+      "title": "Nested values",
+      "description": "Objects, arrays, booleans and null remain JSON values after formatting.",
+      "input": "{\"user\":{\"name\":\"李\"},\"items\":[1,true,null]}",
+      "mode": "parse",
+      "output": "{ \"user\": { \"name\": \"李\" }, \"items\": [1, true, null] }\n"
+    },
+    {
+      "title": "Large identifier",
+      "description": "Formatting preserves this numeric token beyond the JavaScript safe integer range.",
+      "input": "{\"id\":9007199254740993,\"message\":\"Hello 😀\"}",
+      "mode": "parse",
+      "output": "{ \"id\": 9007199254740993, \"message\": \"Hello 😀\" }\n"
+    }
+  ],
+  "typescript-beautifier": [
+    {
+      "title": "Typed record",
+      "description": "Type annotations are retained while spacing is normalized.",
+      "input": "type User={name:string;active:boolean};",
+      "output": "type User = { name: string; active: boolean };\n"
+    },
+    {
+      "title": "Typed function",
+      "description": "Formatting does not execute or type-check this function.",
+      "input": "function greet(name:string):string{return `Hello ${name}`}",
+      "output": "function greet(name: string): string {\n  return `Hello ${name}`;\n}\n"
+    }
+  ],
+  "scss-beautifier": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "$gap:1rem;.card{padding:$gap;&:hover{color:red}}",
+      "output": "$gap: 1rem;\n.card {\n  padding: $gap;\n  &:hover {\n    color: red;\n  }\n}\n"
+    }
+  ],
+  "yaml-beautifier": [
+    {
+      "title": "Nested YAML",
+      "description": "Nested list indentation is preserved by the YAML parser.",
+      "input": "root:\n  items:\n  - one\n  - two\n",
+      "output": "root:\n  items:\n    - one\n    - two\n"
+    },
+    {
+      "title": "Quoted value",
+      "description": "Quoted punctuation is treated as string content.",
+      "input": "message: \"a: b # text\"\nenabled: true\n",
+      "output": "message: \"a: b # text\"\nenabled: true\n"
+    }
+  ],
+  "markdown-beautifier": [
+    {
+      "title": "List formatting",
+      "description": "Markdown list indentation is normalized.",
+      "input": "# Title\n\n* one\n* two\n",
+      "output": "# Title\n\n- one\n- two\n"
+    },
+    {
+      "title": "Code fence",
+      "description": "Code fences remain part of the Markdown document.",
+      "input": "Text with **bold**.\n\n```text\nhello 😀\n```\n",
+      "output": "Text with **bold**.\n\n```text\nhello 😀\n```\n"
     }
   ],
   "apa-citation-generator": [

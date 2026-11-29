@@ -1,10 +1,15 @@
+import jsonFormats from "./data/json-to-any-formats.json" with { type: "json" };
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
       { source: "/morse-decode", destination: "/morse-code-decoder", permanent: true },
-      { source: "/base64-to-json", destination: "/base64-encode?mode=decode-json", permanent: true }
+      { source: "/base64-to-json", destination: "/base64-encode?mode=decode-json", permanent: true },
+      ...jsonFormats.flatMap(({ id, legacy }) => legacy.map((slug) => ({
+        source: `/${slug}`, destination: `/json-to-any?format=${id}`, permanent: true
+      })))
     ];
   },
   async headers() {

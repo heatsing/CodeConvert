@@ -1,3 +1,4 @@
+import { jsonToAny } from "./json-to-any.ts";
 import { textUtilityProcessors } from "./text-utility-processors.ts";
 import { a1z26Decode, base64Codec, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
 import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
@@ -159,6 +160,14 @@ for (const [slug, parser, input] of [
   ["mdx-formatter", "mdx", '# Heading\n\n<Component title="Hi" enabled={true}/>' ]
 ]) {
   add([slug], [sample("Format a sample", "Normalize spacing and indentation with the language parser.", input)], (value) => formatSource(value, parser));
+}
+
+const jsonAnyTargets = ["csv", "yaml", "xml", "typescript", "java", "python"] as const;
+const combinedJsonExamples = jsonAnyTargets.flatMap((mode) => verifiedExampleCases[`json-to-${mode}`].examples.map((example) => ({ ...example, mode })));
+for (const mode of jsonAnyTargets) delete verifiedExampleCases[`json-to-${mode}`];
+add(["json-to-any"], [...combinedJsonExamples, ...jsonSamples.map((example) => ({ ...example, mode: "parse" }))], (input, mode) => jsonToAny(input, mode ?? "csv"));
+for (const [slug, parser] of [["typescript", "typescript"], ["scss", "scss"], ["yaml", "yaml"], ["markdown", "markdown"]]) {
+  add([`${slug}-beautifier`], verifiedExampleCases[`${slug}-formatter`].examples, (input) => formatSource(input, parser));
 }
 
 const textSamplesBySlug: Record<string, [string, string]> = {

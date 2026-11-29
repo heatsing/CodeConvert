@@ -1,3 +1,4 @@
+import jsonFormats from "@/data/json-to-any-formats.json";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SeoContentLabel } from "@/components/seo-content-label";
@@ -73,7 +74,8 @@ function uniqueRelatedLinks(title: string, category: string, categoryLabel: stri
 function configuredRelatedLinks(slugs: string[]) {
   const links: Array<(typeof directoryTools)[number] | (typeof onlineTools)[number]> = [];
 
-  for (const slug of slugs) {
+  for (const requestedSlug of slugs) {
+    const slug = jsonFormats.some(({ legacy }) => legacy.includes(requestedSlug)) ? "json-to-any" : requestedSlug;
     if (!getToolCapability(slug).discoverable) continue;
     const href = `/${slug.replace(/^\/|\/$/g, "")}`;
     const directoryTool = directoryTools.find((tool) => tool.href === href);
