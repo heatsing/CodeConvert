@@ -1,7 +1,7 @@
-import { decodeUrlText } from "./browser-text-codecs.ts";
-import { hexToText, parseJsonSafely, textToHex } from "./tool-processors.ts";
+import { decodeUrlText, encodeBase64Text } from "./browser-text-codecs.ts";
+import { decodeBase64Text, formatJson, hexToText, parseJsonSafely, textToHex } from "./tool-processors.ts";
 
-export type ToolMode = "encode" | "decode" | "format" | "minify";
+export type ToolMode = "encode" | "decode" | "decode-json" | "format" | "minify";
 
 export function a1z26Decode(input: string) {
   const text = input.trim();
@@ -78,6 +78,11 @@ export function unstringifyJson(value: string) {
   const decoded = parseJsonSafely(value);
   if (typeof decoded !== "string") throw new Error("Enter a JSON string surrounded by double quotes.");
   return decoded;
+}
+
+export function base64Codec(value: string, mode: ToolMode) {
+  if (mode === "decode-json") return formatJson(decodeBase64Text(value));
+  return mode === "decode" ? decodeBase64Text(value) : encodeBase64Text(value);
 }
 
 export function urlCodec(value: string, mode: ToolMode) {

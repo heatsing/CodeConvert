@@ -98,7 +98,6 @@ function howHeading(title: string) {
   if (lowerTitle.includes("xml to json")) return "How to Convert XML to JSON?";
   if (lowerTitle.includes("html to markdown")) return "How to Convert HTML to Markdown?";
   if (lowerTitle.includes("json formatter")) return "How to Format JSON?";
-  if (lowerTitle.includes("base64 to json")) return "How to Decode Base64 to JSON?";
   if (lowerTitle.includes("base64 decode") || lowerTitle.includes("base64 to text")) return "How to Decode Base64 Text?";
   if (lowerTitle.includes("base64")) return copySafeHowHeading(title);
   if (lowerTitle.includes("remove line breaks")) return "How to Remove Line Breaks?";

@@ -1,5 +1,5 @@
 import { textUtilityProcessors } from "./text-utility-processors.ts";
-import { a1z26Decode, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
+import { a1z26Decode, base64Codec, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
 import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
 import { qrCodeSvg } from "./qr-code-tool.ts";
 import { decodeJwt, hexToText, minifyJson, textToHex, unicodeDecode } from "./tool-processors.ts";
@@ -28,10 +28,13 @@ add(["html-formatter"], [sample("Nested tags", "Markup is formatted without rend
 add(["yaml-formatter"], [sample("Nested YAML", "Nested list indentation is preserved by the YAML parser.", 'root:\n  items:\n  - one\n  - two\n'), sample("Quoted value", "Quoted punctuation is treated as string content.", 'message: "a: b # text"\nenabled: true\n')], (input) => formatSource(input, "yaml"));
 add(["markdown-formatter"], [sample("List formatting", "Markdown list indentation is normalized.", '# Title\n\n* one\n* two\n'), sample("Code fence", "Code fences remain part of the Markdown document.", 'Text with **bold**.\n\n```text\nhello 😀\n```\n')], (input) => formatSource(input, "markdown"));
 add(["graphql-formatter"], [sample("Query fields", "The query is formatted without sending it to a GraphQL server.", '{user(id:1){name email}}'), sample("Named operation", "Variables and a named operation are preserved.", 'query GetUser($id:ID!){user(id:$id){name}}')], (input) => formatSource(input, "graphql"));
-add(["base64-encode"], textSamples, encodeBase64Text);
+add(["base64-encode"], [
+  ...textSamples,
+  sample("Decode text", "Choose Decode to recover the original text.", encodeBase64Text("你好 😀"), "decode"),
+  sample("Decode to JSON", "Decode and format JSON stored as Base64.", encodeBase64Text(jsonSamples[0].input), "decode-json")
+], (input, mode) => base64Codec(input, (mode ?? "encode") as ToolMode));
 add(["base64-decode"], textSamples.map((entry) => ({ ...entry, input: encodeBase64Text(entry.input) })), decodeBase64Text);
 add(["base64-encode-and-decode"], [sample("Encode UTF-8", "Choose Encode to turn this text into Base64.", "你好 😀", "encode"), sample("Decode UTF-8", "Choose Decode to recover the original Unicode text.", encodeBase64Text("你好 😀"), "decode")], (input, mode) => mode === "decode" ? decodeBase64Text(input) : encodeBase64Text(input));
-add(["base64-to-json"], jsonSamples.map((entry) => ({ ...entry, input: encodeBase64Text(entry.input) })), (input) => formatJson(decodeBase64Text(input)));
 add(["url-encode"], [sample("Query value", "Encode a parameter value before placing it in a URL.", "hello world & 你好 😀"), sample("Reserved characters", "Reserved URL characters are percent-encoded.", "a=b?x#fragment")], encodeURIComponent);
 add(["url-decode"], [sample("Unicode value", "Percent-encoded UTF-8 becomes readable text.", encodeURIComponent("hello world & 你好 😀")), sample("Reserved characters", "This decodes a single layer of percent encoding.", "a%3Db%3Fx%23fragment")], decodeUrlText);
 add(["html-decode"], [sample("Named and numeric entities", "Named entities and decimal or hexadecimal character references are decoded.", "&copy; &#20013;&#25991; &#x1F600; &amp;"), sample("Decode once", "A doubly escaped ampersand is decoded once; markup remains text output.", "&amp;copy; &lt;script&gt; &NotEqualTilde;")], decodeHtmlEntities);
@@ -90,7 +93,7 @@ add(["unicode-decode"], [
 add(["jwt-decode"], [
   sample("Inspect claims", "Read only. A decoded JWT is unverified.", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIn0.sample")
 ], decodeJwt);
-add(["morse-decode"], [
+add(["morse-code-decoder"], [
   sample("Morse code words", "A slash separates words.", "... --- ... / .---- ..---")
 ], morseDecode);
 add(["morse-code-translator"], [
