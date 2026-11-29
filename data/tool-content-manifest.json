@@ -42,6 +42,7 @@
   "jwt-decode",
   "markdown-formatter",
   "markdown-to-html",
+  "mdx-formatter",
   "query-string-parser",
   "regex-explainer",
   "regex-extractor",

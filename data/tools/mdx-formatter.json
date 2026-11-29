@@ -1,0 +1,62 @@
+{
+  "slug": "mdx-formatter",
+  "title": "MDX Formatter",
+  "h1": "MDX Formatter",
+  "description": "Format MDX in your browser with consistent indentation for Markdown and JSX.",
+  "intro": "MDX Formatter makes Markdown with JSX easier to read. It formats the source without running its components.",
+  "audience": "Documentation writers and web developers",
+  "input": "MDX source containing Markdown, JSX, or both.",
+  "outcome": "Formatted MDX ready to copy into your project.",
+  "review": "Check the formatting in your project's MDX preview.",
+  "bestFor": "Editing MDX pages, guides, and documentation.",
+  "steps": [
+    "Paste your MDX source into the input editor.",
+    "Select Run Tool to format it.",
+    "Review the output and correct any reported syntax errors.",
+    "Copy or download the formatted MDX."
+  ],
+  "useCases": [
+    "Format an MDX documentation page.",
+    "Align attributes in a JSX component in your docs.",
+    "Review Markdown mixed with JSX before merging a change.",
+    "Standardize the formatting of an MDX snippet."
+  ],
+  "tips": [
+    "Include complete opening and closing JSX tags.",
+    "Use valid JSX for component attributes.",
+    "Keep Markdown and JSX blocks separated where required.",
+    "Preview the formatted file in your own project."
+  ],
+  "commonMistakes": [
+    "Leaving JSX tags unclosed.",
+    "Pasting a fragment with missing Markdown delimiters.",
+    "Assuming source formatting verifies how components render."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What can MDX Formatter format?",
+      "answer": "It formats MDX source, including Markdown and JSX components."
+    },
+    {
+      "question": "Does MDX Formatter run JSX components?",
+      "answer": "It formats source code locally without executing the components."
+    },
+    {
+      "question": "What if my MDX has a syntax error?",
+      "answer": "Correct the reported syntax issue and run the formatter again."
+    }
+  ],
+  "relatedTools": [
+    "markdown-formatter",
+    "react-formatter",
+    "html-formatter"
+  ],
+  "keywords": [
+    "mdx formatter",
+    "format mdx",
+    "format markdown with jsx"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}

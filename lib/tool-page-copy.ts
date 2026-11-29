@@ -100,7 +100,8 @@ function specificDirectoryMetaDescription(tool: DirectoryTool) {
     "JSON Formatter": "Free JSON Formatter online. Format, validate, and beautify JSON data in your browser, then copy or download clean structured output.",
     "JSON5 Formatter": "Free JSON5 Formatter online. Format JSON5 data with comments and relaxed syntax, then copy or download readable output.",
     "JSON Formatter & Minifier": "Free JSON Formatter and Minifier online. Beautify JSON for reading or minify JSON for compact sharing, then copy the result.",
-    "JSON Beautifier": "Free JSON Beautifier online. Turn compact or messy JSON into readable structured data with clean indentation and copy-ready output.",
+    "MDX Formatter": "MDX Formatter formats Markdown with JSX. Paste MDX, run the formatter, and copy or download the formatted output.",
+    "JSON Beautifier": "JSON Beautify makes compact or unevenly indented JSON easier to read. Paste valid JSON, run the tool, and copy the formatted output.",
     "JSON Validator": "Free JSON Validator online. Check JSON syntax, inspect formatting issues, and copy or download the corrected structured output.",
     "JSON Viewer": "Free JSON Viewer online. Paste JSON data to inspect nested objects, arrays, and readable formatting in a clean browser workspace.",
     "JSON Editor": "Free JSON Editor online. Edit, format, and review JSON data side by side before copying or downloading the cleaned result.",
@@ -251,6 +252,8 @@ function directoryTitle(tool: DirectoryTool) {
     "XML to JSON": "XML to JSON Converter",
     "HTML to Markdown": "HTML to Markdown Converter",
     "JSON Formatter": "JSON Formatter",
+    "JSON Beautifier": "JSON Beautify",
+    "MDX Formatter": "MDX Formatter",
     "Base64 Encode": "Base64 Encoder",
     "Remove Line Breaks": "Remove Line Breaks from Text"
   };

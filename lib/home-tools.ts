@@ -30,7 +30,7 @@ const internalToolMap: Partial<Record<ToolSlug, string>> = {
   "code-to-pdf": "Prepare code documents"
 };
 
-export const categories = ["Popular", "Text", "Font Styles", "Encode", "Decode", "Encoding", "Convert", "Utility", "Format", "Beautifiers", "Security", "Network", "Regex", "Code"] as const;
+export const categories = ["Popular", "Code", "Text", "Font Styles", "Encode", "Decode", "Encoding", "Convert", "Utility", "Format", "Beautifiers", "Security", "Network", "Regex"] as const;
 
 export function getCategoryLabel(category: string) {
   return category === "Text" ? "Text Tools" : category;
@@ -240,13 +240,13 @@ const rawDirectoryTools: DirectoryTool[] = [
   { name: "File Hex Converter", description: "Convert text and hex bytes", category: "Convert", href: "/tools/code-converter", iconName: "fileText", accent: "text-red-700 bg-red-50" },
   { name: "HEX to RGB", description: "Convert HEX colors to RGB", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-rose-600 bg-rose-50" },
   { name: "RGB to HEX", description: "Convert RGB colors to HEX", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-rose-600 bg-rose-50" },
-  { name: "Text to HEX", description: "Encode text as HEX", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-red-600 bg-red-50" },
+  { name: "Text to HEX", description: "Encode text as HEX", category: "Code", href: "/tools/code-converter", iconName: "code", accent: "text-red-600 bg-red-50" },
   { name: "HEX to Text", description: "Decode UTF-8 hexadecimal bytes into text", category: "Decode", href: "/tools/code-converter", iconName: "message", accent: "text-red-600 bg-red-50" },
   { name: "Decimal to HEX", description: "Convert decimal numbers to HEX", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-amber-700 bg-amber-50" },
   { name: "HEX to Decimal", description: "Convert HEX numbers to decimal", category: "Convert", href: "/tools/code-converter", iconName: "message", accent: "text-amber-700 bg-amber-50" },
   { name: "Binary Code Translator", description: "Translate binary code", headerDescription: "Convert plain text to binary code or translate binary code back into readable text using a simple online binary translator.", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-slate-700 bg-slate-100" },
   { name: "Binary to Text", description: "Convert binary to text", category: "Convert", href: "/tools/code-converter", iconName: "message", accent: "text-slate-700 bg-slate-100" },
-  { name: "Text to Binary", description: "Convert text to binary", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-slate-700 bg-slate-100" },
+  { name: "Text to Binary", description: "Convert text to binary", category: "Code", href: "/tools/code-converter", iconName: "code", accent: "text-slate-700 bg-slate-100" },
   { name: "Octal to Decimal", description: "Convert octal numbers", category: "Convert", href: "/tools/code-converter", iconName: "message", accent: "text-indigo-600 bg-indigo-50" },
   { name: "Decimal to Octal", description: "Convert decimal to octal", category: "Convert", href: "/tools/code-converter", iconName: "code", accent: "text-indigo-600 bg-indigo-50" },
   { name: "Unix to Date", description: "Convert Unix timestamp to date", category: "Convert", href: "/tools/code-converter", iconName: "fileText", accent: "text-lime-700 bg-lime-50" },
@@ -301,7 +301,7 @@ const rawDirectoryTools: DirectoryTool[] = [
   { name: "Markdown Formatter", description: "Format Markdown text", category: "Format", href: "/tools/code-checker", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "YAML Formatter", description: "Format YAML text", category: "Format", href: "/tools/code-checker", iconName: "fileText", accent: "text-orange-700 bg-orange-50" },
   { name: "Minify HTML", description: "Minify HTML markup", category: "Format", href: "/tools/comment-remover", iconName: "eraser", accent: "text-orange-600 bg-orange-50" },
-  { name: "Minify JSON", description: "Minify JSON data", category: "Format", href: "/tools/comment-remover", iconName: "eraser", accent: "text-emerald-600 bg-emerald-50" },
+  { name: "Minify JSON", description: "Minify JSON data", category: "Code", href: "/tools/comment-remover", iconName: "eraser", accent: "text-emerald-600 bg-emerald-50" },
   { name: "Minify XML", description: "Minify XML markup", category: "Format", href: "/tools/comment-remover", iconName: "eraser", accent: "text-blue-600 bg-blue-50" },
   { name: "SQL Minifier", description: "Minify SQL queries", category: "Format", href: "/tools/comment-remover", iconName: "eraser", accent: "text-violet-700 bg-violet-50" },
   { name: "Lua Minifier", description: "Minify Lua code", category: "Format", href: "/tools/comment-remover", iconName: "eraser", accent: "text-blue-700 bg-blue-50" },

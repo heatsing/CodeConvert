@@ -2,7 +2,7 @@ import { textUtilityProcessors } from "./text-utility-processors.ts";
 import { a1z26Decode, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
 import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
 import { qrCodeSvg } from "./qr-code-tool.ts";
-import { decodeJwt, hexToText, minifyJson, unicodeDecode } from "./tool-processors.ts";
+import { decodeJwt, hexToText, minifyJson, textToHex, unicodeDecode } from "./tool-processors.ts";
 import { csvToMarkdown, htmlToMarkdown, markdownToHtml } from "./markdown-converters.ts";
 import { binaryToText, textToBinary, formatJson, formatSource, minifyJavaScript, csvToJson, jsonToCsv, jsonToXml, jsonToClass, decodeBase64Text, digestText } from "./tool-processors.ts";
 import { removeJavaScriptComments } from "./source-comments.ts";
@@ -192,6 +192,13 @@ const textSamplesBySlug: Record<string, [string, string]> = {
 for (const [slug, [title, input]] of Object.entries(textSamplesBySlug)) {
   add([slug], [sample(title, title + ".", input)], textUtilityProcessors[slug]);
 }
+
+add(["minify-json"], [sample("Compact nested JSON", "Keep string spaces and numeric tokens while removing formatting whitespace.", '{ "id": 9007199254740993, "text": "two words" }')], minifyJson);
+add(["text-to-hex"], [sample("UTF-8 bytes", "Represent multilingual text and emoji as hexadecimal bytes.", "Hi 中文 😀")], textToHex);
+add(["text-to-binary"], [sample("UTF-8 binary", "Represent each byte as eight binary digits.", "Hi 😀")], textToBinary);
+add(["html-beautifier"], verifiedExampleCases["html-formatter"].examples.filter((example) => !example.mode), (input) => formatSource(input, "html"));
+add(["xml-beautifier"], verifiedExampleCases["xml-formatter"].examples, formatXml);
+add(["javascript-beautifier"], jsSamples, (input) => formatSource(input, "javascript"));
 
 export async function generateVerifiedExamples() {
   const results: Record<string, VerifiedExample[]> = {};
