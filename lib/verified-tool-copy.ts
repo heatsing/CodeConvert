@@ -1,21 +1,21 @@
 import type { DirectoryTool } from "@/lib/home-tools";
 
 const titles: Record<string, string> = {
-  "/json-beautifier": "JSON Beautify"
+  "/json-beautifier": "JSON Beautify",
+  "/sentence-case-converter": "Sentence Case"
 };
 
 const descriptions: Record<string, string> = {
+  "/json-to-any": "converts or parses JSON in one workspace. Choose CSV, JSON Parse, YAML, XML, TypeScript, Java, or Python, then copy or download the result.",
+  "/wingdings-translator": "converts characters to their Unicode Wingdings symbols and back. Choose Encode or Decode before running.",
+  "/sentence-case-converter": "capitalizes the first letter of each sentence and lowercases the remaining letters.",
   "/csv-to-json": "turns CSV rows into a JSON array. The first row provides field names, and each remaining row becomes an object.",
-  "/json-to-csv": "turns JSON objects into CSV rows. Paste a JSON object or an array of objects and download the CSV.",
   "/csv-to-markdown": "turns comma-separated rows into a Markdown table. The first row becomes the table header.",
   "/markdown-table-generator": "builds a Markdown table from comma-separated rows. Put the column names in the first row.",
   "/json-beautifier": "makes compact or unevenly indented JSON easier to read. Paste valid JSON, run the tool, and copy the formatted output.",
   "/json-formatter": "validates JSON syntax and lets you choose readable indentation or compact output.",
   "/json-validator": "checks JSON syntax and formats valid input. Correct any reported error before running the tool again.",
   "/json-viewer": "displays formatted JSON so you can read nested objects and arrays.",
-  "/json-to-typescript": "generates a TypeScript interface from a sample JSON object.",
-  "/json-to-java": "generates a Java class from a sample JSON object.",
-  "/json-to-python": "generates a Python dataclass from a sample JSON object.",
   "/code-formatter": "formats JavaScript with consistent indentation and spacing.",
   "/code-beautifier": "makes compact JavaScript code easier to read by formatting it.",
   "/mdx-formatter": "formats Markdown with JSX. Paste MDX, run the formatter, and copy or download the formatted output.",

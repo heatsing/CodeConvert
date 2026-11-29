@@ -42,7 +42,6 @@ for (const canonicalUrl of urls) {
 
 const ghostChecks = [
   "/json-formatter-and-minifier",
-  "/json-to-yaml-converter",
   "/html-formatter-minifier-and-beautifier",
   "/constructor",
   "/__proto__",
@@ -79,6 +78,8 @@ for (const path of new Set(homepageLinks)) {
   if (!response.ok) failures.push(`${path}: homepage link returned ${response.status}`);
   await response.body?.cancel();
 }
+const jsonToolRedirect = await fetch(new URL("/json-to-xml", baseUrl), { redirect: "manual" });
+if (jsonToolRedirect.status !== 308 || jsonToolRedirect.headers.get("location") !== "/json-to-any?format=xml") failures.push("/json-to-xml: expected a permanent redirect to JSON to Any in XML mode.");
 const base64Redirect = await fetch(new URL("/base64-to-json", baseUrl), { redirect: "manual" });
 if (base64Redirect.status !== 308 || base64Redirect.headers.get("location") !== "/base64-encode?mode=decode-json") failures.push("/base64-to-json: expected a permanent redirect to the Base64 JSON mode.");
 const morseRedirect = await fetch(new URL("/morse-decode", baseUrl), { redirect: "manual" });

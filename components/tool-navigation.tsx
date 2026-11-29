@@ -9,6 +9,7 @@ import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { developerOnlineTools, languageOnlineTools } from "@/lib/online-tools";
 import { useI18n } from "@/lib/i18n";
 import { toolIcons } from "@/lib/tool-icons";
+import jsonFormats from "@/data/json-to-any-formats.json";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 
 const directory = directoryTools.filter(isDiscoverableTool);
@@ -34,6 +35,7 @@ const labels: Record<string, string> = {
 type SidebarTool = Pick<(typeof directory)[number], "name" | "href" | "iconName">;
 const toolByHref = new Map<string, SidebarTool>(groups.flatMap(({ tools }) => tools.map((tool) => [tool.href, tool])));
 const pinPreference = "codetools-pinned-tools";
+const mergedJsonPaths = new Set(jsonFormats.flatMap(({ legacy }) => legacy.map((slug) => `/${slug}`)));
 
 export function ToolNavigation() {
   const pathname = usePathname();
@@ -47,6 +49,7 @@ export function ToolNavigation() {
         const migrated = saved.map((href) => {
           if (href === "/morse-decode") return "/morse-code-decoder";
           if (href === "/base64-to-json") return "/base64-encode";
+          if (mergedJsonPaths.has(href)) return "/json-to-any";
           return href;
         });
         setPins(Array.from(new Set(migrated.filter((href): href is string => typeof href === "string" && toolByHref.has(href)))));

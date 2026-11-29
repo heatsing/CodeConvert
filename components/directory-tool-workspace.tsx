@@ -4,6 +4,8 @@ import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
 import { ownEntry } from "@/lib/own-entry";
+import { translateWingdings } from "@/lib/wingdings";
+import { defaultJsonFormat, jsonFormats, jsonToAny, parseJsonFormat } from "@/lib/json-to-any";
 import { useEffect, useId, useRef, useState } from "react";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
 import { Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
@@ -16,7 +18,7 @@ import { toolIcons } from "@/lib/tool-icons";
 import { parseRegexLiteral, runSafeRegex, type SafeRegexOperation } from "@/lib/safe-regex";
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "@/lib/browser-text-codecs";
 import { base32Alphabet, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
-import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
+import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatXml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
 import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, parseXml, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
 
 function localizedCategoryLabel(category: string, t: (key: string) => string) {
@@ -724,6 +726,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   assertToolInput(input);
   const value = input;
   const name = tool.name.toLowerCase();
+  if (name === "wingdings translator") return translateWingdings(value, mode);
   if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
   const textProcessor = ownEntry(textUtilityProcessors, tool.href.slice(1));
   if (textProcessor) return textProcessor(value);
@@ -735,7 +738,6 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name === "html formatter" && mode === "minify") return minifyHtml(value);
   if (name === "minify json" || (name === "json formatter" && mode === "minify")) return minifyJson(value);
   if (name === "md5 hash generator") return md5Hash(value);
-  if (name === "json to yaml") return jsonToYaml(value);
   const unavailable = unavailableToolReason(name);
   if (unavailable) throw new Error(unavailable);
   if (/json formatter|json beautifier/.test(name)) return formatJson(value);
@@ -765,9 +767,6 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   }
   if (name.includes("xpath tester")) return xpathLookup(value);
   if (name.includes("json diff") || name.includes("xml diff") || name.includes("file difference")) return diffBlocks(value);
-  if (name.includes("json to typescript")) return jsonToClass(value, "typescript");
-  if (name.includes("json to java")) return jsonToClass(value, "java");
-  if (name.includes("json to python")) return jsonToClass(value, "python");
   if (name.includes("json to c#")) return jsonToClass(value, "csharp");
 
   if (name.includes("xml validator")) { parseXml(value); return "Valid XML."; }
@@ -846,9 +845,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
 
   if (name.includes("csv to json")) return csvToJson(value);
   if (name.includes("tsv to json")) return csvToJson(value, "\t");
-  if (name.includes("json to csv")) return jsonToCsv(value);
   if (name.includes("json to tsv")) return jsonToCsv(value, "\t");
-  if (name.includes("json to xml")) return jsonToXml(value);
   if (name.includes("xml to json")) return xmlToJson(value);
   if (name.includes("csv to xml")) return jsonToXml(csvToJson(value));
 
@@ -1066,8 +1063,12 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const fileType = isOcr ? "image/png,image/jpeg,image/webp" : documentKind ? `.${documentKind}` : null;
   const [file, setFile] = useState<File | null>(null);
   const isQr = slug === "qr-code-generator";
+  const isJsonToAny = slug === "json-to-any";
+  const [jsonTarget, setJsonTarget] = useState(defaultJsonFormat);
+  const isCsvOutput = isJsonToAny && jsonTarget === "csv";
+  const isWingdings = slug === "wingdings-translator";
   const combinedBase64 = slug === "base64-encode";
-  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
+  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder", "wingdings-translator"].includes(slug);
   const minifier = ["json-formatter", "html-formatter"].includes(slug);
   const defaultMode = minifier ? "format" : "encode";
   const [mode, setMode] = useState<ToolMode>(defaultMode);
@@ -1092,6 +1093,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
     "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
     "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks.",
+    "wingdings-translator": mode === "decode" ? "Paste Unicode Wingdings symbols to recover the source characters." : "Enter characters to convert to Unicode Wingdings symbols.",
     "hieroglyphics-translator": "Enter English letters (A–Z). Spaces, numbers, and punctuation are kept.",
     "compare-two-lists": "Paste one item per line and separate the two lists with --- on its own line.",
     "text-compare": "Separate the two versions with --- on its own line.",
@@ -1113,10 +1115,15 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   useEffect(() => {
     requestId.current += 1;
     running.current = false;
-    const startsInJsonMode = combinedBase64 && new URLSearchParams(window.location.search).get("mode") === "decode-json";
+    const query = new URLSearchParams(window.location.search);
+    const startsInJsonMode = combinedBase64 && query.get("mode") === "decode-json";
+    const initialJsonFormat = isJsonToAny ? parseJsonFormat(query.get("format")) : defaultJsonFormat;
+    setJsonTarget(initialJsonFormat);
     const initialInput = startsInJsonMode
       ? verifiedExamples["base64-encode"].find((example) => "mode" in example && example.mode === "decode-json")?.input ?? ""
-      : tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool);
+      : isJsonToAny
+        ? verifiedExamples["json-to-any"].find((example) => example.mode === initialJsonFormat)?.input ?? sampleFor(tool)
+        : tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool);
     setInput(isNotepad ? (readPreference("codetools-notepad") ?? "") : initialInput);
     setTextOption(defaultTextOption(tool));
     setMode(startsInJsonMode ? "decode-json" : defaultMode);
@@ -1125,7 +1132,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setError("");
     setStatus("");
     setLoading(false);
-  }, [tool, defaultMode, isNotepad, combinedBase64]);
+  }, [tool, defaultMode, isNotepad, combinedBase64, isJsonToAny]);
 
   const invalidate = () => {
     requestId.current += 1;
@@ -1171,7 +1178,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
       const payload = tool.category === "Text" ? textToolPayload(tool, input, textOption) : input;
       assertToolInput(payload);
       const protectedRegexResult = await runProtectedRegexTool(tool, payload);
-      const result = assertToolOutput(protectedRegexResult ?? await processTool(tool, payload, mode));
+      const result = assertToolOutput(isJsonToAny ? await jsonToAny(payload, jsonTarget) : protectedRegexResult ?? await processTool(tool, payload, mode));
       if (currentRequest !== requestId.current) return;
       setOutput(result);
       setStatus("Processing complete.");
@@ -1201,9 +1208,10 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const copy = () => { void copyText(isNotepad ? input : output); };
 
   const download = () => {
-    const isCsv = tool.name.toLowerCase().includes("to csv");
+    const isCsv = isCsvOutput || tool.name.toLowerCase().includes("to csv");
     const mime = isQr ? "image/svg+xml" : isCsv ? "text/csv" : "text/plain";
-    const extension = isQr ? "svg" : documentKind || slug.endsWith("-to-markdown") ? "md" : isCsv ? "csv" : "txt";
+    const jsonExtension = isJsonToAny ? jsonFormats.find((format) => format.id === jsonTarget)?.extension : undefined;
+    const extension = jsonExtension ?? (isQr ? "svg" : documentKind || slug.endsWith("-to-markdown") ? "md" : isCsv ? "csv" : "txt");
     const blob = new Blob([isNotepad ? input : output], { type: `${mime};charset=utf-8` });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
@@ -1275,7 +1283,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     );
   }
 
-  if (tool.category === "Text" && !isOcr) {
+  if (tool.category === "Text" && !isOcr && !isWingdings) {
     const inputLines = input ? input.split(/\r?\n/).length : 0;
     const outputLines = output ? output.split(/\r?\n/).length : 0;
     const hasOption = hasTextOption(tool);
@@ -1290,7 +1298,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
               <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-700">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
-              {tool.name.toLowerCase().includes("to csv") && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
+              {(isCsvOutput || tool.name.toLowerCase().includes("to csv")) && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
             </div>
 
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -1394,10 +1402,21 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
             <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-600">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
-              {tool.name.toLowerCase().includes("to csv") && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
+              {(isCsvOutput || tool.name.toLowerCase().includes("to csv")) && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
           </div>
         </div>
 
+        {isJsonToAny && (
+          <label className="mt-5 grid w-full max-w-xs gap-2 text-sm font-semibold text-slate-900">
+            Output format
+            <select className="rounded-md border bg-white px-3 py-2" value={jsonTarget} onChange={(event) => {
+              invalidate();
+              setJsonTarget(parseJsonFormat(event.target.value));
+            }}>
+              {jsonFormats.map((format) => <option key={format.id} value={format.id}>{format.label}</option>)}
+            </select>
+          </label>
+        )}
         {modes.length > 0 && (
           <fieldset className="mt-5 flex flex-wrap gap-4 rounded-md border p-3">
             <legend className="px-1 text-sm font-bold">Mode</legend>
@@ -1453,7 +1472,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
               <div className="grid h-[320px] place-items-center rounded-md border bg-white">
                 <Image unoptimized width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
               </div>
-            ) : <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
+            ) : <pre aria-labelledby={outputId} tabIndex={0} className={`code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 ${isWingdings ? "wingdings-output" : ""}`}>
               {output || <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
             </pre>}
             {error && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
