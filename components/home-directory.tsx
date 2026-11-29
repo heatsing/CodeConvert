@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { categories, directoryTools, getCategoryId, getCategoryLabel } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { useI18n } from "@/lib/i18n";
@@ -61,64 +60,19 @@ function ToolTile({ tool }: { tool: (typeof directoryTools)[number] }) {
   );
 }
 
+const visibleGroups = categories
+  .filter((category) => category !== "Popular")
+  .map((category) => ({
+    category,
+    tools: acceptedTools.filter((tool) => (tool.category === "Popular" ? "Code" : tool.category) === category)
+  }))
+  .filter((group) => group.tools.length > 0);
+
+const visibleOnlineTools = developerOnlineTools.filter(isDiscoverableTool);
+const visibleLanguageTools = languageOnlineTools.filter(isDiscoverableTool);
+
 export function HomeDirectory() {
-  const [query, setQuery] = useState("");
-  const { t, language } = useI18n();
-  const resultsRef = useRef<HTMLParagraphElement>(null);
-  const normalizedQuery = query.trim().toLowerCase();
-
-  const visibleGroups = useMemo(() => {
-    return categories
-      .filter((category) => category !== "Popular")
-      .map((category) => ({
-        category,
-        tools: acceptedTools.filter((tool) => {
-          const matchesCategory = (tool.category === "Popular" ? "Code" : tool.category) === category;
-          const matchesQuery =
-            !normalizedQuery ||
-            tool.name.toLowerCase().includes(normalizedQuery) ||
-            tool.description.toLowerCase().includes(normalizedQuery) ||
-            tool.category.toLowerCase().includes(normalizedQuery);
-          return matchesCategory && matchesQuery;
-        })
-      }))
-      .filter((group) => group.tools.length > 0);
-  }, [normalizedQuery]);
-
-  const visibleOnlineTools = useMemo(() => {
-    return developerOnlineTools.filter(isDiscoverableTool).filter((tool) => {
-      return (
-        !normalizedQuery ||
-        tool.name.toLowerCase().includes(normalizedQuery) ||
-        tool.description.toLowerCase().includes(normalizedQuery) ||
-        tool.mode.toLowerCase().includes(normalizedQuery)
-      );
-    });
-  }, [normalizedQuery]);
-
-  const visibleLanguageTools = useMemo(() => {
-    return languageOnlineTools.filter(isDiscoverableTool).filter((tool) => {
-      return (
-        !normalizedQuery ||
-        tool.name.toLowerCase().includes(normalizedQuery) ||
-        tool.description.toLowerCase().includes(normalizedQuery)
-      );
-    });
-  }, [normalizedQuery]);
-
-  const resultCount = visibleGroups.reduce((count, group) => count + group.tools.length, 0) + visibleOnlineTools.length + visibleLanguageTools.length;
-  const searchMessages = {
-    EN: ["tools found", "No matching tools. Try a different name or category."],
-    PT: ["ferramentas encontradas", "Nenhuma ferramenta encontrada. Tente outro nome ou categoria."],
-    ES: ["herramientas encontradas", "No hay herramientas coincidentes. Prueba otro nombre o categoría."],
-    DE: ["Tools gefunden", "Keine passenden Tools. Versuche einen anderen Namen oder eine Kategorie."],
-    RU: ["инструментов найдено", "Совпадений нет. Попробуйте другое название или категорию."],
-    FR: ["outils trouvés", "Aucun outil correspondant. Essayez un autre nom ou une catégorie."],
-    TR: ["araç bulundu", "Eşleşen araç yok. Başka bir ad veya kategori deneyin."],
-    PL: ["znalezionych narzędzi", "Brak pasujących narzędzi. Spróbuj innej nazwy lub kategorii."],
-    CN: ["个工具", "未找到匹配工具，请尝试其他名称或分类。"],
-    TW: ["個工具", "找不到符合的工具，請嘗試其他名稱或分類。"]
-  }[language];
+  const { t } = useI18n();
 
   return (
     <main id="top" className="page-column grid gap-6 text-sm">
@@ -129,26 +83,6 @@ export function HomeDirectory() {
         <p className="mt-2 max-w-2xl text-[13px] leading-5 text-slate-600">
           {t("home.subtitle")}
         </p>
-        <form role="search" onSubmit={(event) => { event.preventDefault(); resultsRef.current?.focus(); }} className="mt-5 flex max-w-2xl overflow-hidden rounded-md border bg-white shadow-sm">
-          <div className="grid w-10 place-items-center text-slate-400">
-            <Search className="h-4 w-4" />
-          </div>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("home.search")}
-            aria-label={t("home.search")}
-            aria-controls="tool-search-results"
-            className="h-10 min-w-0 flex-1 text-[13px] outline-none"
-          />
-          <button className="w-16 bg-orange-600 text-white transition hover:bg-orange-700" type="submit" aria-label={t("home.search")}>
-            <Search className="mx-auto h-4 w-4" />
-          </button>
-        </form>
-        <p id="tool-search-results" ref={resultsRef} tabIndex={-1} role="status" className={normalizedQuery ? "mt-4 text-sm" : "sr-only"}>
-          {normalizedQuery ? (resultCount ? `${resultCount} ${searchMessages[0]}` : searchMessages[1]) : ""}
-        </p>
-
       </section>
 
       {visibleLanguageTools.length > 0 && <section id="language-tools" className="border-t pt-4">

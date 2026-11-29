@@ -6,7 +6,7 @@ import { siteUrl } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "All Developer Tools",
-  description: "Browse and search CodeConvert tools for JSON, Base64, code formatting, and more.",
+  description: "Browse CodeConvert tools for JSON, Base64, code formatting, and more.",
   path: "/all-tools"
 });
 
