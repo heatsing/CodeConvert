@@ -70,11 +70,11 @@ function uniqueRelatedLinks(title: string, category: string, categoryLabel: stri
     { name: "JSON Formatter", href: "/json-formatter" },
     { name: "Base64 Encode", href: "/base64-encode" },
     { name: "Regex Tester", href: "/regex-tester" },
-    { name: categoryLabel, href: `/#${getCategoryId(category)}` }
+    { name: categoryLabel, href: `/all-tools#${getCategoryId(category)}` }
   ];
 
   return [...directoryMatches, ...onlineMatches, ...fallbackLinks]
-    .filter((tool) => toolHref(tool).startsWith("/#") || getToolCapability(toolHref(tool)).discoverable)
+    .filter((tool) => toolHref(tool).startsWith("/all-tools#") || getToolCapability(toolHref(tool)).discoverable)
     .filter((tool, index, tools) => tools.findIndex((item) => toolHref(item) === toolHref(tool)) === index)
     .slice(0, 5);
 }

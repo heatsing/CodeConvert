@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Flame, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { categories, directoryTools, getCategoryId, getCategoryLabel } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { useI18n } from "@/lib/i18n";
@@ -10,9 +10,6 @@ import { developerOnlineTools, languageOnlineTools } from "@/lib/online-tools";
 import { toolIcons } from "@/lib/tool-icons";
 
 const acceptedTools = directoryTools.filter(isDiscoverableTool);
-const popularSlugs = ["json-formatter", "base64-encode-and-decode", "html-decode", "url-decode", "json-to-csv", "csv-to-json", "javascript-formatter", "comment-remover", "sha256-generator", "base64-to-json"];
-const frequentTools = popularSlugs.flatMap((slug) => acceptedTools.filter((tool) => tool.href === `/${slug}`));
-
 function shortDescription(description: string) {
   return description
     .replace(/\s+with .*/i, "")
@@ -152,17 +149,6 @@ export function HomeDirectory() {
           {normalizedQuery ? (resultCount ? `${resultCount} ${searchMessages[0]}` : searchMessages[1]) : ""}
         </p>
 
-        {!normalizedQuery && <div id="popular" className="mt-7">
-          <div className="mb-2 flex items-center gap-2 text-[12px] font-black text-slate-600">
-            <Flame className="h-4 w-4 text-orange-600" />
-            {t("home.popular")}
-          </div>
-          <div className="grid gap-x-6 sm:grid-cols-2">
-            {frequentTools.map((tool) => (
-              <ToolTile key={tool.name} tool={tool} />
-            ))}
-          </div>
-        </div>}
       </section>
 
       {visibleLanguageTools.length > 0 && <section id="language-tools" className="border-t pt-4">

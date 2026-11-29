@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, House, List } from "lucide-react";
+import { ChevronDown, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { categories, directoryTools, getCategoryId } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
@@ -30,9 +30,6 @@ const labels: Record<string, string> = {
   "language-tools": "home.languageTools", online: "home.onlineTools"
 };
 
-const quickTools = ["json-formatter", "base64-encode-and-decode", "json-to-csv", "url-decode", "javascript-formatter"]
-  .flatMap((slug) => directory.filter((tool) => tool.href === `/${slug}`));
-
 export function ToolNavigation() {
   const pathname = usePathname();
   const { t } = useI18n();
@@ -42,10 +39,11 @@ export function ToolNavigation() {
 
 function NavigationPanel({ pathname, t }: { pathname: string; t: (key: string) => string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const activeToolPath = pathname === "/" ? "/json-formatter" : pathname;
 
-  function toolLink(tool: Pick<(typeof directory)[number], "name" | "href" | "iconName">, markCurrent: boolean) {
+  function toolLink(tool: Pick<(typeof directory)[number], "name" | "href" | "iconName">) {
     const Icon = toolIcons[tool.iconName];
-    const current = markCurrent && pathname === tool.href;
+    const current = activeToolPath === tool.href;
 
     return (
       <Link key={tool.href} href={tool.href} prefetch={false} aria-current={current ? "page" : undefined}
@@ -65,23 +63,17 @@ function NavigationPanel({ pathname, t }: { pathname: string; t: (key: string) =
         <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
       </button>
       <nav id="tool-navigation" aria-label={t("home.sidebar")} className={`${mobileOpen ? "block" : "hidden"} p-3 lg:block`}>
-        <Link href="/" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
-          <House className="h-4 w-4" aria-hidden="true" /> {t("nav.home")}
+        <Link href="/all-tools" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/all-tools" ? "page" : undefined}>
+          <LayoutGrid className="h-4 w-4" aria-hidden="true" /> {t("nav.freeTools")}
         </Link>
-        {quickTools.length > 0 && (
-          <div className="my-3 border-y py-2">
-            <p className="px-2 py-1 text-xs font-semibold text-slate-500">{t("home.popular")}</p>
-            {quickTools.map((tool) => toolLink(tool, false))}
-          </div>
-        )}
         {groups.map(({ id, tools }) => (
-          <details key={id} open={tools.some((tool) => tool.href === pathname)}>
+          <details key={id} open>
             <summary className="tool-nav-link cursor-pointer list-none font-semibold">
               {t(labels[id])}
               <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
             </summary>
             <div className="ml-2 border-l pl-2">
-              {tools.map((tool) => toolLink(tool, true))}
+              {tools.map(toolLink)}
             </div>
           </details>
         ))}
