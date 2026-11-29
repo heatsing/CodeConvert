@@ -229,3 +229,8 @@ input {
 .dark .tool-nav-pin[aria-pressed="true"] {
   color: #fed7aa;
 }
+
+/* Netlify injects this public badge after the page is served. */
+iframe#nl-badge-frame[title="Powered by Netlify"] {
+  display: none !important;
+}
