@@ -1,0 +1,60 @@
+import type { DirectoryTool } from "@/lib/home-tools";
+
+const titles: Record<string, string> = {
+  "/json-beautifier": "JSON Beautify"
+};
+
+const descriptions: Record<string, string> = {
+  "/csv-to-json": "turns CSV rows into a JSON array. The first row provides field names, and each remaining row becomes an object.",
+  "/json-to-csv": "turns JSON objects into CSV rows. Paste a JSON object or an array of objects and download the CSV.",
+  "/csv-to-markdown": "turns comma-separated rows into a Markdown table. The first row becomes the table header.",
+  "/markdown-table-generator": "builds a Markdown table from comma-separated rows. Put the column names in the first row.",
+  "/json-beautifier": "makes compact or unevenly indented JSON easier to read. Paste valid JSON, run the tool, and copy the formatted output.",
+  "/json-formatter": "validates JSON syntax and lets you choose readable indentation or compact output.",
+  "/json-validator": "checks JSON syntax and formats valid input. Correct any reported error before running the tool again.",
+  "/json-viewer": "displays formatted JSON so you can read nested objects and arrays.",
+  "/json-to-typescript": "generates a TypeScript interface from a sample JSON object.",
+  "/json-to-java": "generates a Java class from a sample JSON object.",
+  "/json-to-python": "generates a Python dataclass from a sample JSON object.",
+  "/code-formatter": "formats JavaScript with consistent indentation and spacing.",
+  "/code-beautifier": "makes compact JavaScript code easier to read by formatting it.",
+  "/mdx-formatter": "formats Markdown with JSX. Paste MDX, run the formatter, and copy or download the formatted output.",
+  "/html-formatter": "lets you indent HTML for reading or minify it for compact output.",
+  "/pdf-to-markdown-converter": "extracts selectable text from an uploaded PDF and adds Markdown headings by page. Scanned pages require OCR.",
+  "/word-to-markdown-converter": "converts text, headings, and lists from an uploaded .docx file into Markdown.",
+  "/image-to-text-converter": "extracts English text from a PNG, JPEG, or WebP image using OCR in your browser.",
+  "/base64-encode": "encodes UTF-8 text as Base64.",
+  "/base64-decode": "decodes Base64 containing UTF-8 text.",
+  "/base64-encode-and-decode": "converts UTF-8 text to Base64 or decodes Base64 back to text. Choose the mode before running.",
+  "/base64-to-json": "decodes Base64 containing JSON and returns readable, formatted JSON.",
+  "/base32-decode": "decodes Base32 containing UTF-8 text. Standard padding is optional.",
+  "/base58-decode": "decodes UTF-8 text using the Bitcoin Base58 alphabet.",
+  "/jwt-decode": "shows the JSON header and payload of a JWT. The decoded token is unverified.",
+  "/utf-8-encoder-decoder": "converts text to hexadecimal UTF-8 bytes or converts those bytes back to text.",
+  "/binary-code-translator": "converts text to eight-bit UTF-8 groups or decodes complete binary bytes back to text.",
+  "/text-to-hex": "converts UTF-8 text to pairs of hexadecimal digits.",
+  "/text-to-binary": "converts UTF-8 text to groups of eight binary digits.",
+  "/minify-json": "removes whitespace outside JSON strings to make the document more compact.",
+  "/unix-to-date": "converts a Unix timestamp in whole seconds to a UTC date and time.",
+  "/date-to-unix": "converts a date or a timestamp with an explicit time zone to Unix seconds.",
+  "/regex-tester": "finds matches for a regular expression. Put the pattern on the first line and the text to test below it.",
+  "/online-notepad": "saves your draft in this browser as you type. Copy the note or download it as a text file.",
+  "/copy-and-paste-symbols": "copies a symbol to your clipboard when you select it.",
+  "/hieroglyphics-translator": "replaces English letters with decorative Egyptian hieroglyphs. Spaces, numbers, and punctuation stay as entered.",
+  "/compare-two-lists": "shows shared and unique items. Paste one item per line and put --- between the lists on its own line.",
+  "/text-compare": "shows added and removed lines. Put --- on its own line between the two versions.",
+  "/phonetic-spelling-tool": "spells Latin letters using NATO phonetic alphabet words.",
+  "/roman-numeral-dates": "converts a year or a date in YYYY-MM-DD format into Roman numerals.",
+  "/apa-citation-generator": "formats a website citation from the author, date, page title, site name, and URL you enter.",
+  "/utm-generator": "adds campaign parameters to a URL. Provide the URL, source, medium, and campaign on separate lines."
+};
+
+export function getVerifiedDirectoryCopy(tool: DirectoryTool) {
+  const title = titles[tool.href] ?? tool.name;
+  const details = descriptions[tool.href];
+  const action = tool.description.charAt(0).toLowerCase() + tool.description.slice(1).replace(/\.$/, "");
+  return {
+    title,
+    description: details ? `${title} ${details}` : `Use ${title} to ${action}.`
+  };
+}

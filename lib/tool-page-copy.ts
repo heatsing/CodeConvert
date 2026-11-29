@@ -3,6 +3,7 @@ import type { OnlineTool } from "@/lib/online-tools";
 import type { ToolConfig } from "@/lib/tools";
 import { LANGUAGES } from "@/lib/languages";
 import { getToolCapability } from "@/lib/tool-capabilities";
+import { getVerifiedDirectoryCopy } from "@/lib/verified-tool-copy";
 
 export type ToolHeaderCopy = {
   eyebrow: string;
@@ -329,6 +330,10 @@ export function getDirectoryToolHeader(tool: DirectoryTool): ToolHeaderCopy {
     description: `Automatic translation from ${pair.from} to ${pair.to} is not implemented. This page cannot produce translated code; use your own implementation and tests for a language migration.`
   };
   const capability = getToolCapability(tool.href);
+  if (capability.status === "verified") return {
+    eyebrow: getCategoryLabel(tool.category),
+    ...getVerifiedDirectoryCopy(tool)
+  };
   if (capability.status === "unavailable") return {
     eyebrow: "Unavailable tool",
     title: `${tool.name}: Unavailable`,
@@ -392,7 +397,7 @@ export function getOnlineToolHeader(tool: OnlineTool): ToolHeaderCopy {
 export function getCoreToolHeader(tool: ToolConfig): ToolHeaderCopy {
   return {
     eyebrow: "Local Code Tool",
-    title: tool.title,
+    title: getToolCapability(tool.slug).status === "verified" ? tool.name : tool.title,
     description: tool.description
   };
 }
@@ -405,6 +410,7 @@ export function getDirectoryToolMetaDescription(tool: DirectoryTool) {
   const languagePair = languageConversionPair(tool.name);
   if (languagePair) return `${languagePair.from} to ${languagePair.to} conversion is unavailable. Automatic code translation is not implemented on this page.`;
   const capability = getToolCapability(tool.href);
+  if (capability.status === "verified") return trimSentence(getVerifiedDirectoryCopy(tool).description);
   if (capability.status === "unavailable") return trimSentence(`${tool.name} is unavailable. ${capability.reason}`);
   const specificDescription = specificDirectoryMetaDescription(tool);
   if (specificDescription) return trimSentence(specificDescription);

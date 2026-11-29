@@ -1,18 +1,18 @@
 {
   "slug": "csv-to-json",
-  "title": "CSV To JSON",
-  "description": "CSV To JSON helps people convert JSON objects, arrays, keys, and values and review the result before using it in another system.",
-  "intro": "CSV To JSON is for a concrete handoff: take JSON objects, arrays, keys, and values from a real task, produce the form the next editor, API, document, or workflow expects, and keep enough context to verify what changed.",
+  "title": "CSV to JSON",
+  "description": "CSV to JSON turns spreadsheet rows into a JSON array using the first row as field names.",
+  "intro": "CSV to JSON uses the first row as field names and converts each remaining row into a JSON object. Values stay as strings, including leading zeros.",
   "audience": "API developers, integration engineers, QA testers, and technical writers",
-  "input": "A representative sample of JSON objects, arrays, keys, and values copied from the API, file, codebase, log, document, or request involved in the task.",
-  "outcome": "A csv to json result that preserves the intended meaning and is ready to test in its destination.",
+  "input": "CSV with a header row and comma-separated records.",
+  "outcome": "A JSON array with one object per CSV record.",
   "review": "Check JSON objects, arrays, keys, and values, malformed input, escaped values, and destination-specific rules before relying on the result.",
   "bestFor": "Small and medium JSON objects, arrays, keys, and values samples used for debugging, documentation, migration preparation, review, and reproducible tests.",
   "steps": [
-    "Paste a representative JSON objects, arrays, keys, and values from the task you are working on.",
-    "Run CSV To JSON and compare the first meaningful change with the source.",
-    "Inspect JSON objects, arrays, keys, and values plus any destination-specific constraints.",
-    "Copy or download the result, then validate it in the editor, runtime, API, form, or publishing system where it will be used."
+    "Paste CSV with a header row.",
+    "Select Run Tool to convert the rows.",
+    "Check the field names and values in the result.",
+    "Copy or download the JSON."
   ],
   "useCases": [
     "CSV To JSON for a real development or integration task rather than a synthetic keyword example.",
@@ -68,7 +68,7 @@
     "json tool",
     "browser based tool"
   ],
-  "h1": "CSV To JSON",
+  "h1": "CSV to JSON",
   "commonMistakes": [
     "Running CSV To JSON with a sample that does not represent the real input.",
     "Using the CSV To JSON result without comparing it with the original source.",
