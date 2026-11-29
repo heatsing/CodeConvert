@@ -16,7 +16,7 @@ import { toolIcons } from "@/lib/tool-icons";
 import { parseRegexLiteral, runSafeRegex, type SafeRegexOperation } from "@/lib/safe-regex";
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "@/lib/browser-text-codecs";
 import { base32Alphabet, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
-import { a1z26Decode, caesarCipher, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
+import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
 import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, parseXml, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
 
 function localizedCategoryLabel(category: string, t: (key: string) => string) {
@@ -116,7 +116,6 @@ function sampleFor(tool: DirectoryTool) {
   }
   const name = tool.name.toLowerCase();
   if (name === "regex tester") return "/[a-z]+/gi\nOne 42 two";
-  if (name.includes("base64 to json")) return "eyJuYW1lIjoiQ29kZVRvb2xzIiwiaXRlbXMiOlsxLDIsM119";
   if (name.includes("base64 to xml")) return "PHJvb3Q+SGVsbG88L3Jvb3Q+";
   if (name.includes("base64 to yaml")) return "bmFtZTogQ29kZVRvb2xz";
   if (name.includes("base64 decode") || name.includes("base64 to text")) return "SGVsbG8gV29ybGQ=";
@@ -812,9 +811,8 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name.includes("gzip text compressor") || name.includes("deflate text compressor")) return compressText(value, name.includes("gzip") ? "gzip" : "deflate");
   if (name.includes("json url encode") || name.includes("xml url encode") || name.includes("yaml url encode")) return encodeURIComponent(value);
   if (name.includes("json url decode") || name.includes("xml url decode") || name.includes("yaml url decode")) return decodeUrlText(value);
-  if (name.includes("base64 encode and decode")) return mode === "decode" ? decodeBase64Text(value) : encodeBase64Text(value);
-  if (name.includes("json to base64") || name.includes("xml to base64") || name.includes("yaml to base64") || name.includes("text to base64") || name.includes("base64 encode")) return encodeBase64Text(value);
-  if (name.includes("base64 to json")) return formatJson(decodeBase64Text(value));
+  if (name === "base64 encode" || name === "base64 encode and decode") return base64Codec(value, mode);
+  if (name.includes("json to base64") || name.includes("xml to base64") || name.includes("yaml to base64") || name.includes("text to base64")) return encodeBase64Text(value);
   if (name.includes("base64 to xml") || name.includes("base64 to yaml") || name.includes("base64 to text") || name.includes("base64 decode")) return decodeBase64Text(value);
   if (name.includes("url encode")) return encodeURIComponent(value);
   if (name.includes("url decode")) return decodeUrlText(value);
@@ -1068,10 +1066,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const fileType = isOcr ? "image/png,image/jpeg,image/webp" : documentKind ? `.${documentKind}` : null;
   const [file, setFile] = useState<File | null>(null);
   const isQr = slug === "qr-code-generator";
-  const codec = ["base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
+  const combinedBase64 = slug === "base64-encode";
+  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
   const minifier = ["json-formatter", "html-formatter"].includes(slug);
   const defaultMode = minifier ? "format" : "encode";
   const [mode, setMode] = useState<ToolMode>(defaultMode);
+  const modes: ToolMode[] = minifier ? ["format", "minify"]
+    : combinedBase64 ? ["encode", "decode", "decode-json"] : codec ? ["encode", "decode"] : [];
   const { t } = useI18n();
   const Icon = toolIcons[tool.iconName];
   const headerCopy = getDirectoryToolHeader(tool);
@@ -1103,8 +1104,8 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     ? "Enter a whole Unix timestamp in seconds, not milliseconds. The output uses UTC; mixed text is rejected."
     : tool.name.toLowerCase().includes("date to unix")
       ? "Use YYYY-MM-DD for midnight UTC, or an ISO date/time with Z or an explicit offset (for example 2024-02-29T12:30:00+08:00)."
-      : slug === "base64-encode-and-decode"
-        ? mode === "encode" ? "Encode UTF-8 text as Base64." : "Decode Base64 containing UTF-8 text. Binary content is not supported."
+      : combinedBase64 || slug === "base64-encode-and-decode"
+        ? mode === "decode-json" ? "Paste Base64 containing valid JSON." : mode === "encode" ? "Encode UTF-8 text as Base64." : "Decode Base64 containing UTF-8 text. Binary content is not supported."
         : inputHints[slug] ?? "";
 
   useEffect(() => () => { requestId.current += 1; }, []);
@@ -1112,15 +1113,19 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   useEffect(() => {
     requestId.current += 1;
     running.current = false;
-    setInput(isNotepad ? (readPreference("codetools-notepad") ?? "") : tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
+    const startsInJsonMode = combinedBase64 && new URLSearchParams(window.location.search).get("mode") === "decode-json";
+    const initialInput = startsInJsonMode
+      ? verifiedExamples["base64-encode"].find((example) => "mode" in example && example.mode === "decode-json")?.input ?? ""
+      : tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool);
+    setInput(isNotepad ? (readPreference("codetools-notepad") ?? "") : initialInput);
     setTextOption(defaultTextOption(tool));
-    setMode(defaultMode);
+    setMode(startsInJsonMode ? "decode-json" : defaultMode);
     setFile(null);
     setOutput("");
     setError("");
     setStatus("");
     setLoading(false);
-  }, [tool, defaultMode, isNotepad]);
+  }, [tool, defaultMode, isNotepad, combinedBase64]);
 
   const invalidate = () => {
     requestId.current += 1;
@@ -1393,13 +1398,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
           </div>
         </div>
 
-        {(codec || minifier) && (
+        {modes.length > 0 && (
           <fieldset className="mt-5 flex flex-wrap gap-4 rounded-md border p-3">
             <legend className="px-1 text-sm font-bold">Mode</legend>
-            {(minifier ? ["format", "minify"] as const : ["encode", "decode"] as const).map((option) => (
+            {modes.map((option) => (
               <label key={option} className="flex items-center gap-2 text-sm font-semibold">
                 <input type="radio" name={`${inputId}-mode`} value={option} checked={mode === option} onChange={() => { invalidate(); setMode(option); }} />
-                {option.charAt(0).toUpperCase() + option.slice(1)}
+                {option === "decode-json" ? "Decode to JSON" : option.charAt(0).toUpperCase() + option.slice(1)}
               </label>
             ))}
           </fieldset>

@@ -1,56 +1,40 @@
 {
   "slug": "base64-encode",
   "title": "Base64 Encode",
-  "description": "Base64 Encode helps people encode Base64 text, UTF-8 characters, and padding and review the result before using it in another system.",
-  "intro": "Base64 Encode is for a concrete handoff: take Base64 text, UTF-8 characters, and padding from a real task, produce the form the next editor, API, document, or workflow expects, and keep enough context to verify what changed.",
+  "description": "Use Base64 Encode to encode text, decode Base64, or decode and format JSON in your browser.",
+  "intro": "Base64 Encode has three modes. Encode converts UTF-8 text to Base64, Decode returns text, and Decode to JSON returns indented JSON.",
   "audience": "Web developers, API testers, support engineers, and people debugging transported text",
-  "input": "A representative sample of Base64 text, UTF-8 characters, and padding copied from the API, file, codebase, log, document, or request involved in the task.",
-  "outcome": "A readable or transport-safe result whose character encoding, reserved characters, and padding have been checked.",
-  "review": "Check Base64 text, UTF-8 characters, and padding, malformed input, escaped values, and destination-specific rules before relying on the result.",
-  "bestFor": "Small and medium Base64 text, UTF-8 characters, and padding samples used for debugging, documentation, migration preparation, review, and reproducible tests.",
+  "input": "UTF-8 text for Encode, or Base64 for either decode mode.",
+  "outcome": "A Base64 string, decoded text, or formatted JSON.",
+  "review": "Check that the selected mode matches the input and the output you need.",
+  "bestFor": "Working with Base64 text or JSON in API payloads and configuration files.",
   "steps": [
-    "Paste a representative Base64 text, UTF-8 characters, and padding from the task you are working on.",
-    "Run Base64 Encode and compare the first meaningful change with the source.",
-    "Inspect Base64 text, UTF-8 characters, and padding plus any destination-specific constraints.",
-    "Copy or download the result, then validate it in the editor, runtime, API, form, or publishing system where it will be used."
+    "Select Encode, Decode, or Decode to JSON.",
+    "Paste the input that matches the selected mode.",
+    "Select Run Tool and review the result.",
+    "Copy or download the output."
   ],
   "useCases": [
-    "Base64 Encode for a real development or integration task rather than a synthetic keyword example.",
-    "Preparing Base64 Encode input and output for a bug report, documentation page, test fixture, or technical handoff.",
-    "Using Base64 Encode to compare the source and result before a migration, import, release, or review.",
-    "Using Base64 Encode to diagnose escaped, encoded, or unreadable values in requests, URLs, logs, and configuration."
+    "Encode text for a test payload.",
+    "Read a Base64-encoded message.",
+    "Inspect a JSON payload stored as Base64.",
+    "Check Base64 text copied from a configuration file."
   ],
   "examples": [],
   "tips": [
-    "Keep the original Base64 Encode input beside the result until the destination check passes.",
-    "Use realistic Base64 text, UTF-8 characters, and padding instead of a one-word sample when validating Base64 Encode.",
-    "Base64 Encode does not provide encryption; never treat its encoded output as private or secure.",
-    "Run the normal project, API, schema, browser, or editorial validation after using Base64 Encode."
+    "Paste plain text in Encode mode.",
+    "Use Decode for Base64 containing regular text.",
+    "Use Decode to JSON when the decoded input must be JSON.",
+    "Check for errors if you see missing or malformed data."
   ],
   "faq": [
     {
-      "question": "Who uses Base64 Encode?",
-      "answer": "Web developers, API testers, support engineers, and people debugging transported text use Base64 Encode when they need to encode Base64 text, UTF-8 characters, and padding before continuing work in another editor, system, or document."
+      "question": "What does Decode to JSON do?",
+      "answer": "It decodes Base64 text and formats the result as JSON. Invalid JSON produces an error."
     },
     {
-      "question": "What should I paste into Base64 Encode?",
-      "answer": "Paste a focused but representative sample of Base64 text, UTF-8 characters, and padding into Base64 Encode. Include the nesting, punctuation, characters, or edge cases that affect the real task."
-    },
-    {
-      "question": "What does Base64 Encode change?",
-      "answer": "Base64 Encode changes the representation needed for this task. Compare the output with the source to confirm that values and intended meaning remain correct."
-    },
-    {
-      "question": "What should I check after using Base64 Encode?",
-      "answer": "After Base64 Encode, review Base64 text, UTF-8 characters, and padding, escaped values, malformed input, and the rules enforced by the destination system."
-    },
-    {
-      "question": "Can I use the Base64 Encode output in production?",
-      "answer": "Use the Base64 Encode result as reviewed working output, then run the destination system's normal validation, tests, schema checks, or editorial review before production use."
-    },
-    {
-      "question": "Does Base64 Encode store my input?",
-      "answer": "Base64 Encode has no account or saved-history feature. Even so, remove passwords, private keys, session cookies, personal data, and production secrets before using any online tool."
+      "question": "Can I decode regular Base64 text?",
+      "answer": "Yes. Choose Decode to convert Base64 containing UTF-8 text back to readable text."
     }
   ],
   "relatedTools": [
@@ -70,10 +54,10 @@
   ],
   "h1": "Base64 Encode",
   "commonMistakes": [
-    "Running Base64 Encode with a sample that does not represent the real input.",
-    "Using the Base64 Encode result without comparing it with the original source.",
-    "Skipping validation in the editor, runtime, API, or document that receives the output."
+    "Using Encode on text that is already Base64.",
+    "Selecting Decode to JSON for ordinary text.",
+    "Pasting binary Base64 into a text-only decoder."
   ],
-  "updatedAt": "2026-11-08",
+  "updatedAt": "2026-11-30",
   "seoScore": 100
 }

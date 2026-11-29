@@ -79,6 +79,10 @@ for (const path of new Set(homepageLinks)) {
   if (!response.ok) failures.push(`${path}: homepage link returned ${response.status}`);
   await response.body?.cancel();
 }
+const base64Redirect = await fetch(new URL("/base64-to-json", baseUrl), { redirect: "manual" });
+if (base64Redirect.status !== 308 || base64Redirect.headers.get("location") !== "/base64-encode?mode=decode-json") failures.push("/base64-to-json: expected a permanent redirect to the Base64 JSON mode.");
+const morseRedirect = await fetch(new URL("/morse-decode", baseUrl), { redirect: "manual" });
+if (morseRedirect.status !== 308 || morseRedirect.headers.get("location") !== "/morse-code-decoder") failures.push("/morse-decode: expected a permanent redirect to /morse-code-decoder.");
 const directoryRedirect = await fetch(new URL("/all-tools", baseUrl), { redirect: "manual" });
 if (directoryRedirect.status !== 308 || directoryRedirect.headers.get("location") !== "/") failures.push("/all-tools: expected a permanent redirect to /.");
 for (const path of ["/code-converter", "/code-generator", "/css-minifier", "/sql-formatter", "/regex-generator", "/css-to-inline", "/python-to-rust-converter"]) {

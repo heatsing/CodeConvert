@@ -235,6 +235,20 @@
       "description": "Leading spaces and line breaks are meaningful input and remain in a round trip.",
       "input": "  first\nsecond\n",
       "output": "ICBmaXJzdApzZWNvbmQK"
+    },
+    {
+      "title": "Decode text",
+      "description": "Choose Decode to recover the original text.",
+      "input": "5L2g5aW9IPCfmIA=",
+      "mode": "decode",
+      "output": "你好 😀"
+    },
+    {
+      "title": "Decode to JSON",
+      "description": "Decode and format JSON stored as Base64.",
+      "input": "eyJ1c2VyIjp7Im5hbWUiOiLmnY4ifSwiaXRlbXMiOlsxLHRydWUsbnVsbF19",
+      "mode": "decode-json",
+      "output": "{ \"user\": { \"name\": \"李\" }, \"items\": [1, true, null] }\n"
     }
   ],
   "base64-decode": [
@@ -265,20 +279,6 @@
       "input": "5L2g5aW9IPCfmIA=",
       "mode": "decode",
       "output": "你好 😀"
-    }
-  ],
-  "base64-to-json": [
-    {
-      "title": "Nested values",
-      "description": "Objects, arrays, booleans and null remain JSON values after formatting.",
-      "input": "eyJ1c2VyIjp7Im5hbWUiOiLmnY4ifSwiaXRlbXMiOlsxLHRydWUsbnVsbF19",
-      "output": "{ \"user\": { \"name\": \"李\" }, \"items\": [1, true, null] }\n"
-    },
-    {
-      "title": "Large identifier",
-      "description": "Formatting preserves this numeric token beyond the JavaScript safe integer range.",
-      "input": "eyJpZCI6OTAwNzE5OTI1NDc0MDk5MywibWVzc2FnZSI6IkhlbGxvIPCfmIAifQ==",
-      "output": "{ \"id\": 9007199254740993, \"message\": \"Hello 😀\" }\n"
     }
   ],
   "url-encode": [

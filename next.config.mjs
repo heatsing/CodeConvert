@@ -2,7 +2,10 @@
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/morse-decode", destination: "/morse-code-decoder", permanent: true }];
+    return [
+      { source: "/morse-decode", destination: "/morse-code-decoder", permanent: true },
+      { source: "/base64-to-json", destination: "/base64-encode?mode=decode-json", permanent: true }
+    ];
   },
   async headers() {
     const isDevelopment = process.env.NODE_ENV === "development";

@@ -44,7 +44,11 @@ export function ToolNavigation() {
     try {
       const saved: unknown = JSON.parse(readPreference(pinPreference) ?? "[]");
       if (Array.isArray(saved)) {
-        const migrated = saved.map((href) => href === "/morse-decode" ? "/morse-code-decoder" : href);
+        const migrated = saved.map((href) => {
+          if (href === "/morse-decode") return "/morse-code-decoder";
+          if (href === "/base64-to-json") return "/base64-encode";
+          return href;
+        });
         setPins(Array.from(new Set(migrated.filter((href): href is string => typeof href === "string" && toolByHref.has(href)))));
       }
     } catch {
