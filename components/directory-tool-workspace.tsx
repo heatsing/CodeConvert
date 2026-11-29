@@ -1183,7 +1183,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   throw new Error("This operation is not implemented yet. Your input has been kept unchanged; no result has been generated.");
 }
 
-export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: DirectoryTool; standalone?: boolean }) {
+export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const [input, setInput] = useState(tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -1198,7 +1198,7 @@ export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: Dir
   const pageDescription = headerCopy.description;
   const availabilityNote = unavailableToolReason(tool.name);
   const category = tool.category === "Popular" ? "Code" : tool.category;
-  const breadcrumbs = !standalone && <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
+  const breadcrumbs = <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
   const inputId = useId();
   const inputHelpId = useId();
   const outputId = useId();
@@ -1451,12 +1451,12 @@ export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: Dir
         {inputHelp && <p id={inputHelpId} className="mt-3 text-sm text-slate-600">{inputHelp}</p>}
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          <div className="grid gap-3">
-            <label htmlFor={inputId} className="text-sm font-black text-slate-900">{t("online.input")}</label>
+          <div className="grid min-w-0 content-start gap-3">
+            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{t("online.input")}</label>
             <textarea
               id={inputId}
-                  aria-label={t("online.input")}
-                  value={input}
+              aria-label={t("online.input")}
+              value={input}
               aria-describedby={inputHelp ? inputHelpId : undefined}
               onChange={(event) => updateInput(event.target.value)}
               className="code-scrollbar min-h-[320px] resize-y rounded-md border bg-slate-50 p-4 font-mono text-sm leading-6 outline-none focus:border-blue-300 focus:bg-white focus:ring-2 focus:ring-blue-100"
@@ -1464,8 +1464,8 @@ export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: Dir
             />
           </div>
 
-          <div className="grid gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="grid min-w-0 content-start gap-3">
+            <div className="flex min-h-9 flex-wrap items-center justify-between gap-3">
               <span id={outputId} className="text-sm font-black text-slate-900">{t("online.output")}</span>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" disabled={!output} onClick={copy}>
@@ -1478,7 +1478,7 @@ export function DirectoryToolWorkspace({ tool, standalone = false }: { tool: Dir
                 </Button>
               </div>
             </div>
-            <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar min-h-[320px] overflow-auto whitespace-pre-wrap rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
+            <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
               {output || <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
             </pre>
             {error && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}

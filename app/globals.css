@@ -201,7 +201,7 @@ input {
 @media (min-width: 1024px) {
   .site-columns {
     display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 21rem minmax(0, 1fr);
   }
 
   .tool-rail {

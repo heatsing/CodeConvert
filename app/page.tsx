@@ -32,7 +32,7 @@ export default function Page() {
   return (
     <>
       {buildJsonLdScripts([buildOrganizationJsonLd(), website])}
-      <DirectoryToolWorkspace tool={directoryToolBySlug["json-formatter"]} standalone />
+      <DirectoryToolWorkspace tool={directoryToolBySlug["json-formatter"]} />
     </>
   );
 }
