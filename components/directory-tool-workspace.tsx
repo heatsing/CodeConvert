@@ -1,10 +1,10 @@
 ﻿"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
+import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
+import { Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
+import { getCategoryId, getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
 import { useI18n } from "@/lib/i18n";
 import { getDirectoryToolHeader } from "@/lib/tool-page-copy";
 import verifiedExamples from "@/data/verified-tool-examples.json";
@@ -1197,7 +1197,8 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const headerCopy = getDirectoryToolHeader(tool);
   const pageDescription = headerCopy.description;
   const availabilityNote = unavailableToolReason(tool.name);
-  const eyebrow = headerCopy.eyebrow === getCategoryLabel(tool.category) ? localizedCategoryLabel(tool.category, t) : headerCopy.eyebrow;
+  const category = tool.category === "Popular" ? "Code" : tool.category;
+  const breadcrumbs = <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
   const inputId = useId();
   const inputHelpId = useId();
   const outputId = useId();
@@ -1319,19 +1320,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     const hasOption = hasTextOption(tool);
 
     return (
-        <main className="bg-gradient-to-b from-cyan-50 to-white px-4 py-8 text-slate-950">
-          <section className="mx-auto max-w-[1200px]">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700">
-              <ArrowLeft className="h-4 w-4" />
-              {t("online.back")}
-            </Link>
+        <main className="page-column">
+          {breadcrumbs}
+          <section className="tool-workspace rounded-xl border bg-slate-50 p-4 sm:p-7">
 
-            <div className="mt-5">
-              <p className="inline-block bg-blue-700 px-2 py-1 text-[13px] font-black uppercase tracking-[0.2em] text-white">
-                {eyebrow}
-              </p>
+            <div className="tool-workspace-heading">
               <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{headerCopy.title}</h1>
-              <p className="mt-3 max-w-5xl text-base leading-7 text-slate-700 sm:text-lg">{pageDescription}</p>
+              <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-700">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
               {tool.name.toLowerCase().includes("to csv") && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
@@ -1425,21 +1420,17 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   }
 
   return (
-      <main className="mx-auto max-w-[1200px] px-4 py-8">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700">
-          <ArrowLeft className="h-4 w-4" />
-          {t("online.back")}
-        </Link>
+      <main className="page-column">
+        {breadcrumbs}
 
-        <section className="mt-5 rounded-lg border bg-white p-5 shadow-soft sm:p-7">
-        <div className="flex gap-4">
-          <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-md ${tool.accent}`}>
+        <section className="tool-workspace rounded-xl border bg-slate-50 p-4 sm:p-7">
+        <div className="tool-workspace-heading">
+          <span className={`mx-auto grid h-10 w-10 place-items-center rounded-md ${tool.accent}`}>
             <Icon className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-blue-700">{eyebrow}</p>
             <h1 className="mt-2 text-3xl font-black text-slate-950">{headerCopy.title}</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{pageDescription}</p>
+            <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-600">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
               {tool.name.toLowerCase().includes("to csv") && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}

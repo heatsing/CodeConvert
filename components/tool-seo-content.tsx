@@ -133,7 +133,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
   const capability = getToolCapability(content.slug);
   if (capability.status !== "verified") {
     return (
-      <section className="mx-auto max-w-[1200px] px-4 pb-10">
+      <section className="tool-documentation">
         <div className="rounded-lg border bg-white p-6 shadow-soft">
           <h2 className="text-xl font-black text-slate-950">Current capability</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{capability.reason}</p>
@@ -171,8 +171,8 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
   const useCases = content.useCases || userIntent.useCases;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pb-10">
-      <article className="rounded-lg border bg-white p-6 shadow-soft sm:p-8">
+    <div className="tool-documentation">
+      <article className="min-w-0">
         <section className="grid gap-6 lg:grid-cols-[1fr_220px] lg:items-center">
           <div>
             <h2 className="text-xl font-black text-slate-950">{currentWhatHeading}</h2>
@@ -258,7 +258,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
             ))}
             .
           </p>
-          <div className="mt-4 overflow-hidden rounded-md border">
+          <div className="mt-4 overflow-x-auto rounded-md border">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-950">
                 <tr>
@@ -293,11 +293,11 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           </div>
         </section>
 
-        <section className="mt-8 rounded-lg bg-sky-50 p-5 sm:p-6">
+        <section className="mt-8 border-t pt-6">
           <h2 className="text-xl font-black text-slate-950"><SeoContentLabel label="faq" /></h2>
-          <div className="mt-4 grid gap-3">
+          <div className="mt-4 grid items-start gap-3 sm:grid-cols-2">
             {faqs.map((faq) => (
-              <details key={faq.question} className="rounded-md bg-white p-4 shadow-sm">
+              <details key={faq.question} className="rounded-md border bg-white p-4">
                 <summary className="cursor-pointer text-sm font-black text-slate-950">{faq.question}</summary>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{faq.answer}</p>
               </details>

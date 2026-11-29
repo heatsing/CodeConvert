@@ -103,3 +103,121 @@ input {
   background: #cbd5e1;
   border-radius: 999px;
 }
+
+.site-columns {
+  min-height: calc(100dvh - 3.5rem);
+  background: #fff;
+}
+
+.dark .site-columns {
+  background: #0f172a;
+}
+
+.tool-rail {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.tool-rail nav {
+  max-height: 60dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tool-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  border-radius: 0.4rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.tool-nav-link:hover,
+.tool-nav-link[aria-current="page"] {
+  background: #fff1e7;
+  color: #9a3412;
+}
+
+.dark .tool-nav-link:hover,
+.dark .tool-nav-link[aria-current="page"] {
+  background: #431d13;
+  color: #fed7aa;
+}
+
+.tool-rail summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-rail details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.page-column,
+.tool-documentation {
+  margin-inline: auto;
+  max-width: 75rem;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem;
+}
+
+.page-column [id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.tool-workspace-heading {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
+}
+
+.tool-documentation {
+  max-width: 65rem;
+  padding-block: 1rem 2.5rem;
+}
+
+.page-column > .tool-documentation {
+  padding-inline: 0;
+  margin-top: 1rem;
+}
+
+.directory-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.5rem 0.625rem;
+}
+
+.directory-row:hover {
+  background: #fff7ed;
+}
+
+.dark .directory-row:hover {
+  background: #1e293b;
+}
+
+@media (min-width: 1024px) {
+  .site-columns {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .tool-rail {
+    position: sticky;
+    top: 3.5rem;
+    align-self: start;
+    min-height: calc(100dvh - 3.5rem);
+    border-right: 1px solid hsl(var(--border));
+    border-bottom: 0;
+  }
+
+  .tool-rail nav {
+    max-height: calc(100dvh - 3.5rem);
+  }
+
+  .page-column {
+    padding-top: 1.5rem;
+  }
+}
