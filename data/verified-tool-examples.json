@@ -11,6 +11,13 @@
       "description": "Formatting preserves this numeric token beyond the JavaScript safe integer range.",
       "input": "{\"id\":9007199254740993,\"message\":\"Hello 😀\"}",
       "output": "{ \"id\": 9007199254740993, \"message\": \"Hello 😀\" }\n"
+    },
+    {
+      "title": "Compact JSON",
+      "description": "Minify removes formatting whitespace and preserves spaces inside strings.",
+      "input": "{ \"label\": \"two words\", \"ok\": true }",
+      "mode": "minify",
+      "output": "{\"label\":\"two words\",\"ok\":true}"
     }
   ],
   "json-beautifier": [
@@ -165,6 +172,13 @@
       "description": "An ampersand entity in an attribute remains part of the markup.",
       "input": "<a href=\"/?a=1&amp;b=2\">Open</a>",
       "output": "<a href=\"/?a=1&amp;b=2\">Open</a>\n"
+    },
+    {
+      "title": "Compact HTML",
+      "description": "Minify keeps a space between inline text elements.",
+      "input": "<p>Hello <strong>world</strong></p><!-- note -->",
+      "mode": "minify",
+      "output": "<p>Hello <strong>world</strong></p>"
     }
   ],
   "yaml-formatter": [
@@ -533,6 +547,362 @@
       "description": "Quoted commas stay within a cell. Pipes are escaped.",
       "input": "Name,Note\n\"Li, Mei\",\"A | B\"",
       "output": "| Name | Note |\n| --- | --- |\n| Li, Mei | A \\| B |"
+    }
+  ],
+  "a1z26-cipher-decoder": [
+    {
+      "title": "Numbers and word break",
+      "description": "Each number points to a letter. A slash separates words.",
+      "input": "8-5-12-12-15 / 23-15-18-12-4",
+      "output": "HELLO WORLD"
+    }
+  ],
+  "caesar-cipher-decoder": [
+    {
+      "title": "Known shift",
+      "description": "The first line is the shift applied during encoding.",
+      "input": "3\nKhoor, Zruog!",
+      "output": "Hello, World!"
+    },
+    {
+      "title": "Wraparound",
+      "description": "The decode step wraps through A and Z without changing punctuation.",
+      "input": "1\nBba!",
+      "output": "Aaz!"
+    }
+  ],
+  "hex-to-text": [
+    {
+      "title": "UTF-8 bytes",
+      "description": "Decode space-separated hexadecimal bytes.",
+      "input": "48 69 20 f0 9f 98 80",
+      "output": "Hi 😀"
+    },
+    {
+      "title": "Compact hex",
+      "description": "Spaces between bytes are optional.",
+      "input": "636166c3a9",
+      "output": "café"
+    }
+  ],
+  "base32-decode": [
+    {
+      "title": "Padded Base32",
+      "description": "Standard Base32 padding is optional.",
+      "input": "MZXW6===",
+      "output": "foo"
+    },
+    {
+      "title": "Lowercase Base32",
+      "description": "The decoder accepts lowercase Base32 characters.",
+      "input": "nbswy3dp",
+      "output": "hello"
+    }
+  ],
+  "base58-decode": [
+    {
+      "title": "Bitcoin Base58 alphabet",
+      "description": "Decode a UTF-8 string using the Bitcoin alphabet.",
+      "input": "2g",
+      "output": "a"
+    },
+    {
+      "title": "Base58 text",
+      "description": "Decode another known Base58 value.",
+      "input": "a3gV",
+      "output": "bbb"
+    }
+  ],
+  "unicode-decode": [
+    {
+      "title": "UTF-16 escapes",
+      "description": "Surrogate pairs combine into an emoji.",
+      "input": "\\u4f60\\u597d \\ud83d\\ude00",
+      "output": "你好 😀"
+    },
+    {
+      "title": "Code point escape",
+      "description": "Braces delimit a complete Unicode code point.",
+      "input": "Smile: \\u{1f600}",
+      "output": "Smile: 😀"
+    }
+  ],
+  "jwt-decode": [
+    {
+      "title": "Inspect claims",
+      "description": "Read only. A decoded JWT is unverified.",
+      "input": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIn0.sample",
+      "output": "UNVERIFIED: decoding does not verify the signature, issuer, audience, or expiry. Do not use this result to authorize access.\n\nHeader\n{\n  \"alg\": \"HS256\"\n}\n\nPayload\n{\n  \"sub\": \"demo\"\n}\n\nSignature\nsample"
+    }
+  ],
+  "morse-decode": [
+    {
+      "title": "Morse code words",
+      "description": "A slash separates words.",
+      "input": "... --- ... / .---- ..---",
+      "output": "sos 12"
+    }
+  ],
+  "morse-code-translator": [
+    {
+      "title": "Text to Morse",
+      "description": "Encode an ASCII word and digits.",
+      "input": "SOS 12",
+      "output": "... --- ... / .---- ..---"
+    },
+    {
+      "title": "Morse to text",
+      "description": "Dot and dash input is automatically decoded.",
+      "input": "... --- ...",
+      "output": "sos"
+    }
+  ],
+  "rot13-encoder-decoder": [
+    {
+      "title": "Apply ROT13",
+      "description": "ROT13 shifts Latin letters by 13 positions.",
+      "input": "Hello, 世界!",
+      "output": "Uryyb, 世界!"
+    }
+  ],
+  "url-encode-and-decode": [
+    {
+      "title": "Encode a value",
+      "description": "Encode UTF-8 and reserved characters.",
+      "input": "a b & 中文",
+      "mode": "encode",
+      "output": "a%20b%20%26%20%E4%B8%AD%E6%96%87"
+    },
+    {
+      "title": "Decode a value",
+      "description": "Decode one level of percent encoding.",
+      "input": "a%20b%20%26%20%E4%B8%AD%E6%96%87",
+      "mode": "decode",
+      "output": "a b & 中文"
+    }
+  ],
+  "utf-8-encoder-decoder": [
+    {
+      "title": "Encode Unicode",
+      "description": "Each output pair is one UTF-8 byte.",
+      "input": "Hi 😀",
+      "mode": "encode",
+      "output": "48 69 20 f0 9f 98 80"
+    },
+    {
+      "title": "Decode bytes",
+      "description": "The decoder accepts lowercase and uppercase hex.",
+      "input": "48 69 20 F0 9F 98 80",
+      "mode": "decode",
+      "output": "Hi 😀"
+    }
+  ],
+  "camelcase-converter": [
+    {
+      "title": "Identifier and acronym",
+      "description": "Uppercase runs and lowercase words become separate components.",
+      "input": "parseHTTPResponse",
+      "output": "parseHttpResponse"
+    },
+    {
+      "title": "Unicode letters",
+      "description": "Words can contain accented letters.",
+      "input": "Crème brûlée",
+      "output": "crèmeBrûlée"
+    }
+  ],
+  "pascalcase-converter": [
+    {
+      "title": "Identifier and acronym",
+      "description": "Uppercase runs and lowercase words become separate components.",
+      "input": "parseHTTPResponse",
+      "output": "ParseHttpResponse"
+    },
+    {
+      "title": "Unicode letters",
+      "description": "Words can contain accented letters.",
+      "input": "Crème brûlée",
+      "output": "CrèmeBrûlée"
+    }
+  ],
+  "snake-case-converter": [
+    {
+      "title": "Identifier and acronym",
+      "description": "Uppercase runs and lowercase words become separate components.",
+      "input": "parseHTTPResponse",
+      "output": "parse_http_response"
+    },
+    {
+      "title": "Unicode letters",
+      "description": "Words can contain accented letters.",
+      "input": "Crème brûlée",
+      "output": "crème_brûlée"
+    }
+  ],
+  "kebab-case-converter": [
+    {
+      "title": "Identifier and acronym",
+      "description": "Uppercase runs and lowercase words become separate components.",
+      "input": "parseHTTPResponse",
+      "output": "parse-http-response"
+    },
+    {
+      "title": "Unicode letters",
+      "description": "Words can contain accented letters.",
+      "input": "Crème brûlée",
+      "output": "crème-brûlée"
+    }
+  ],
+  "dot-case-converter": [
+    {
+      "title": "Identifier and acronym",
+      "description": "Uppercase runs and lowercase words become separate components.",
+      "input": "parseHTTPResponse",
+      "output": "parse.http.response"
+    },
+    {
+      "title": "Unicode letters",
+      "description": "Words can contain accented letters.",
+      "input": "Crème brûlée",
+      "output": "crème.brûlée"
+    }
+  ],
+  "json-stringify-text": [
+    {
+      "title": "Quoted text",
+      "description": "Wrap arbitrary text as a JSON string and escape its internal quotes.",
+      "input": "Hello \"world\"",
+      "output": "\"Hello \\\"world\\\"\""
+    }
+  ],
+  "json-unstringifier": [
+    {
+      "title": "Escape sequences",
+      "description": "Decode a JSON string without evaluating it.",
+      "input": "\"Hello\\nworld\"",
+      "output": "Hello\nworld"
+    }
+  ],
+  "json-to-yaml": [
+    {
+      "title": "Nested JSON",
+      "description": "Objects and arrays stay structured.",
+      "input": "{\"owner\":\"Ada\",\"ready\":true,\"tags\":[\"docs\",\"dev\"]}",
+      "output": "owner: Ada\nready: true\ntags:\n  - docs\n  - dev\n"
+    },
+    {
+      "title": "String literals",
+      "description": "YAML quotes a string when needed to retain its type.",
+      "input": "{\"text\":\"123\",\"state\":\"true\",\"empty\":null}",
+      "output": "text: \"123\"\nstate: \"true\"\nempty: null\n"
+    }
+  ],
+  "markdown-table-generator": [
+    {
+      "title": "Markdown table from rows",
+      "description": "Paste a CSV header followed by data rows.",
+      "input": "Name,Role\n\"Ada, L\",Dev",
+      "output": "| Name | Role |\n| --- | --- |\n| Ada, L | Dev |"
+    }
+  ],
+  "md5-hash-generator": [
+    {
+      "title": "Known MD5 digest",
+      "description": "MD5 is available for legacy checksums.",
+      "input": "abc",
+      "output": "900150983cd24fb0d6963f7d28e17f72"
+    }
+  ],
+  "qr-code-generator": [
+    {
+      "title": "Generate a QR code",
+      "description": "Turn short text into a downloadable SVG QR code.",
+      "input": "CodeConvert",
+      "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\"><path fill=\"#fff\" d=\"M0 0h29v29H0z\"/><path d=\"M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM15,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM24,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM15,9h1v1h-1zM18,9h1v1h-1zM24,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM12,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM24,13h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM20,16h1v1h-1zM12,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM4,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM17,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM24,20h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM16,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM4,23h1v1h-1zM10,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1z\"/></svg>"
+    }
+  ],
+  "slugify-url-generator": [
+    {
+      "title": "Article slug",
+      "description": "Convert the title to a hyphen-separated slug.",
+      "input": "Crème brûlée: A Quick Guide!",
+      "output": "creme-brulee-a-quick-guide"
+    }
+  ],
+  "utm-generator": [
+    {
+      "title": "Campaign URL",
+      "description": "Fill the URL, source, medium and campaign on separate lines.",
+      "input": "https://example.com/?id=2#buy\nNewsletter\nemail\nwinter sale",
+      "output": "https://example.com/?id=2&utm_source=Newsletter&utm_medium=email&utm_campaign=winter+sale#buy"
+    },
+    {
+      "title": "Optional term and content",
+      "description": "The last two lines set utm_term and utm_content.",
+      "input": "https://example.com/\nblog\nreferral\nlaunch\nproduct\nfooter",
+      "output": "https://example.com/?utm_source=blog&utm_medium=referral&utm_campaign=launch&utm_term=product&utm_content=footer"
+    }
+  ],
+  "xml-formatter": [
+    {
+      "title": "Nested elements",
+      "description": "Add indentation to nested elements.",
+      "input": "<catalog><item id=\"1\"><name>Ada</name></item></catalog>",
+      "output": "<catalog>\n  <item id=\"1\">\n    <name>Ada</name>\n  </item>\n</catalog>"
+    },
+    {
+      "title": "Mixed content",
+      "description": "Preserve spacing around an inline element.",
+      "input": "<p>Hello <b>world</b> today</p>",
+      "output": "<p>Hello <b>world</b> today</p>"
+    }
+  ],
+  "scss-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "$gap:1rem;.card{padding:$gap;&:hover{color:red}}",
+      "output": "$gap: 1rem;\n.card {\n  padding: $gap;\n  &:hover {\n    color: red;\n  }\n}\n"
+    }
+  ],
+  "less-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "@gap:1rem;.card{padding:@gap;}",
+      "output": "@gap: 1rem;\n.card {\n  padding: @gap;\n}\n"
+    }
+  ],
+  "react-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "export function Card(){return <section className=\"card\"><h2>Hello</h2></section>}",
+      "output": "export function Card() {\n  return (\n    <section className=\"card\">\n      <h2>Hello</h2>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "vue-js-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "<template><section><h2>{{title}}</h2></section></template>",
+      "output": "<template>\n  <section>\n    <h2>{{title}}</h2>\n  </section>\n</template>\n"
+    }
+  ],
+  "angular-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "<section *ngIf=\"ready\"><p>{{ title }}</p></section>",
+      "output": "<section *ngIf=\"ready\">\n  <p>{{ title }}</p>\n</section>\n"
+    }
+  ],
+  "mdx-formatter": [
+    {
+      "title": "Format a sample",
+      "description": "Normalize spacing and indentation with the language parser.",
+      "input": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>",
+      "output": "# Heading\n\n<Component title=\"Hi\" enabled={true}/>\n"
     }
   ]
 }

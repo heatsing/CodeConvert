@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { DirectoryToolWorkspace } from "@/components/directory-tool-workspace";
-import { directoryToolBySlug } from "@/lib/home-tools";
+import { HomeDirectory } from "@/components/home-directory";
+import { directoryTools } from "@/lib/home-tools";
+import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { buildJsonLdScripts, buildMetadata, buildOrganizationJsonLd } from "@/lib/seo";
 import { siteLogoUrl, siteUrl } from "@/lib/site";
 
@@ -12,6 +13,17 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Page() {
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Free online code tools",
+    itemListElement: directoryTools.filter(isDiscoverableTool).map((tool, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: tool.name,
+      url: `${siteUrl}${tool.href}`
+    }))
+  };
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -31,8 +43,8 @@ export default function Page() {
 
   return (
     <>
-      {buildJsonLdScripts([buildOrganizationJsonLd(), website])}
-      <DirectoryToolWorkspace tool={directoryToolBySlug["json-formatter"]} />
+      {buildJsonLdScripts([buildOrganizationJsonLd(), website, itemList])}
+      <HomeDirectory />
     </>
   );
 }

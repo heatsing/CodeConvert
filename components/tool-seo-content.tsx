@@ -8,7 +8,7 @@ import { normalizeSearchText } from "@/lib/seo-keywords";
 import { shouldIndexDirectoryTool, shouldIndexOnlineTool } from "@/lib/seo-quality";
 import type { ToolPageContent } from "@/lib/tool-content-types";
 import { getToolUserIntent } from "@/lib/tool-user-intent";
-import { getToolCapability } from "@/lib/tool-capabilities";
+import { getToolCapability, isDiscoverableTool } from "@/lib/tool-capabilities";
 
 type ToolSeoContentProps = {
   title: string;
@@ -16,17 +16,6 @@ type ToolSeoContentProps = {
   category: string;
   content: ToolPageContent;
 };
-
-type ConversionPair = {
-  from: string;
-  to: string;
-};
-
-function getConversionPair(title: string): ConversionPair | null {
-  const match = title.match(/^(.+?) to (.+?) Converter$/i);
-  if (!match) return null;
-  return { from: match[1], to: match[2] };
-}
 
 function toolHref(tool: { name: string } & ({ href: string } | { slug: string })) {
   return "href" in tool ? tool.href : `/${tool.slug}`;
@@ -70,11 +59,13 @@ function uniqueRelatedLinks(title: string, category: string, categoryLabel: stri
     { name: "JSON Formatter", href: "/json-formatter" },
     { name: "Base64 Encode", href: "/base64-encode" },
     { name: "Regex Tester", href: "/regex-tester" },
-    { name: categoryLabel, href: `/all-tools#${getCategoryId(category)}` }
+    ...directoryTools.some((tool) => isDiscoverableTool(tool) && (tool.category === "Popular" ? "Code" : tool.category) === category)
+      ? [{ name: categoryLabel, href: `/#${getCategoryId(category)}` }]
+      : []
   ];
 
   return [...directoryMatches, ...onlineMatches, ...fallbackLinks]
-    .filter((tool) => toolHref(tool).startsWith("/all-tools#") || getToolCapability(toolHref(tool)).discoverable)
+    .filter((tool) => toolHref(tool).startsWith("/#") || getToolCapability(toolHref(tool)).discoverable)
     .filter((tool, index, tools) => tools.findIndex((item) => toolHref(item) === toolHref(tool)) === index)
     .slice(0, 5);
 }
@@ -144,24 +135,13 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
     );
   }
   const categoryLabel = getCategoryLabel(category);
-  const conversionPair = getConversionPair(title);
-  const relatedLinks = directoryTools
-    .filter(shouldIndexDirectoryTool)
-    .filter((tool) => tool.category.toLowerCase() === category.toLowerCase() && tool.name !== title)
-    .slice(0, 18);
-  const relatedOnlineLinks = onlineTools
-    .filter(shouldIndexOnlineTool)
-    .filter((tool) => tool.mode.toLowerCase() === category.toLowerCase() && tool.name !== title)
-    .slice(0, 18);
   const configuredLinks = configuredRelatedLinks(content.relatedTools);
-  const sampleLinks = configuredLinks.length > 0 ? configuredLinks : relatedLinks.length > 0 ? relatedLinks : relatedOnlineLinks;
   const faqs = content.faq.length > 0 ? content.faq : buildToolFaqs(title, categoryLabel);
   const userIntent = getToolUserIntent(title, category);
   const seoLinks = [...configuredLinks, ...uniqueRelatedLinks(title, category, categoryLabel)]
     .filter((tool, index, tools) => tools.findIndex((item) => toolHref(item) === toolHref(tool)) === index)
     .slice(0, 5);
-  const relatedHeading = categoryLabel.toLowerCase().endsWith("tools") ? categoryLabel.toLowerCase() : `${categoryLabel.toLowerCase()} tools`;
-  const currentWhatHeading = whatHeading(title);
+  const currentWhatHeading = content.slug === "css-formatter" ? "CSS Formatter online" : whatHeading(title);
   const currentHowHeading = howHeading(title);
   const input = content.input || userIntent.input;
   const outcome = content.outcome || userIntent.outcome;
@@ -173,7 +153,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
   return (
     <div className="tool-documentation">
       <article className="min-w-0">
-        <section className="grid gap-6 lg:grid-cols-[1fr_220px] lg:items-center">
+        <section className="min-w-0">
           <div>
             <h2 className="text-xl font-black text-slate-950">{currentWhatHeading}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">
@@ -201,11 +181,6 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
                 <li key={step}>{step}</li>
               ))}
             </ol>
-          </div>
-          <div className="hidden rounded-lg border bg-gradient-to-br from-blue-50 via-white to-violet-50 p-5 text-center lg:block">
-            <p className="text-sm font-black text-slate-600">{conversionPair?.from ?? categoryLabel}</p>
-            <div className="my-5 text-3xl font-black text-blue-700"><SeoContentLabel label="to" /></div>
-            <p className="text-sm font-black text-slate-600">{conversionPair?.to ?? <SeoContentLabel label="output" />}</p>
           </div>
         </section>
 
@@ -305,22 +280,6 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           </div>
         </section>
 
-        {sampleLinks.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-black text-slate-950"><SeoContentLabel label="tryMore" /> {relatedHeading}</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-700">
-              Continue with a related <strong>{relatedHeading}</strong> when the next step uses the same input or helps verify
-              the result. These links stay within the current task group.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {sampleLinks.slice(0, 12).map((tool) => (
-                <Link key={tool.name} href={"href" in tool ? tool.href : `/${tool.slug}`} className="rounded-md bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-                  {relatedAnchorLabel(tool.name)}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
       </article>
     </div>
   );

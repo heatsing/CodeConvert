@@ -12,13 +12,18 @@ const limited: Record<string, string> = {
   "code-to-pdf": "Exports a text document; PDF generation is not available."
 };
 
+// Browser fixture checks cover uploaded binary files and the isolated regex worker.
+export const browserVerifiedTools = new Set(["pdf-to-markdown-converter", "word-to-markdown-converter", "regex-tester"]);
+
 // Promotion requires executable examples. Navigation, metadata and sitemap share this rule.
 export function getToolCapability(path: string): ToolCapability {
   const slug = path.replace(/^\/+|\/+$/g, "").toLowerCase();
   if (Object.hasOwn(limited, slug)) return { status: "limited", discoverable: false, indexable: false, reason: limited[slug] };
   const unavailableReason = unavailableToolReason(slug.replace(/-/g, " "));
-  if (unavailableReason || /-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: unavailableReason ?? "This conversion is not implemented. No processed result is available." };
+  if (unavailableReason) return { status: "unavailable", discoverable: false, indexable: false, reason: unavailableReason };
   if (Object.hasOwn(examples, slug) && (examples as Record<string, unknown[]>)[slug].length > 0) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has executable acceptance examples." };
+  if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: false, reason: "Local processing has browser fixture coverage." };
+  if (/-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: "This conversion is not implemented. No processed result is available." };
   return { status: "unreviewed", discoverable: false, indexable: false, reason: "This tool has not passed the current acceptance checks and is not included in the recommended directory." };
 }
 export function isDiscoverableTool(tool: { href?: string; slug?: string }) {
@@ -32,8 +37,8 @@ export function unavailableToolReason(name: string) {
   const liveChecks = ["ssl checker", "whois lookup", "dns lookup", "dns record viewer", "dns propagation", "ip lookup", "ip information", "url scanner", "security headers", "http headers", "ping test", "traceroute", "port scanner", "subdomain finder", "http status checker", "redirect checker", "mac address lookup", "cidr calculator"];
   if (liveChecks.some((tool) => title.includes(tool))) return "This tool has no live checking service connected. No request was sent and no security or availability result can be determined.";
   if (/md5 generator|hmac generator|jwt encode|jwt verify|md5 decrypt|hash cracker/.test(title)) return "This cryptographic operation is not implemented. No hash, signed token, or verification result has been produced.";
-  if (/sql formatter|json5|base62|base85|base91|pinyin|simplified traditional|qr code generator|barcode generator/.test(title)) return "This conversion is not implemented reliably yet. Your input has been kept unchanged; no result has been generated.";
-  if (/css minifier|minify css|yaml to json|json to yaml|toml to json|ini to json|yaml to xml|xml to yaml|yaml to csv|csv to yaml|xml to csv|json to toml|json to ini/.test(title)) return "This conversion needs a format-specific parser that is not available yet. Your input has been kept unchanged.";
+  if (/sql formatter|json5|base62|base85|base91|pinyin|simplified traditional|barcode generator/.test(title)) return "This conversion is not implemented reliably yet. Your input has been kept unchanged; no result has been generated.";
+  if (/css minifier|minify css|yaml to json|toml to json|ini to json|yaml to xml|xml to yaml|yaml to csv|csv to yaml|xml to csv|json to toml|json to ini/.test(title)) return "This conversion needs a format-specific parser that is not available yet. Your input has been kept unchanged.";
   if (/minify html|minify xml|html minifier|xml minifier|curl to php|quoted printable|wingdings translator|base64 to image|image to base64/.test(title)) return "This conversion is not implemented reliably yet. Your input has been kept unchanged; no result has been generated.";
   if (/^(css|scss|less|sass|stylus) to (css|scss|less|sass|stylus)/.test(title)) return "This preprocessor conversion is not implemented. Use a compiler for the requested language; your source has been kept unchanged.";
   if (/apa citation generator|unit test|code summarizer|code commenter|api code|sql query|shell script|dockerfile|code snippet|readme generator|code refactor|code optimizer/.test(title)) return "This generator is not connected to a code analysis or generation engine. No result has been generated from your input.";

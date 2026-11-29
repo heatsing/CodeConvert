@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
 import { Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
@@ -11,6 +12,8 @@ import verifiedExamples from "@/data/verified-tool-examples.json";
 import { toolIcons } from "@/lib/tool-icons";
 import { parseRegexLiteral, runSafeRegex, type SafeRegexOperation } from "@/lib/safe-regex";
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "@/lib/browser-text-codecs";
+import { base32Alphabet, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
+import { a1z26Decode, caesarCipher, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
 import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, parseXml, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
 
 function localizedCategoryLabel(category: string, t: (key: string) => string) {
@@ -109,6 +112,7 @@ function sampleFor(tool: DirectoryTool) {
     return (verifiedExamples as Record<string, { input: string }[]>)[slug][0].input;
   }
   const name = tool.name.toLowerCase();
+  if (name === "regex tester") return "/[a-z]+/gi\nOne 42 two";
   if (name.includes("base64 to json")) return "eyJuYW1lIjoiQ29kZVRvb2xzIiwiaXRlbXMiOlsxLDIsM119";
   if (name.includes("base64 to xml")) return "PHJvb3Q+SGVsbG88L3Jvb3Q+";
   if (name.includes("base64 to yaml")) return "bmFtZTogQ29kZVRvb2xz";
@@ -517,48 +521,6 @@ const natoWords: Record<string, string> = {
   z: "Zulu"
 };
 
-const morseWords: Record<string, string> = {
-  a: ".-",
-  b: "-...",
-  c: "-.-.",
-  d: "-..",
-  e: ".",
-  f: "..-.",
-  g: "--.",
-  h: "....",
-  i: "..",
-  j: ".---",
-  k: "-.-",
-  l: ".-..",
-  m: "--",
-  n: "-.",
-  o: "---",
-  p: ".--.",
-  q: "--.-",
-  r: ".-.",
-  s: "...",
-  t: "-",
-  u: "..-",
-  v: "...-",
-  w: ".--",
-  x: "-..-",
-  y: "-.--",
-  z: "--..",
-  "0": "-----",
-  "1": ".----",
-  "2": "..---",
-  "3": "...--",
-  "4": "....-",
-  "5": ".....",
-  "6": "-....",
-  "7": "--...",
-  "8": "---..",
-  "9": "----."
-};
-
-const base32Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-const base58Alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-
 function htmlEncode(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -588,16 +550,6 @@ function base32Encode(value: string) {
   return bits.match(/.{1,5}/g)?.map((chunk) => base32Alphabet[Number.parseInt(chunk.padEnd(5, "0"), 2)]).join("") ?? "";
 }
 
-function base32Decode(value: string) {
-  const bits = value.toUpperCase().replace(/=+$/g, "").replace(/\s+/g, "").split("").map((char) => {
-    const index = base32Alphabet.indexOf(char);
-    if (index < 0) throw new Error("Invalid Base32 input.");
-    return index.toString(2).padStart(5, "0");
-  }).join("");
-  const bytes = bits.match(/.{8}/g)?.map((chunk) => Number.parseInt(chunk, 2)) ?? [];
-  return new TextDecoder().decode(new Uint8Array(bytes));
-}
-
 function base58Encode(value: string) {
   if (value.length > 4096) throw new Error("Base58 input must be 4,096 characters or fewer.");
   if (!value) return "";
@@ -619,100 +571,8 @@ function base58Encode(value: string) {
   return "1".repeat(leadingZeroes) + digits.reverse().map((digit) => base58Alphabet[digit]).join("");
 }
 
-function base58Decode(value: string) {
-  if (value.length > 4096) throw new Error("Base58 input must be 4,096 characters or fewer.");
-  const text = value.trim();
-  if (!text) return "";
-  const leadingZeroes = text.match(/^1*/)?.[0].length ?? 0;
-  if (leadingZeroes === text.length) return "\0".repeat(leadingZeroes);
-  let bytes = [0];
-  for (const char of value.trim()) {
-    const index = base58Alphabet.indexOf(char);
-    if (index < 0) throw new Error("Invalid Base58 input.");
-    let carry = index;
-    for (let offset = 0; offset < bytes.length; offset += 1) {
-      carry += bytes[offset] * 58;
-      bytes[offset] = carry & 0xff;
-      carry >>= 8;
-    }
-    while (carry > 0) {
-      bytes.push(carry & 0xff);
-      carry >>= 8;
-    }
-  }
-  return "\0".repeat(leadingZeroes) + new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes.reverse()));
-}
-
-function morseEncode(value: string) {
-  return value.toLowerCase().split("").map((char) => (char === " " ? "/" : morseWords[char] ?? char)).join(" ");
-}
-
-function morseDecode(value: string) {
-  const reverse = Object.fromEntries(Object.entries(morseWords).map(([letter, code]) => [code, letter]));
-  return value.split(/\s+/).map((part) => (part === "/" ? " " : reverse[part] ?? part)).join("");
-}
-
 function slugify(value: string) {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-function wordsForCase(value: string) {
-  return value
-    .trim()
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .split(/[^A-Za-z0-9]+/)
-    .filter(Boolean)
-    .map((word) => word.toLowerCase());
-}
-
-function toCamelCaseValue(value: string) {
-  const words = wordsForCase(value);
-  return words.map((word, index) => index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)).join("");
-}
-
-function toPascalCaseValue(value: string) {
-  return wordsForCase(value).map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
-}
-
-function caesarCipher(value: string, shift: number) {
-  const normalizedShift = ((shift % 26) + 26) % 26;
-  return value.replace(/[A-Za-z]/g, (char) => {
-    const base = char >= "a" && char <= "z" ? 97 : 65;
-    return String.fromCharCode(((char.charCodeAt(0) - base + normalizedShift) % 26) + base);
-  });
-}
-
-function rot13(value: string) {
-  return caesarCipher(value, 13);
-}
-
-function markdownTable(value: string) {
-  const rows = csvRows(value);
-  const [header = ["Column"], ...body] = rows;
-  const separator = header.map(() => "---");
-  return [header, separator, ...body].map((row) => `| ${row.join(" | ")} |`).join("\n");
-}
-
-function utmUrl(value: string) {
-  const [base = "https://example.com", source = "newsletter", medium = "email", campaign = "campaign"] = value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const url = new URL(base.startsWith("http") ? base : `https://${base}`);
-  url.searchParams.set("utm_source", slugify(source));
-  url.searchParams.set("utm_medium", slugify(medium));
-  url.searchParams.set("utm_campaign", slugify(campaign));
-  return url.toString();
-}
-
-function wordToMarkdown(value: string) {
-  return value
-    .split(/\r?\n/)
-    .map((line, index) => {
-      const trimmed = line.trim();
-      if (!trimmed) return "";
-      if (index === 0) return `# ${trimmed.replace(/^#+\s*/, "")}`;
-      if (/^[-*]\s+/.test(trimmed)) return trimmed;
-      return trimmed;
-    })
-    .join("\n\n");
 }
 
 function jsonEscape(value: string) {
@@ -858,10 +718,20 @@ function rgbToHex(value: string) {
   return `#${parts.map((part) => Math.max(0, Math.min(255, part)).toString(16).padStart(2, "0")).join("")}`;
 }
 
-async function processTool(tool: DirectoryTool, input: string, base64Mode: "encode" | "decode" = "encode") {
+async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = "encode") {
   assertToolInput(input);
   const value = input;
   const name = tool.name.toLowerCase();
+  if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
+  if (name === "a1z26 cipher decoder") return a1z26Decode(value);
+  if (name === "caesar cipher decoder") return caesarDecode(value);
+  if (name === "url encode and decode") return urlCodec(value, mode);
+  if (name === "utf-8 encoder/decoder") return utf8Codec(value, mode);
+  if (name === "xml formatter") return formatXml(value);
+  if (name === "html formatter" && mode === "minify") return minifyHtml(value);
+  if (name === "json formatter" && mode === "minify") return minifyJson(value);
+  if (name === "md5 hash generator") return md5Hash(value);
+  if (name === "json to yaml") return jsonToYaml(value);
   const unavailable = unavailableToolReason(name);
   if (unavailable) throw new Error(unavailable);
   if (/json formatter|json beautifier/.test(name)) return formatJson(value);
@@ -874,7 +744,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
       : /javascript|js beautifier|react|babel|lwc|flow|^code /.test(name) ? "javascript"
       : /graphql/.test(name) ? "graphql" : /scss/.test(name) ? "scss"
       : /less/.test(name) ? "less" : /css/.test(name) ? "css"
-      : /yaml/.test(name) ? "yaml" : /markdown/.test(name) ? "markdown"
+      : /yaml/.test(name) ? "yaml" : /mdx/.test(name) ? "mdx" : /markdown/.test(name) ? "markdown"
       : /vue/.test(name) ? "vue" : /angular/.test(name) ? "angular"
       : /html/.test(name) ? "html" : "unsupported";
     return formatSource(value, language);
@@ -937,7 +807,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   if (name.includes("gzip text compressor") || name.includes("deflate text compressor")) return compressText(value, name.includes("gzip") ? "gzip" : "deflate");
   if (name.includes("json url encode") || name.includes("xml url encode") || name.includes("yaml url encode")) return encodeURIComponent(value);
   if (name.includes("json url decode") || name.includes("xml url decode") || name.includes("yaml url decode")) return decodeUrlText(value);
-  if (name.includes("base64 encode and decode")) return base64Mode === "decode" ? decodeBase64Text(value) : encodeBase64Text(value);
+  if (name.includes("base64 encode and decode")) return mode === "decode" ? decodeBase64Text(value) : encodeBase64Text(value);
   if (name.includes("json to base64") || name.includes("xml to base64") || name.includes("yaml to base64") || name.includes("text to base64") || name.includes("base64 encode")) return encodeBase64Text(value);
   if (name.includes("base64 to json")) return formatJson(decodeBase64Text(value));
   if (name.includes("base64 to xml") || name.includes("base64 to yaml") || name.includes("base64 to text") || name.includes("base64 decode")) return decodeBase64Text(value);
@@ -968,15 +838,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   if (name.includes("quoted printable decode")) return value.replace(/=([0-9A-F]{2})/gi, (_, hex: string) => String.fromCharCode(Number.parseInt(hex, 16)));
   if (name.includes("jwt decode")) return decodeJwt(value);
   if (name.includes("json stringify text")) return JSON.stringify(value);
-  if (name.includes("json unstringifier")) {
-    try {
-      const decoded = parseJsonSafely(value);
-      if (typeof decoded !== "string") throw new Error("Enter a JSON string, not an object or number.");
-      return decoded;
-    } catch {
-      return value.replace(/^"|"$/g, "").replace(/\\"/g, "\"").replace(/\\n/g, "\n").replace(/\\t/g, "\t");
-    }
-  }
+  if (name.includes("json unstringifier")) return unstringifyJson(value);
   if (name.includes("minify html") || name.includes("minify xml")) return value.replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
 
   if (name.includes("csv to json")) return csvToJson(value);
@@ -993,7 +855,6 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
     if (name === "html to markdown") return htmlToMarkdown(value);
     return csvToMarkdown(value);
   }
-  if (name.includes("word to markdown")) return wordToMarkdown(value);
   if (name.includes("html to text")) return htmlDecode(value.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
   if (name.includes("text to html")) return value.split(/\r?\n/).map((line) => `<p>${htmlEncode(line)}</p>`).join("\n");
   if (name.includes("text to csv")) return value.split(/\r?\n/).map(csvCell).join("\r\n");
@@ -1018,8 +879,8 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   }
   if (name.includes("text to hex")) return textToHex(value);
   if (name.includes("hex to text")) return hexToText(value);
-  if (name.includes("camelcase converter")) return toCamelCaseValue(value);
-  if (name.includes("pascalcase converter")) return toPascalCaseValue(value);
+  if (name.includes("camelcase converter")) return toCamelCase(value);
+  if (name.includes("pascalcase converter")) return toPascalCase(value);
   if (name.includes("snake_case converter")) return wordsForCase(value).join("_");
   if (name.includes("kebab-case converter")) return wordsForCase(value).join("-");
   if (name.includes("dot.case converter")) return wordsForCase(value).join(".");
@@ -1078,7 +939,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   if (name.includes("key value to code")) return keyValueToCode(value);
   if (name.includes("directory tree")) return directoryTree(value);
 
-  if (name.includes("markdown table generator")) return markdownTable(value);
+  if (name.includes("markdown table generator")) return (await import("@/lib/markdown-converters")).csvToMarkdown(value);
   if (name.includes("nato phonetic alphabet translator") || name.includes("phonetic spelling tool")) {
     return value.toLowerCase().split("").map((char) => natoWords[char] ?? char).join(" ");
   }
@@ -1093,7 +954,7 @@ async function processTool(tool: DirectoryTool, input: string, base64Mode: "enco
   }
   if (name.includes("password generator")) return generatePassword();
   if (name.includes("slug generator")) return slugify(value);
-  if (name.includes("slugify url generator")) return slugify(value);
+  if (name.includes("slugify url generator")) return urlSlug(value);
   if (name.includes("utm generator")) return utmUrl(value);
   if (name.includes("username generator")) return `${slugify(value || "code tools").slice(0, 16)}_${Math.floor(Math.random() * 1000)}`;
   if (name.includes("cron generator")) return `# Every day at 09:00\n0 9 * * * ${value || "run-command"}`;
@@ -1194,8 +1055,14 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const [textOption, setTextOption] = useState(defaultTextOption(tool));
-  const [base64Mode, setBase64Mode] = useState<"encode" | "decode">("encode");
-  const isBase64Codec = tool.name.toLowerCase() === "base64 encode and decode";
+  const slug = tool.href.slice(1);
+  const documentKind = slug === "pdf-to-markdown-converter" ? "pdf" : slug === "word-to-markdown-converter" ? "docx" : null;
+  const [file, setFile] = useState<File | null>(null);
+  const isQr = slug === "qr-code-generator";
+  const codec = ["base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder"].includes(slug);
+  const minifier = ["json-formatter", "html-formatter"].includes(slug);
+  const defaultMode = minifier ? "format" : "encode";
+  const [mode, setMode] = useState<ToolMode>(defaultMode);
   const { t } = useI18n();
   const Icon = toolIcons[tool.iconName];
   const headerCopy = getDirectoryToolHeader(tool);
@@ -1208,13 +1075,21 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const outputId = useId();
   const requestId = useRef(0);
   const running = useRef(false);
+  const inputHints: Record<string, string> = {
+    "a1z26-cipher-decoder": "Use 1–26 for letters and / between words.",
+    "caesar-cipher-decoder": "Enter the original shift (0–25) on line 1 and the encoded text below.",
+    "regex-tester": "Put a pattern such as /[a-z]+/gi on line 1 and the text to test below.",
+    "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
+    "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
+    "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks."
+  };
   const inputHelp = tool.name.toLowerCase().includes("unix to date")
     ? "Enter a whole Unix timestamp in seconds, not milliseconds. The output uses UTC; mixed text is rejected."
     : tool.name.toLowerCase().includes("date to unix")
       ? "Use YYYY-MM-DD for midnight UTC, or an ISO date/time with Z or an explicit offset (for example 2024-02-29T12:30:00+08:00)."
-      : isBase64Codec
-        ? base64Mode === "encode" ? "Encode UTF-8 text as Base64." : "Decode Base64 containing UTF-8 text. Binary content is not supported."
-        : "";
+      : slug === "base64-encode-and-decode"
+        ? mode === "encode" ? "Encode UTF-8 text as Base64." : "Decode Base64 containing UTF-8 text. Binary content is not supported."
+        : inputHints[slug] ?? "";
 
   useEffect(() => () => { requestId.current += 1; }, []);
 
@@ -1223,12 +1098,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     running.current = false;
     setInput(tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
     setTextOption(defaultTextOption(tool));
-    setBase64Mode("encode");
+    setMode(defaultMode);
+    setFile(null);
     setOutput("");
     setError("");
     setStatus("");
     setLoading(false);
-  }, [tool]);
+  }, [tool, defaultMode]);
 
   const invalidate = () => {
     requestId.current += 1;
@@ -1259,10 +1135,20 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setError("");
     setStatus("");
     try {
+      if (documentKind) {
+        if (!file) throw new Error(`Choose a .${documentKind} file to convert.`);
+        const { documentToMarkdown } = await import("@/lib/document-markdown");
+        const result = await documentToMarkdown(file, documentKind);
+        if (currentRequest === requestId.current) {
+          setOutput(result);
+          setStatus("Conversion complete.");
+        }
+        return;
+      }
       const payload = tool.category === "Text" ? textToolPayload(tool, input, textOption) : input;
       assertToolInput(payload);
       const protectedRegexResult = await runProtectedRegexTool(tool, payload);
-      const result = assertToolOutput(protectedRegexResult ?? await processTool(tool, payload, base64Mode));
+      const result = assertToolOutput(protectedRegexResult ?? await processTool(tool, payload, mode));
       if (currentRequest !== requestId.current) return;
       setOutput(result);
       setStatus("Processing complete.");
@@ -1291,11 +1177,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
   const download = () => {
     const isCsv = tool.name.toLowerCase().includes("to csv");
-    const blob = new Blob([output], { type: `${isCsv ? "text/csv" : "text/plain"};charset=utf-8` });
+    const mime = isQr ? "image/svg+xml" : isCsv ? "text/csv" : "text/plain";
+    const extension = isQr ? "svg" : documentKind || slug.endsWith("-to-markdown") ? "md" : isCsv ? "csv" : "txt";
+    const blob = new Blob([output], { type: `${mime};charset=utf-8` });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `${tool.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "tool-output"}.${isCsv ? "csv" : "txt"}`;
+    anchor.download = `${tool.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "tool-output"}.${extension}`;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -1316,6 +1204,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const clearAll = () => {
     invalidate();
     setInput("");
+    setFile(null);
   };
 
   if (tool.category === "Text") {
@@ -1441,13 +1330,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
           </div>
         </div>
 
-        {isBase64Codec && (
+        {(codec || minifier) && (
           <fieldset className="mt-5 flex flex-wrap gap-4 rounded-md border p-3">
-            <legend className="px-1 text-sm font-bold">Base64 mode</legend>
-            {(["encode", "decode"] as const).map((mode) => (
-              <label key={mode} className="flex items-center gap-2 text-sm font-semibold">
-                <input type="radio" name={`${inputId}-mode`} value={mode} checked={base64Mode === mode} onChange={() => { invalidate(); setBase64Mode(mode); }} />
-                {mode === "encode" ? "Encode" : "Decode"}
+            <legend className="px-1 text-sm font-bold">Mode</legend>
+            {(minifier ? ["format", "minify"] as const : ["encode", "decode"] as const).map((option) => (
+              <label key={option} className="flex items-center gap-2 text-sm font-semibold">
+                <input type="radio" name={`${inputId}-mode`} value={option} checked={mode === option} onChange={() => { invalidate(); setMode(option); }} />
+                {option.charAt(0).toUpperCase() + option.slice(1)}
               </label>
             ))}
           </fieldset>
@@ -1456,8 +1345,18 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <div className="grid min-w-0 content-start gap-3">
-            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{t("online.input")}</label>
-            <textarea
+            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{documentKind ? "Document" : t("online.input")}</label>
+            {documentKind ? (
+              <div className="grid min-h-[320px] content-start gap-3 rounded-md border bg-white p-4 text-sm">
+                <input id={inputId} type="file" accept={`.${documentKind}`} onChange={(event) => {
+                  invalidate();
+                  setFile(event.target.files?.[0] ?? null);
+                  event.target.value = "";
+                }} />
+                {file && <p className="break-all font-semibold">{file.name}</p>}
+                <p className="text-slate-600">{documentKind === "pdf" ? "Choose a text-based PDF (up to 15 MB and 100 pages). Scanned pages require OCR." : "Choose a .docx file (up to 15 MB). Text and basic formatting are converted."}</p>
+              </div>
+            ) : <textarea
               id={inputId}
               aria-label={t("online.input")}
               value={input}
@@ -1465,7 +1364,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
               onChange={(event) => updateInput(event.target.value)}
               className="code-scrollbar min-h-[320px] resize-y rounded-md border bg-slate-50 p-4 font-mono text-sm leading-6 outline-none focus:border-blue-300 focus:bg-white focus:ring-2 focus:ring-blue-100"
               spellCheck={false}
-            />
+            />}
           </div>
 
           <div className="grid min-w-0 content-start gap-3">
@@ -1482,9 +1381,13 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                 </Button>
               </div>
             </div>
-            <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
+            {isQr && output ? (
+              <div className="grid h-[320px] place-items-center rounded-md border bg-white">
+                <Image unoptimized width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
+              </div>
+            ) : <pre aria-labelledby={outputId} tabIndex={0} className="code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100">
               {output || <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
-            </pre>
+            </pre>}
             {error && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
           </div>
         </div>

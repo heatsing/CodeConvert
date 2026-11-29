@@ -87,7 +87,7 @@ export function HomeDirectory() {
 
       {visibleLanguageTools.length > 0 && <section id="language-tools" className="border-t pt-4">
         <h2 className="text-[15px] font-black text-slate-950">{t("home.languageTools")}</h2>
-        <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
+        <div className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleLanguageTools.map((tool) => {
             const Icon = toolIcons[tool.iconName];
             return (
@@ -116,7 +116,7 @@ export function HomeDirectory() {
 
       {visibleOnlineTools.length > 0 && <section id="online" className="border-t pt-4">
         <h2 className="text-[15px] font-black text-slate-950">{t("home.onlineTools")}</h2>
-        <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
+        <div className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleOnlineTools.map((tool) => {
             const Icon = toolIcons[tool.iconName];
             return (
@@ -144,7 +144,7 @@ export function HomeDirectory() {
       {visibleGroups.map((group) => (
         <section key={group.category} id={getCategoryId(group.category)} className="border-t pt-4">
           <h2 className="text-[15px] font-black text-slate-950">{localizedCategoryLabel(group.category, t)}</h2>
-          <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
+          <div className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
             {group.tools.map((tool) => (
               <ToolTile key={tool.name} tool={tool} />
             ))}

@@ -22,3 +22,17 @@ test("Markdown converters preserve text and reject malformed CSV", async () => {
   assert.match(csvToMarkdown('Title,Notes\r\nAda,"a|b\nc"'), /a\\\|b c/);
   assert.throws(() => csvToMarkdown("Name,Status\nAda"), /Row 2 has 1 fields; expected 2/);
 });
+
+test("additional tools reject invalid input without returning a plausible result", async () => {
+  const { a1z26Decode, caesarDecode, formatXml, unstringifyJson, utmUrl } = await import("../lib/additional-tool-processors.ts");
+  const { base32Decode, base58Decode, morseDecode } = await import("../lib/text-decoders.ts");
+  assert.throws(() => a1z26Decode("8-27"), /1–26/);
+  assert.throws(() => caesarDecode("26\ntext"), /0 to 25/);
+  assert.throws(() => base32Decode("MZ======"), /trailing bits/);
+  assert.throws(() => base32Decode("MZXW6="), /padding/);
+  assert.throws(() => base58Decode("0"), /Base58/);
+  assert.throws(() => morseDecode("......"), /Morse/);
+  assert.throws(() => unstringifyJson("{}"), /JSON string/);
+  assert.throws(() => utmUrl("ftp://example.com\na\nb\nc"), /HTTP or HTTPS/);
+  await assert.rejects(formatXml("<root><child></root>"));
+});

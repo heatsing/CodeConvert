@@ -44,7 +44,6 @@ const ghostChecks = [
   "/json-formatter-and-minifier",
   "/json-to-yaml-converter",
   "/html-formatter-minifier-and-beautifier",
-  "/url-encode-and-decode",
   "/constructor",
   "/__proto__",
   "/tools/constructor",
@@ -60,20 +59,28 @@ for (const pathname of ghostChecks) {
 const codelf = await fetch(`${baseUrl}/codelf`, { redirect: "manual" });
 if (codelf.status !== 200) failures.push(`/codelf: expected 200, received ${codelf.status}`);
 
-for (const pagePath of ["/", "/all-tools"]) {
-  const response = await fetch(new URL(pagePath, baseUrl));
-  if (response.status !== 200) failures.push(`${pagePath}: expected 200, received ${response.status}`);
-  const html = await response.text();
-  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-  for (const match of html.matchAll(/<a\b[^>]*href="\/?#([^"]+)"/g)) {
-    if (!ids.has(match[1])) failures.push(`${pagePath}#${match[1]}: navigation has no destination`);
-  }
-  const links = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]+)"/g)].map((match) => match[1]);
-  for (const path of new Set(links)) {
-    if (["/all-tools", "/privacy-policy", "/terms-of-service", "/sitemap.xml"].includes(path)) continue;
-    if (!getToolCapability(path).discoverable) failures.push(`${path}: unaccepted tool appears on ${pagePath}`);
+const homeResponse = await fetch(baseUrl);
+const homepage = await homeResponse.text();
+const homepageIds = new Set([...homepage.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+if (!homeResponse.ok) failures.push(`/: expected 200, received ${homeResponse.status}`);
+
+for (const url of urls) {
+  const path = new URL(url).pathname;
+  const html = path === "/" ? homepage : await (await fetch(new URL(path, baseUrl))).text();
+  for (const match of html.matchAll(/<a\b[^>]*href="\/#([^"]+)"/g)) {
+    if (!homepageIds.has(match[1])) failures.push(`${path}: broken category link /#${match[1]}`);
   }
 }
+const homepageLinks = [...homepage.matchAll(/<a\b[^>]*href="(\/[^"#?]+)"/g)].map((match) => match[1]);
+for (const path of new Set(homepageLinks)) {
+  if (["/privacy-policy", "/terms-of-service", "/sitemap.xml"].includes(path)) continue;
+  if (!getToolCapability(path).discoverable) failures.push(`${path}: unaccepted tool appears on homepage`);
+  const response = await fetch(new URL(path, baseUrl), { redirect: "manual" });
+  if (!response.ok) failures.push(`${path}: homepage link returned ${response.status}`);
+  await response.body?.cancel();
+}
+const directoryRedirect = await fetch(new URL("/all-tools", baseUrl), { redirect: "manual" });
+if (directoryRedirect.status !== 308 || directoryRedirect.headers.get("location") !== "/") failures.push("/all-tools: expected a permanent redirect to /.");
 for (const path of ["/code-converter", "/code-generator", "/css-minifier", "/sql-formatter", "/regex-generator", "/css-to-inline", "/python-to-rust-converter"]) {
   const response = await fetch(`${baseUrl}${path}`);
   const html = await response.text();

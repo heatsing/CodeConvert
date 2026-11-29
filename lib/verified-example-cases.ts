@@ -1,3 +1,7 @@
+import { a1z26Decode, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
+import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
+import { qrCodeSvg } from "./qr-code-tool.ts";
+import { decodeJwt, hexToText, minifyJson, unicodeDecode } from "./tool-processors.ts";
 import { csvToMarkdown, htmlToMarkdown, markdownToHtml } from "./markdown-converters.ts";
 import { binaryToText, textToBinary, formatJson, formatSource, minifyJavaScript, csvToJson, jsonToCsv, jsonToXml, jsonToClass, decodeBase64Text, digestText } from "./tool-processors.ts";
 import { removeJavaScriptComments } from "./source-comments.ts";
@@ -52,6 +56,106 @@ add(["csv-to-markdown"], [
   sample("Simple table", "The first CSV row becomes the table header.", "Name,Status\nAda,Ready\nLin,Pending"),
   sample("Quoted cells", "Quoted commas stay within a cell. Pipes are escaped.", 'Name,Note\n"Li, Mei","A | B"')
 ], csvToMarkdown);
+
+
+verifiedExampleCases["json-formatter"].examples = [...jsonSamples, sample("Compact JSON", "Minify removes formatting whitespace and preserves spaces inside strings.", '{ "label": "two words", "ok": true }', "minify")];
+verifiedExampleCases["json-formatter"].run = (input, mode) => mode === "minify" ? minifyJson(input) : formatJson(input);
+verifiedExampleCases["html-formatter"].examples.push(sample("Compact HTML", "Minify keeps a space between inline text elements.", '<p>Hello <strong>world</strong></p><!-- note -->', "minify"));
+verifiedExampleCases["html-formatter"].run = (input, mode) => mode === "minify" ? minifyHtml(input) : formatSource(input, "html");
+
+add(["a1z26-cipher-decoder"], [
+  sample("Numbers and word break", "Each number points to a letter. A slash separates words.", "8-5-12-12-15 / 23-15-18-12-4")
+], a1z26Decode);
+add(["caesar-cipher-decoder"], [
+  sample("Known shift", "The first line is the shift applied during encoding.", "3\nKhoor, Zruog!"),
+  sample("Wraparound", "The decode step wraps through A and Z without changing punctuation.", "1\nBba!")
+], caesarDecode);
+add(["hex-to-text"], [
+  sample("UTF-8 bytes", "Decode space-separated hexadecimal bytes.", "48 69 20 f0 9f 98 80"),
+  sample("Compact hex", "Spaces between bytes are optional.", "636166c3a9")
+], hexToText);
+add(["base32-decode"], [
+  sample("Padded Base32", "Standard Base32 padding is optional.", "MZXW6==="),
+  sample("Lowercase Base32", "The decoder accepts lowercase Base32 characters.", "nbswy3dp")
+], base32Decode);
+add(["base58-decode"], [
+  sample("Bitcoin Base58 alphabet", "Decode a UTF-8 string using the Bitcoin alphabet.", "2g"),
+  sample("Base58 text", "Decode another known Base58 value.", "a3gV")
+], base58Decode);
+add(["unicode-decode"], [
+  sample("UTF-16 escapes", "Surrogate pairs combine into an emoji.", String.raw`\u4f60\u597d \ud83d\ude00`),
+  sample("Code point escape", "Braces delimit a complete Unicode code point.", String.raw`Smile: \u{1f600}`)
+], unicodeDecode);
+add(["jwt-decode"], [
+  sample("Inspect claims", "Read only. A decoded JWT is unverified.", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIn0.sample")
+], decodeJwt);
+add(["morse-decode"], [
+  sample("Morse code words", "A slash separates words.", "... --- ... / .---- ..---")
+], morseDecode);
+add(["morse-code-translator"], [
+  sample("Text to Morse", "Encode an ASCII word and digits.", "SOS 12"),
+  sample("Morse to text", "Dot and dash input is automatically decoded.", "... --- ...")
+], (value) => /^[.\-/\s]+$/.test(value) ? morseDecode(value) : morseEncode(value));
+add(["rot13-encoder-decoder"], [
+  sample("Apply ROT13", "ROT13 shifts Latin letters by 13 positions.", "Hello, 世界!")
+], rot13);
+add(["url-encode-and-decode"], [
+  sample("Encode a value", "Encode UTF-8 and reserved characters.", "a b & 中文", "encode"),
+  sample("Decode a value", "Decode one level of percent encoding.", "a%20b%20%26%20%E4%B8%AD%E6%96%87", "decode")
+], (value, mode) => urlCodec(value, mode as ToolMode));
+add(["utf-8-encoder-decoder"], [
+  sample("Encode Unicode", "Each output pair is one UTF-8 byte.", "Hi 😀", "encode"),
+  sample("Decode bytes", "The decoder accepts lowercase and uppercase hex.", "48 69 20 F0 9F 98 80", "decode")
+], (value, mode) => utf8Codec(value, mode as ToolMode));
+const caseSamples = [
+  sample("Identifier and acronym", "Uppercase runs and lowercase words become separate components.", "parseHTTPResponse"),
+  sample("Unicode letters", "Words can contain accented letters.", "Crème brûlée")
+];
+add(["camelcase-converter"], caseSamples, toCamelCase);
+add(["pascalcase-converter"], caseSamples, toPascalCase);
+add(["snake-case-converter"], caseSamples, (value) => wordsForCase(value).join("_"));
+add(["kebab-case-converter"], caseSamples, (value) => wordsForCase(value).join("-"));
+add(["dot-case-converter"], caseSamples, (value) => wordsForCase(value).join("."));
+add(["json-stringify-text"], [
+  sample("Quoted text", "Wrap arbitrary text as a JSON string and escape its internal quotes.", 'Hello "world"')
+], (value) => JSON.stringify(value));
+add(["json-unstringifier"], [
+  sample("Escape sequences", "Decode a JSON string without evaluating it.", String.raw`"Hello\nworld"`)
+], unstringifyJson);
+add(["json-to-yaml"], [
+  sample("Nested JSON", "Objects and arrays stay structured.", '{"owner":"Ada","ready":true,"tags":["docs","dev"]}'),
+  sample("String literals", "YAML quotes a string when needed to retain its type.", '{"text":"123","state":"true","empty":null}')
+], jsonToYaml);
+add(["markdown-table-generator"], [
+  sample("Markdown table from rows", "Paste a CSV header followed by data rows.", 'Name,Role\n"Ada, L",Dev')
+], csvToMarkdown);
+add(["md5-hash-generator"], [
+  sample("Known MD5 digest", "MD5 is available for legacy checksums.", "abc")
+], md5Hash);
+add(["qr-code-generator"], [
+  sample("Generate a QR code", "Turn short text into a downloadable SVG QR code.", "CodeConvert")
+], qrCodeSvg);
+add(["slugify-url-generator"], [
+  sample("Article slug", "Convert the title to a hyphen-separated slug.", "Crème brûlée: A Quick Guide!")
+], urlSlug);
+add(["utm-generator"], [
+  sample("Campaign URL", "Fill the URL, source, medium and campaign on separate lines.", "https://example.com/?id=2#buy\nNewsletter\nemail\nwinter sale"),
+  sample("Optional term and content", "The last two lines set utm_term and utm_content.", "https://example.com/\nblog\nreferral\nlaunch\nproduct\nfooter")
+], utmUrl);
+add(["xml-formatter"], [
+  sample("Nested elements", "Add indentation to nested elements.", '<catalog><item id="1"><name>Ada</name></item></catalog>'),
+  sample("Mixed content", "Preserve spacing around an inline element.", "<p>Hello <b>world</b> today</p>")
+], formatXml);
+for (const [slug, parser, input] of [
+  ["scss-formatter", "scss", "$gap:1rem;.card{padding:$gap;&:hover{color:red}}"],
+  ["less-formatter", "less", "@gap:1rem;.card{padding:@gap;}"],
+  ["react-formatter", "javascript", 'export function Card(){return <section className="card"><h2>Hello</h2></section>}'],
+  ["vue-js-formatter", "vue", "<template><section><h2>{{title}}</h2></section></template>"],
+  ["angular-formatter", "angular", '<section *ngIf="ready"><p>{{ title }}</p></section>'],
+  ["mdx-formatter", "mdx", '# Heading\n\n<Component title="Hi" enabled={true}/>' ]
+]) {
+  add([slug], [sample("Format a sample", "Normalize spacing and indentation with the language parser.", input)], (value) => formatSource(value, parser));
+}
 
 export async function generateVerifiedExamples() {
   const results: Record<string, VerifiedExample[]> = {};
