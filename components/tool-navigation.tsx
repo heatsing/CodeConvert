@@ -44,7 +44,7 @@ export function ToolNavigation() {
     try {
       const saved: unknown = JSON.parse(readPreference(pinPreference) ?? "[]");
       if (Array.isArray(saved)) {
-        setPins([...new Set(saved.filter((href): href is string => typeof href === "string" && toolByHref.has(href)))]);
+        setPins(Array.from(new Set(saved.filter((href): href is string => typeof href === "string" && toolByHref.has(href)))));
       }
     } catch {
       // Ignore malformed preferences.
