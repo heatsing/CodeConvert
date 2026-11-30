@@ -1,0 +1,50 @@
+{
+  "slug": "sentence-case-converter",
+  "title": "Sentence Case",
+  "h1": "Sentence Case",
+  "description": "Capitalize the first letter of each sentence and lowercase the remaining letters.",
+  "intro": "Paste text with inconsistent capitalization or uppercase sentences. Check names and acronyms afterward because the converter lowercases other letters.",
+  "audience": "People preparing text or documentation",
+  "input": "Text containing one or more sentences.",
+  "outcome": "Text with normalized sentence capitalization.",
+  "review": "Restore any acronyms that need uppercase letters.",
+  "bestFor": "Clean up an uppercase draft.",
+  "steps": [
+    "Paste all the sentences you want to change.",
+    "Review proper nouns after conversion.",
+    "Run the tool and review the result.",
+    "Copy or download the output."
+  ],
+  "useCases": [
+    "Clean up an uppercase draft.",
+    "Normalize the case in copied paragraphs.",
+    "Prepare a small sample for review.",
+    "Copy the result into a document or message."
+  ],
+  "tips": [
+    "Restore any acronyms that need uppercase letters.",
+    "Start with a short sample.",
+    "Keep your original input for comparison.",
+    "Preview copied output in its destination."
+  ],
+  "commonMistakes": [
+    "Expecting names to retain their capitalization.",
+    "Pasting an incomplete sample.",
+    "Skipping the output check."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What does Sentence Case produce?",
+      "answer": "Text with normalized sentence capitalization."
+    }
+  ],
+  "relatedTools": [
+    "camelcase-converter"
+  ],
+  "keywords": [
+    "sentence case"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}

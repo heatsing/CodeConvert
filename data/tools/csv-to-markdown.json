@@ -1,0 +1,50 @@
+{
+  "slug": "csv-to-markdown",
+  "title": "CSV to Markdown",
+  "h1": "CSV to Markdown",
+  "description": "Turn comma-separated rows into a Markdown table.",
+  "intro": "The first row supplies column names. Quoted commas stay within their cells, and literal pipes are escaped so they do not create extra columns.",
+  "audience": "People preparing text or documentation",
+  "input": "CSV with a header row and the same number of cells in each record.",
+  "outcome": "A Markdown table with a header and data rows.",
+  "review": "Check the result in a Markdown preview that supports tables.",
+  "bestFor": "Add spreadsheet rows to a README.",
+  "steps": [
+    "Paste CSV with column names on the first row.",
+    "Quote cells that contain commas.",
+    "Run the tool and review the result.",
+    "Copy or download the output."
+  ],
+  "useCases": [
+    "Add spreadsheet rows to a README.",
+    "Turn exported records into a Markdown table for an issue.",
+    "Prepare a small sample for review.",
+    "Copy the result into a document or message."
+  ],
+  "tips": [
+    "Check the result in a Markdown preview that supports tables.",
+    "Start with a short sample.",
+    "Keep your original input for comparison.",
+    "Preview copied output in its destination."
+  ],
+  "commonMistakes": [
+    "Pasting rows with different column counts.",
+    "Pasting an incomplete sample.",
+    "Skipping the output check."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What does CSV to Markdown produce?",
+      "answer": "A Markdown table with a header and data rows."
+    }
+  ],
+  "relatedTools": [
+    "csv-to-json"
+  ],
+  "keywords": [
+    "csv to markdown"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}
