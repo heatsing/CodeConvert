@@ -1,0 +1,50 @@
+{
+  "slug": "wingdings-translator",
+  "title": "Wingdings Translator",
+  "h1": "Wingdings Translator",
+  "description": "Convert text to Unicode Wingdings symbols or decode supported symbols back to text.",
+  "intro": "Choose Encode for ordinary letters or Decode for copied symbols. Decode also accepts legacy private-use characters from compatible documents.",
+  "audience": "People preparing text or documentation",
+  "input": "Text or copied Wingdings symbols.",
+  "outcome": "Unicode symbols or decoded text.",
+  "review": "Confirm the output matches the selected mode.",
+  "bestFor": "Convert initials into symbols.",
+  "steps": [
+    "Use Encode for plain letters.",
+    "Use Decode for symbols.",
+    "Run the tool and review the result.",
+    "Copy or download the output."
+  ],
+  "useCases": [
+    "Convert initials into symbols.",
+    "Decode a copied symbol sequence.",
+    "Prepare a small sample for review.",
+    "Copy the result into a document or message."
+  ],
+  "tips": [
+    "Confirm the output matches the selected mode.",
+    "Start with a short sample.",
+    "Keep your original input for comparison.",
+    "Preview copied output in its destination."
+  ],
+  "commonMistakes": [
+    "Encoding text that already contains symbols.",
+    "Pasting an incomplete sample.",
+    "Skipping the output check."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What does Wingdings Translator produce?",
+      "answer": "Unicode symbols or decoded text."
+    }
+  ],
+  "relatedTools": [
+    "copy-and-paste-symbols"
+  ],
+  "keywords": [
+    "wingdings translator"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}

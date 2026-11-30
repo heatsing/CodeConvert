@@ -1,0 +1,50 @@
+{
+  "slug": "hieroglyphics-translator",
+  "title": "Hieroglyphics Translator",
+  "h1": "Hieroglyphics Translator",
+  "description": "Replace English letters with decorative Egyptian hieroglyphs.",
+  "intro": "The tool substitutes a symbol for each English letter. It keeps spaces, numbers, and punctuation and provides a typeface for the displayed result.",
+  "audience": "People preparing text or documentation",
+  "input": "Text containing at least one English letter.",
+  "outcome": "Decorative Unicode hieroglyphs.",
+  "review": "Check whether the destination supports Egyptian hieroglyphs.",
+  "bestFor": "Make a decorative name.",
+  "steps": [
+    "Enter text with at least one letter from A to Z.",
+    "Select Run Tool to generate the symbols.",
+    "Run the tool and review the result.",
+    "Copy or download the output."
+  ],
+  "useCases": [
+    "Make a decorative name.",
+    "Create a symbol sequence from initials.",
+    "Prepare a small sample for review.",
+    "Copy the result into a document or message."
+  ],
+  "tips": [
+    "Check whether the destination supports Egyptian hieroglyphs.",
+    "Start with a short sample.",
+    "Keep your original input for comparison.",
+    "Preview copied output in its destination."
+  ],
+  "commonMistakes": [
+    "Treating the substitutions as an ancient Egyptian translation.",
+    "Pasting an incomplete sample.",
+    "Skipping the output check."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What does Hieroglyphics Translator produce?",
+      "answer": "Decorative Unicode hieroglyphs."
+    }
+  ],
+  "relatedTools": [
+    "wingdings-translator"
+  ],
+  "keywords": [
+    "hieroglyphics translator"
+  ],
+  "updatedAt": "2026-11-30",
+  "seoScore": 100
+}
