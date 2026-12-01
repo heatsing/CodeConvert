@@ -19,6 +19,11 @@ import { getToolUserIntent } from "@/lib/tool-user-intent";
 const brandName = "CodeConvert.net";
 const titleBrandName = "CodeConvert";
 const defaultOgImage = "/android-chrome-512x512.png";
+const directoryMetaTitles: Readonly<Record<string, string | undefined>> = {
+  "/css-formatter": "CSS Formatter online | CodeConvert",
+  "/code-formatter": "Code Formatter Online | CodeConvert",
+  "/code-beautifier": "Code Beautifier Online | CodeConvert"
+};
 
 type SeoTool = {
   name: string;
@@ -174,7 +179,7 @@ export function buildToolMetadata(tool: ToolConfig): Metadata {
 
 export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
   const isCssFormatter = tool.href === "/css-formatter";
-  const title = isCssFormatter ? "CSS Formatter online | CodeConvert" : getDirectoryToolHeader(tool).title;
+  const title = directoryMetaTitles[tool.href] ?? getDirectoryToolHeader(tool).title;
   const description = isCssFormatter
     ? "CSS Formatter online. Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing."
     : buildDirectoryMetaDescription(tool);
