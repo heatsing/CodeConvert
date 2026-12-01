@@ -43,6 +43,8 @@ const descriptions: Record<string, string> = {
   "/lorem-ipsum-generator": "creates 1 to 20 paragraphs of plain placeholder text for your layout.",
   "/compare-two-lists": "finds matches and items unique to either list.",
   "/email-extractor": "extracts email addresses from pasted text and removes exact duplicates.",
+  "/number-to-words-converter": "spells out integers, negative numbers, and decimals in English.",
+  "/shakespeare-translator": "rewrites familiar English phrases in a Shakespearean style.",
   "/number-sorter": "sorts numbers from smallest to largest.",
   "/ascii-art-generator": "turns short text into a plain-text banner.",
   "/text-compare": "shows added and removed lines in two versions of a text.",

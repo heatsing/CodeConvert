@@ -1,0 +1,44 @@
+{
+  "slug": "shakespeare-translator",
+  "title": "Shakespeare Translator",
+  "h1": "Shakespeare Translator",
+  "description": "Give modern English greetings and familiar phrases a Shakespearean turn.",
+  "intro": "Try “Hello, friend! How are you?” The Shakespeare translator returns “Hail, friend! How dost thou fare?” The name or greeting you supply can make the line your own. Swap “friend” for “Robin” and run it again to see which words the tool changes.",
+  "audience": "Writers, students, and players drafting short lines of dialogue.",
+  "input": "A modern English greeting, question, or short message.",
+  "outcome": "A line of dialogue with familiar phrases replaced by Shakespearean-style expressions.",
+  "review": "Read the line aloud and check that the new pronouns and verbs fit the rest of your sentence.",
+  "bestFor": "Giving an invitation or character greeting a playful period voice.",
+  "steps": [
+    "Start with a line you would say today, such as “Good morning, Robin!”",
+    "Select Run Tool to see the reworded line.",
+    "Compare the versions. In this example, “Good morning” becomes “Good morrow” and “Robin” stays in place.",
+    "Edit the line to suit your character, then copy the version you want to use."
+  ],
+  "useCases": [
+    "Write a welcome message for a tabletop game.",
+    "Give a party invitation a theatrical opening.",
+    "Compare a modern greeting with its old-fashioned counterpart in class.",
+    "Try two versions of a character’s first line before a reading."
+  ],
+  "tips": [
+    "Try a complete question such as “Where are you?” so the tool can match the whole phrase.",
+    "Keep character names in the input to hear the greeting in context.",
+    "Use ordinary sentence case for spoken dialogue. An all-caps greeting produces an all-caps replacement.",
+    "Check the rhythm yourself if the line is meant to be read as verse."
+  ],
+  "commonMistakes": [
+    "Pasting a passage from a play and expecting a modern English explanation.",
+    "Treating a generated line as a quotation from Shakespeare.",
+    "Assuming every modern word has a replacement in the phrase list."
+  ],
+  "examples": [],
+  "faq": [
+    {"question": "Which direction does the Shakespearean translator work in?", "answer": "Start with modern English. The tool looks for familiar expressions and gives them an older-sounding form, such as “you have” becoming “thou hast.”"},
+    {"question": "Why did only part of my sentence change?", "answer": "This English to Shakespearean translator uses a fixed phrase list. It keeps other wording in place, so a name, a place, or even a whole sentence can pass through unchanged."}
+  ],
+  "relatedTools": ["text-compare"],
+  "keywords": ["Shakespeare translator", "Shakespearean translator", "English to Shakespearean translator"],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

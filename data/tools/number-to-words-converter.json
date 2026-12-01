@@ -1,0 +1,50 @@
+{
+  "slug": "number-to-words-converter",
+  "title": "Number to Words Converter",
+  "h1": "Number to Words Converter",
+  "description": "Convert a number to words in English, including negative numbers and decimals with trailing zeros.",
+  "intro": "If you are unsure how to say a number in English, enter it as you would write it in digits. For example, 42 becomes “forty-two.” With a decimal, the number to words converter reads each digit after the point separately, so 3.50 becomes “three point five zero.”",
+  "audience": "Writers, teachers, and learners checking English number spellings.",
+  "input": "One whole number or decimal written in digits.",
+  "outcome": "The English spelling, ready to read aloud or copy into a sentence.",
+  "review": "Check the fractional digits before adding a unit such as meters or degrees.",
+  "bestFor": "Checking a number’s spelling or preparing to read a measurement aloud.",
+  "steps": [
+    "Enter one number. For one thousand and fifty, type 1050 without a comma.",
+    "Include a minus sign for negative values and a period for a decimal point.",
+    "Select Run Tool to convert the number to words.",
+    "Copy the English text into your sentence and add any unit the reader needs."
+  ],
+  "useCases": [
+    "Check the hyphen in a compound number such as forty-two.",
+    "Write a temperature below zero for a spoken weather update.",
+    "Prepare a decimal measurement for a presentation.",
+    "Build a worksheet that pairs digits with English number words."
+  ],
+  "tips": [
+    "Keep a leading zero when entering a value such as 0.04.",
+    "Retain trailing zeros if you want to read them aloud.",
+    "Remove currency symbols and grouping commas before running the tool.",
+    "Enter each value separately when checking a list."
+  ],
+  "commonMistakes": [
+    "Using a comma as the decimal separator.",
+    "Expecting a decimal amount to be written in dollars and cents.",
+    "Pasting an English phrase into the numeric input."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I say 0.04 in words?",
+      "answer": "Read it as “zero point zero four.” The first digit after the point is spoken even though it is zero."
+    },
+    {
+      "question": "How does the converter handle a negative number?",
+      "answer": "It puts “minus” before the English spelling. For example, -25.07 becomes “minus twenty-five point zero seven.”"
+    }
+  ],
+  "relatedTools": ["number-sorter"],
+  "keywords": ["number to words converter", "convert a number to words", "number to words in English"],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}
