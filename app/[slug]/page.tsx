@@ -64,11 +64,12 @@ export async function generateMetadata({ params }: RootToolPageProps): Promise<M
 export default async function RootToolPage({ params }: RootToolPageProps) {
   const { slug } = await params;
   const normalizedSlug = slug.toLowerCase();
-  const coreTool = getToolRoute(normalizedSlug)?.coreTool;
+  const route = getToolRoute(normalizedSlug);
+  const coreTool = route?.coreTool;
   if (coreTool) {
     const url = `${siteUrl}/${coreTool.slug}`;
     const headerCopy = getCoreToolHeader(coreTool);
-    const content = getToolPageContent(coreTool.slug, headerCopy.title, headerCopy.description, "Code");
+    const content = getToolPageContent(coreTool.slug, headerCopy.title, headerCopy.description, route.category);
 
     return (
       <>
@@ -78,7 +79,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
             name: coreTool.name,
             title: headerCopy.title,
             description: headerCopy.description,
-            category: "Code",
+            category: route.category,
             url
           }),
           buildBreadcrumbJsonLd([
@@ -89,7 +90,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
         <main className="page-column">
           <ToolBreadcrumbs name={coreTool.name} />
           <ToolLayout key={coreTool.slug} tool={coreTool} />
-          <ToolSeoContent title={headerCopy.title} description={headerCopy.description} category="Code" content={content} />
+          <ToolSeoContent title={headerCopy.title} description={headerCopy.description} category={route.category} content={content} />
         </main>
       </>
     );

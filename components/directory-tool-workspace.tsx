@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
+import { validateJavaScript, validateXml, validateYaml } from "@/lib/syntax-validators";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
 import { ownEntry } from "@/lib/own-entry";
 import { translateWingdings } from "@/lib/wingdings";
 import { defaultJsonFormat, jsonFormats, jsonToAny, parseJsonFormat } from "@/lib/json-to-any";
 import { useEffect, useId, useRef, useState } from "react";
 import { ToolBreadcrumbs } from "@/components/tool-breadcrumbs";
-import { Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
+import { ArrowLeftRight, Copy, Download, Loader2, Play, Share2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getCategoryId, getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
 import { useI18n } from "@/lib/i18n";
@@ -19,7 +20,7 @@ import { parseRegexLiteral, runSafeRegex, type SafeRegexOperation } from "@/lib/
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "@/lib/browser-text-codecs";
 import { base32Alphabet, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
 import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatXml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
-import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, parseXml, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
+import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
 
 function localizedCategoryLabel(category: string, t: (key: string) => string) {
   const labels: Record<string, string> = {
@@ -736,7 +737,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name === "utf-8 encoder/decoder") return utf8Codec(value, mode);
   if (name === "xml formatter" || name === "xml beautifier") return formatXml(value);
   if (name === "html formatter" && mode === "minify") return minifyHtml(value);
-  if (name === "minify json" || (name === "json formatter" && mode === "minify")) return minifyJson(value);
+  if (tool.href === "/minify-json" || (name === "json formatter" && mode === "minify")) return minifyJson(value);
   if (name === "md5 hash generator") return md5Hash(value);
   const unavailable = unavailableToolReason(name);
   if (unavailable) throw new Error(unavailable);
@@ -769,12 +770,13 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name.includes("json diff") || name.includes("xml diff") || name.includes("file difference")) return diffBlocks(value);
   if (name.includes("json to c#")) return jsonToClass(value, "csharp");
 
-  if (name.includes("xml validator")) { parseXml(value); return "Valid XML."; }
+  if (name === "xml validator") return validateXml(value);
   if (name.includes("html validator")) throw new Error("HTML validation is not available. Formatting is not a validation result.");
   if (name.includes("xml viewer") || name.includes("xml parser") || name.includes("html viewer")) return value.replace(/></g, ">\n<");
-  if (name.includes("yaml viewer") || name.includes("yaml validator")) return `${await formatSource(value, "yaml")}\nValid YAML syntax.`;
+  if (name === "yaml validator") return validateYaml(value);
+  if (name.includes("yaml viewer")) return `${await formatSource(value, "yaml")}\nValid YAML syntax.`;
   if (name.includes("css validator")) { await formatSource(value, "css"); return "CSS syntax parsed successfully. This does not validate browser support or property values."; }
-  if (name.includes("javascript validator")) { await formatSource(value, "javascript"); return "Valid JavaScript syntax. The code was not executed."; }
+  if (name === "javascript validator") return validateJavaScript(value);
   if (name.includes("javascript obfuscator")) return `eval(String.fromCharCode(${value.split("").map((char) => char.charCodeAt(0)).join(",")}));`;
   if (name.includes("string to json")) return JSON.stringify({ value }, null, 2);
   if (name.includes("json serialize")) return JSON.stringify(value);
@@ -877,7 +879,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = 
   if (name.includes("binary to text")) {
     return binaryToText(value);
   }
-  if (name.includes("text to hex")) return textToHex(value);
+  if (tool.href === "/text-to-hex") return mode === "decode" ? hexToText(value) : textToHex(value);
   if (name.includes("hex to text")) return hexToText(value);
   if (name.includes("camelcase converter")) return toCamelCase(value);
   if (name.includes("pascalcase converter")) return toPascalCase(value);
@@ -1079,7 +1081,9 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const headerCopy = getDirectoryToolHeader(tool);
   const pageDescription = headerCopy.description;
   const availabilityNote = unavailableToolReason(tool.name);
-  const category = tool.category === "Popular" ? "Code" : tool.category;
+  const category = tool.category;
+  const isTextHex = slug === "text-to-hex";
+  const hexDecode = mode === "decode";
   const breadcrumbs = <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
   const inputId = useId();
   const inputHelpId = useId();
@@ -1091,6 +1095,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     "caesar-cipher-decoder": "Enter the original shift (0–25) on line 1 and the encoded text below.",
     "regex-tester": "Put a pattern such as /[a-z]+/gi on line 1 and the text to test below.",
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
+    "text-to-hex": hexDecode ? "Paste hexadecimal UTF-8 bytes, with or without spaces." : "Enter text to encode as hexadecimal UTF-8 bytes.",
     "utf-8-encoder-decoder": mode === "decode" ? "Paste hexadecimal UTF-8 bytes." : "Paste text to convert to hexadecimal UTF-8 bytes.",
     "md5-hash-generator": "MD5 is for legacy checksums. Use SHA-256 for security-sensitive checks.",
     "wingdings-translator": mode === "decode" ? "Paste Unicode Wingdings symbols to recover the source characters." : "Enter characters to convert to Unicode Wingdings symbols.",
@@ -1295,7 +1300,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
             <div className="tool-workspace-heading">
               <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{headerCopy.title}</h1>
-              <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-700">{pageDescription}</p>
+              <p className="mx-auto mt-2 text-sm leading-6 text-slate-700">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
               {(isCsvOutput || tool.name.toLowerCase().includes("to csv")) && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
@@ -1398,8 +1403,8 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
             <Icon className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="mt-2 text-3xl font-black text-slate-950">{headerCopy.title}</h1>
-            <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-600">{pageDescription}</p>
+            <h1 className="mt-2 text-3xl font-black text-slate-950">{isTextHex && hexDecode ? "HEX to Text" : headerCopy.title}</h1>
+            <p className="mx-auto mt-2 text-sm leading-6 text-slate-600">{pageDescription}</p>
               {availabilityNote && <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{availabilityNote}</p>}
               <p role="status" aria-live="polite" className="mt-2 text-sm text-slate-600">{loading ? t("online.running") : status}</p>
               {(isCsvOutput || tool.name.toLowerCase().includes("to csv")) && <p className="mt-2 text-sm text-slate-600">Spreadsheet formula-like text is prefixed with an apostrophe for safe export.</p>}
@@ -1416,6 +1421,16 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
               {jsonFormats.map((format) => <option key={format.id} value={format.id}>{format.label}</option>)}
             </select>
           </label>
+        )}
+        {isTextHex && (
+          <Button type="button" variant="outline" className="mt-5" onClick={() => {
+            invalidate();
+            if (output) setInput(output);
+            setMode(hexDecode ? "encode" : "decode");
+          }}>
+            <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+            {hexDecode ? "Switch to Text to HEX" : "Switch to HEX to Text"}
+          </Button>
         )}
         {modes.length > 0 && (
           <fieldset className="mt-5 flex flex-wrap gap-4 rounded-md border p-3">

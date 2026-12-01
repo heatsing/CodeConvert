@@ -184,7 +184,7 @@ export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
   const title = directoryMetaTitles[tool.href] ?? getDirectoryToolHeader(tool).title;
   const description = isCssFormatter
     ? "CSS Formatter online. Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing."
-    : buildDirectoryMetaDescription(tool);
+    : tool.href === "/text-compare" ? "Text Compare Online | CodeConvert" : buildDirectoryMetaDescription(tool);
 
   return buildMetadata({
     title,

@@ -16,7 +16,7 @@ const directory = directoryTools.filter(isDiscoverableTool);
 const groups = [
   ...categories.filter((category) => category !== "Popular").map((category) => ({
     id: getCategoryId(category),
-    tools: directory.filter((tool) => (tool.category === "Popular" ? "Code" : tool.category) === category)
+    tools: directory.filter((tool) => tool.category === category)
   })),
   ...([["language-tools", languageOnlineTools], ["online", developerOnlineTools]] as const).map(([id, tools]) => ({
     id,

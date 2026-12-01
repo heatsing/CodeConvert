@@ -1,4 +1,4 @@
-import { directoryTools, directoryToolSlug, type DirectoryTool } from "@/lib/home-tools";
+import { directoryToolBySlug, directoryTools, directoryToolSlug, type DirectoryTool } from "@/lib/home-tools";
 import { languageConverterTools } from "@/lib/language-converters";
 import { onlineTools, type OnlineTool } from "@/lib/online-tools";
 import { toolBySlug, type ToolConfig, type ToolSlug } from "@/lib/tools";
@@ -34,7 +34,7 @@ for (const tool of Object.values(toolBySlug)) {
     href: `/${slug}`,
     kind: "core",
     name: tool.name,
-    category: "Code",
+    category: directoryToolBySlug[slug].category,
     coreTool: tool
   });
 }

@@ -133,7 +133,7 @@ export function ToolLayout({ tool }: ToolLayoutProps) {
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-violet-700">{headerCopy.eyebrow}</p>
               <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{headerCopy.title}</h1>
-              <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">{headerCopy.description}</p>
+              <p className="mt-3 text-base leading-7 text-slate-600">{headerCopy.description}</p>
             </div>
           </div>
           <div className="grid gap-3 rounded-lg border bg-slate-50 p-4 sm:min-w-72">

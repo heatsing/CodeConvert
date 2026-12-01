@@ -1,0 +1,22 @@
+{
+  "slug": "email-extractor",
+  "title": "Email Extractor",
+  "h1": "Email Extractor",
+  "description": "Extract email addresses from pasted text and copy a list with exact duplicates removed.",
+  "intro": "Paste a message thread into the online email extractor to pull addresses out of signatures, headers, and quoted replies. An address that appears several times with exactly the same spelling appears once in the output, in the order it first occurred.",
+  "audience": "People organizing contact details from their own correspondence or plain-text exports.",
+  "input": "Text containing email addresses, such as a copied support thread.",
+  "outcome": "One distinct email address per line.",
+  "review": "Check each address against its source before using it. A match in the text does not confirm that the mailbox exists.",
+  "bestFor": "Cleaning an existing block of text that mixes addresses with names and notes.",
+  "steps": ["Paste your source text, including any surrounding names or punctuation.", "Run the email address extractor.", "Review the matches and any plus tags you want to keep.", "Copy the output into a contact sheet, one address per row."],
+  "useCases": ["Collect the reply addresses in a support ticket.", "Pull addresses out of copied meeting notes.", "Clean a text export before pasting it into a spreadsheet.", "Remove repeated signatures from a list of contacts."],
+  "tips": ["Paste the message text itself when working with a forwarded email.", "Keep plus-tagged addresses if they route mail to different inbox rules.", "Check case variations when you review duplicates.", "Use shorter batches if a large export exceeds the editor limit."],
+  "commonMistakes": ["Pasting a website URL and expecting its pages to be scanned.", "Expecting an obfuscated address such as name [at] example.com to match.", "Treating a text match as proof of mailbox deliverability."],
+  "examples": [],
+  "faq": [{"question": "Can I extract several email addresses at once?", "answer": "Yes. Paste the whole block in one pass. Commas, line breaks, and surrounding prose can separate addresses. Each match is returned on its own line."}, {"question": "Do I need an email extractor extension?", "answer": "The tool runs in this page. Copy the text you want to process into the editor and run it directly in your browser."}],
+  "relatedTools": ["compare-two-lists", "duplicate-line-remover"],
+  "keywords": ["email extractor", "online email extractor", "email address extractor"],
+  "updatedAt": "2026-12-01",
+  "seoScore": 100
+}

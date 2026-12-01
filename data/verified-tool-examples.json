@@ -104,6 +104,30 @@
       "output": "function double(values) {\n  return values.map((value) => value * 2);\n}\n"
     }
   ],
+  "xml-validator": [
+    {
+      "title": "Namespaced document",
+      "description": "Check that the elements and attributes form a well-formed XML document.",
+      "input": "<book xmlns=\"urn:library\"><title>Tea &amp; Coffee</title></book>",
+      "output": "Valid XML."
+    }
+  ],
+  "yaml-validator": [
+    {
+      "title": "Release configuration",
+      "description": "Validate indentation and mapping keys.",
+      "input": "release:\n  enabled: true\n  regions: [us, eu]",
+      "output": "Valid YAML syntax."
+    }
+  ],
+  "javascript-validator": [
+    {
+      "title": "Module export",
+      "description": "Check module syntax locally.",
+      "input": "export const double = value => value * 2;",
+      "output": "Valid JavaScript syntax. The code was not executed."
+    }
+  ],
   "javascript-minifier": [
     {
       "title": "URL and comment-like string",

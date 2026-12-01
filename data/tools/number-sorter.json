@@ -1,0 +1,56 @@
+{
+  "slug": "number-sorter",
+  "title": "Number Sorter",
+  "h1": "Number Sorter",
+  "description": "Sort numbers from smallest to largest, including negatives, decimals, and repeated values.",
+  "intro": "Paste 10, -3, 2.5, 2 into the number sorter and the first result is -3, followed by 2, 2.5, and 10. Values are ordered numerically, and repeated entries stay in the list.",
+  "audience": "People ordering measurements, scores, or quantities.",
+  "input": "A list of numbers separated by spaces, commas, semicolons, or newlines.",
+  "outcome": "One number per line in ascending order.",
+  "review": "Use a decimal point for fractions and omit thousands separators.",
+  "bestFor": "Ordering a single column of numerical values.",
+  "steps": [
+    "Copy your numbers without a column header.",
+    "Paste them into the input, retaining the minus signs on negative values.",
+    "Run the tool to sort the numbers in ascending order.",
+    "Copy the sorted column back into your document or spreadsheet."
+  ],
+  "useCases": [
+    "Put a list of temperatures in ascending order.",
+    "Find the smallest and largest scores in a practice set.",
+    "Sort a column copied from Excel or Google Sheets.",
+    "Order decimal measurements before comparing nearby values."
+  ],
+  "tips": [
+    "Enter 1500 for one thousand five hundred.",
+    "Use spaces or newlines when they make the list easier to read.",
+    "Values such as 1e3 are accepted as scientific notation.",
+    "Keep a copy of the original order if it matters."
+  ],
+  "commonMistakes": [
+    "Including a currency symbol in a value.",
+    "Using commas as decimal marks.",
+    "Pasting a whole table with labels into the input."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Can I sort numbers copied from Excel or Google Sheets?",
+      "answer": "Yes. Copy the numeric cells from one column and paste them here. If each number belongs to a row with a name or date, sort the entire table within your spreadsheet to keep those values together."
+    },
+    {
+      "question": "Does sorting remove duplicates?",
+      "answer": "No. A list containing 8, 3, 8 returns 3, 8, 8, one value per line."
+    }
+  ],
+  "relatedTools": [
+    "sort-words-alphabetically",
+    "compare-two-lists"
+  ],
+  "keywords": [
+    "number sorter",
+    "sort numbers"
+  ],
+  "updatedAt": "2026-12-01",
+  "seoScore": 100
+}

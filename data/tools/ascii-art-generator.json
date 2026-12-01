@@ -1,0 +1,56 @@
+{
+  "slug": "ascii-art-generator",
+  "title": "ASCII Art Generator",
+  "h1": "ASCII Art Generator",
+  "description": "Generate ASCII art from text for a terminal banner or README.",
+  "intro": "Type a short name such as BUILD to generate ASCII art from text. The Standard FIGlet font draws each letter across several rows of plain text, so the banner can be copied into a terminal or a Markdown code block.",
+  "audience": "Developers and writers making plain-text banners.",
+  "input": "A short word or phrase using printable ASCII characters.",
+  "outcome": "A multiline text banner.",
+  "review": "Preview the banner in a monospace font at its intended width.",
+  "bestFor": "Short headings and project names.",
+  "steps": [
+    "Enter a word, initials, or a short phrase.",
+    "Use up to 80 characters, including spaces and line breaks.",
+    "Run the ASCII art generator to render the letters.",
+    "Copy the complete result, including the spaces on every line."
+  ],
+  "useCases": [
+    "Make a project heading for a README.",
+    "Create a banner for a terminal welcome screen.",
+    "Label a section in a plain-text guide.",
+    "Sketch a release name for a command-line demo."
+  ],
+  "tips": [
+    "Start with one short word to check the width.",
+    "Use straight ASCII quotes and hyphens.",
+    "Place the result inside triple backticks in Markdown.",
+    "Check the preview in a narrow terminal before sharing."
+  ],
+  "commonMistakes": [
+    "Pasting emoji or accented characters.",
+    "Removing spaces from the generated rows.",
+    "Displaying the banner in a proportional font."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Why does the banner look uneven after I paste it?",
+      "answer": "The letters depend on spaces taking up exactly one column. Use a fixed-width font and preserve line breaks."
+    },
+    {
+      "question": "What can I enter?",
+      "answer": "This text to ASCII art generator accepts printable ASCII letters, digits, punctuation, spaces, and line breaks, up to 80 characters total."
+    }
+  ],
+  "relatedTools": [
+    "plain-text-converter",
+    "online-notepad"
+  ],
+  "keywords": [
+    "ASCII art generator",
+    "generate ASCII art from text"
+  ],
+  "updatedAt": "2026-12-01",
+  "seoScore": 100
+}

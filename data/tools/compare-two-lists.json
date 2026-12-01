@@ -1,0 +1,57 @@
+{
+  "slug": "compare-two-lists",
+  "title": "Compare Two Lists",
+  "h1": "Compare Two Lists",
+  "description": "Compare two lists online to find shared items and values that appear in only one list.",
+  "intro": "Suppose last week’s inventory lists Oak and Elm, and this week’s lists Elm and Ash. Comparing the two lists puts Elm in both, Oak only in the first, and Ash only in the second. The order of the rows does not affect which group an item belongs to.",
+  "audience": "People reconciling inventories, rosters, or spreadsheet columns.",
+  "input": "Two lists with one item per line.",
+  "outcome": "Three groups showing matches and differences.",
+  "review": "Check capitalization first. Oak and oak count as different items.",
+  "bestFor": "Checking which items joined or left a list.",
+  "steps": [
+    "Paste the first list, one item per line.",
+    "Type --- on a separate line.",
+    "Paste the second list below the separator and run the tool.",
+    "Read the shared items first, then check each list’s unique entries."
+  ],
+  "useCases": [
+    "Compare two Excel lists for differences by copying one column from each sheet.",
+    "Find which invitees also appear on a check-in roster.",
+    "Identify product codes that appeared after a catalog update.",
+    "Check which locales are missing from a translated release."
+  ],
+  "tips": [
+    "Omit column headers unless you want to compare them as items.",
+    "Keep product codes as text to preserve leading zeros.",
+    "Use the group counts to check how many distinct items matched.",
+    "Use Text Compare when the order of lines matters."
+  ],
+  "commonMistakes": [
+    "Pasting both spreadsheet columns side by side.",
+    "Assuming letter case is ignored.",
+    "Expecting repeated rows to count as separate matches."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How can I compare two Excel lists for matches?",
+      "answer": "Copy the cells from one column, insert the separator, then paste the cells from the other column. The “In both lists” group contains the matches."
+    },
+    {
+      "question": "How are spaces and duplicates handled?",
+      "answer": "Leading and trailing spaces are trimmed. Empty lines are skipped, and each distinct item appears once in its result group. Spaces within an item are preserved."
+    }
+  ],
+  "relatedTools": [
+    "text-compare",
+    "duplicate-line-remover"
+  ],
+  "keywords": [
+    "compare two lists",
+    "compare two lists online",
+    "compare two Excel lists for differences"
+  ],
+  "updatedAt": "2026-12-01",
+  "seoScore": 100
+}

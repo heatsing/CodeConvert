@@ -113,7 +113,7 @@ export function OnlineToolWorkspace({ tool }: { tool: OnlineTool }) {
           </span>
           <div>
             <h1 className="mt-2 text-3xl font-black text-slate-950">{headerCopy.title}</h1>
-            <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-slate-600">{headerCopy.description}</p>
+            <p className="mx-auto mt-2 text-sm leading-6 text-slate-600">{headerCopy.description}</p>
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { validateJavaScript, validateXml, validateYaml } from "./syntax-validators.ts";
 import { translateWingdings } from "./wingdings.ts";
 import { jsonToAny } from "./json-to-any.ts";
 import { textUtilityProcessors } from "./text-utility-processors.ts";
@@ -23,6 +24,9 @@ const add = (slugs: string[], examples: ExampleInput[], run: ExampleCase["run"])
 add(["json-formatter", "json-beautifier"], jsonSamples, formatJson);
 add(["json-validator", "json-viewer"], jsonSamples, formatJson);
 add(["javascript-formatter", "code-formatter", "code-beautifier"], jsSamples, (input) => formatSource(input, "javascript"));
+add(["xml-validator"], [sample("Namespaced document", "Check that the elements and attributes form a well-formed XML document.", '<book xmlns="urn:library"><title>Tea &amp; Coffee</title></book>')], validateXml);
+add(["yaml-validator"], [sample("Release configuration", "Validate indentation and mapping keys.", "release:\n  enabled: true\n  regions: [us, eu]")], validateYaml);
+add(["javascript-validator"], [sample("Module export", "Check module syntax locally.", "export const double = value => value * 2;")], validateJavaScript);
 add(["javascript-minifier"], jsSamples, minifyJavaScript);
 add(["typescript-formatter"], [sample("Typed record", "Type annotations are retained while spacing is normalized.", 'type User={name:string;active:boolean};'), sample("Typed function", "Formatting does not execute or type-check this function.", 'function greet(name:string):string{return `Hello ${name}`}')], (input) => formatSource(input, "typescript"));
 add(["css-formatter", "css-beautifier"], [sample("CSS declarations", "The selector and declarations are parsed as CSS.", 'p{color:red;margin:0 1rem}'), sample("String content", "Semicolons and braces within a quoted content value remain literal.", 'a::before{content:"a;{b}"}')], (input) => formatSource(input, "css"));

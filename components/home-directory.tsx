@@ -64,7 +64,7 @@ const visibleGroups = categories
   .filter((category) => category !== "Popular")
   .map((category) => ({
     category,
-    tools: acceptedTools.filter((tool) => (tool.category === "Popular" ? "Code" : tool.category) === category)
+    tools: acceptedTools.filter((tool) => tool.category === category)
   }))
   .filter((group) => group.tools.length > 0);
 

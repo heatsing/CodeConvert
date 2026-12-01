@@ -1,0 +1,57 @@
+{
+  "slug": "text-compare",
+  "title": "Text Compare",
+  "h1": "Text Compare",
+  "description": "Compare text online and see which lines were added or removed.",
+  "intro": "Use Text Compare to review two versions of a note, configuration file, or draft. If “timeout=30” becomes “timeout=60”, the result shows the original line with a minus sign and the replacement with a plus sign.",
+  "audience": "Writers and developers reviewing plain-text revisions.",
+  "input": "The original and revised text, separated by a line containing only three hyphens.",
+  "outcome": "A line-by-line comparison.",
+  "review": "Read each removed line alongside the addition that follows it.",
+  "bestFor": "Reviewing a small revision before accepting it.",
+  "steps": [
+    "Paste the original version into the editor.",
+    "On a new line, enter --- with no spaces.",
+    "Paste the revised version below it and run the comparison.",
+    "Read lines marked − or + to see what changed."
+  ],
+  "useCases": [
+    "Compare two texts before publishing a revised announcement.",
+    "Compare text files by pasting their contents from an editor.",
+    "Spot a changed value in two configuration snippets.",
+    "Check whether two copies of a checklist are identical."
+  ],
+  "tips": [
+    "Keep the original version above the separator.",
+    "Preserve line breaks when pasting from an editor.",
+    "Compare one section at a time for long documents.",
+    "Use Compare Two Lists when item order has no significance."
+  ],
+  "commonMistakes": [
+    "Adding spaces around the separator.",
+    "Expecting a word-level highlight inside a changed line.",
+    "Pasting formatted tables whose line breaks differ."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I compare two text files online?",
+      "answer": "Open each file in a text editor and paste its contents above or below the separator. Run the tool to see the differences in line order."
+    },
+    {
+      "question": "What do the symbols mean?",
+      "answer": "A minus sign marks a line removed from the original. A plus sign marks a line added in the revision. Unmarked lines provide context."
+    }
+  ],
+  "relatedTools": [
+    "compare-two-lists",
+    "online-notepad"
+  ],
+  "keywords": [
+    "text compare",
+    "compare text online",
+    "compare two texts"
+  ],
+  "updatedAt": "2026-12-01",
+  "seoScore": 100
+}

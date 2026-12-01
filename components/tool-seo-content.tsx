@@ -60,7 +60,7 @@ function uniqueRelatedLinks(title: string, category: string, categoryLabel: stri
     { name: "JSON Formatter", href: "/json-formatter" },
     { name: "Base64 Encode", href: "/base64-encode" },
     { name: "Regex Tester", href: "/regex-tester" },
-    ...directoryTools.some((tool) => isDiscoverableTool(tool) && (tool.category === "Popular" ? "Code" : tool.category) === category)
+    ...directoryTools.some((tool) => isDiscoverableTool(tool) && tool.category === category)
       ? [{ name: categoryLabel, href: `/#${getCategoryId(category)}` }]
       : []
   ];
