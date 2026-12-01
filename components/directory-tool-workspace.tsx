@@ -1059,10 +1059,9 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const [textOption, setTextOption] = useState(defaultTextOption(tool));
   const slug = tool.href.slice(1);
   const documentKind = slug === "pdf-to-markdown-converter" ? "pdf" : slug === "word-to-markdown-converter" ? "docx" : null;
-  const isOcr = slug === "image-to-text-converter";
   const isNotepad = slug === "online-notepad";
   const isSymbols = slug === "copy-and-paste-symbols";
-  const fileType = isOcr ? "image/png,image/jpeg,image/webp" : documentKind ? `.${documentKind}` : null;
+  const fileType = documentKind ? `.${documentKind}` : null;
   const [file, setFile] = useState<File | null>(null);
   const isQr = slug === "qr-code-generator";
   const isJsonToAny = slug === "json-to-any";
@@ -1169,11 +1168,9 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setError("");
     setStatus("");
     try {
-      if (isOcr || documentKind) {
-        if (!file) throw new Error(isOcr ? "Choose an image to recognize." : `Choose a .${documentKind} file to convert.`);
-        const result = isOcr
-          ? await (await import("@/lib/image-text-tool")).recognizeImageText(file)
-          : await (await import("@/lib/document-markdown")).documentToMarkdown(file, documentKind!);
+      if (documentKind) {
+        if (!file) throw new Error(`Choose a .${documentKind} file to convert.`);
+        const result = await (await import("@/lib/document-markdown")).documentToMarkdown(file, documentKind);
         if (currentRequest === requestId.current) {
           setOutput(result);
           setStatus("Conversion complete.");
@@ -1288,7 +1285,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     );
   }
 
-  if (tool.category === "Text" && !isOcr && !isWingdings) {
+  if (tool.category === "Text" && !isWingdings) {
     const inputLines = input ? input.split(/\r?\n/).length : 0;
     const outputLines = output ? output.split(/\r?\n/).length : 0;
     const hasOption = hasTextOption(tool);
@@ -1447,7 +1444,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <div className="grid min-w-0 content-start gap-3">
-            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{isOcr ? "Image" : documentKind ? "Document" : t("online.input")}</label>
+            <label htmlFor={inputId} className="flex min-h-9 items-center text-sm font-black text-slate-900">{documentKind ? "Document" : t("online.input")}</label>
             {fileType ? (
               <div className="grid min-h-[320px] content-start gap-3 rounded-md border bg-white p-4 text-sm">
                 <input id={inputId} type="file" accept={fileType} onChange={(event) => {
@@ -1456,7 +1453,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                   event.target.value = "";
                 }} />
                 {file && <p className="break-all font-semibold">{file.name}</p>}
-                <p className="text-slate-600">{isOcr ? "Choose a PNG, JPEG or WebP image with English text (up to 10 MB)." : documentKind === "pdf" ? "Choose a text-based PDF (up to 15 MB and 100 pages). Scanned pages require OCR." : "Choose a .docx file (up to 15 MB). Text and basic formatting are converted."}</p>
+                <p className="text-slate-600">{documentKind === "pdf" ? "Choose a text-based PDF (up to 15 MB and 100 pages). Scanned pages require OCR." : "Choose a .docx file (up to 15 MB). Text and basic formatting are converted."}</p>
               </div>
             ) : <textarea
               id={inputId}

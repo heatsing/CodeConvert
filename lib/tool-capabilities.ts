@@ -13,7 +13,7 @@ const limited: Record<string, string> = {
 };
 
 // Browser fixture checks cover uploaded binary files and the isolated regex worker.
-export const browserVerifiedTools = new Set(["pdf-to-markdown-converter", "word-to-markdown-converter", "regex-tester", "image-to-text-converter", "online-notepad", "copy-and-paste-symbols"]);
+export const browserVerifiedTools = new Set(["pdf-to-markdown-converter", "word-to-markdown-converter", "regex-tester", "online-notepad", "copy-and-paste-symbols"]);
 
 // Promotion requires executable examples. Navigation, metadata and sitemap share this rule.
 export function getToolCapability(path: string): ToolCapability {

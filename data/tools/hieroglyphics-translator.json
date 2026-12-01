@@ -2,49 +2,55 @@
   "slug": "hieroglyphics-translator",
   "title": "Hieroglyphics Translator",
   "h1": "Hieroglyphics Translator",
-  "description": "Replace English letters with decorative Egyptian hieroglyphs.",
-  "intro": "The tool substitutes a symbol for each English letter. It keeps spaces, numbers, and punctuation and provides a typeface for the displayed result.",
-  "audience": "People preparing text or documentation",
-  "input": "Text containing at least one English letter.",
-  "outcome": "Decorative Unicode hieroglyphs.",
-  "review": "Check whether the destination supports Egyptian hieroglyphs.",
-  "bestFor": "Make a decorative name.",
+  "description": "Turn names and initials written in English letters into decorative Egyptian hieroglyphs.",
+  "intro": "Type Anna into the hieroglyphics translator and look at the first and last signs. They match because the tool gives A and a the same symbol. Try Ann-Marie next: the hyphen stays in place, so you can see where the second part of the name begins.",
+  "audience": "People making name cards, labels, or classroom activities.",
+  "input": "A name or phrase containing at least one English letter (A–Z).",
+  "outcome": "A copyable sequence of Egyptian hieroglyphs with the original spacing and punctuation.",
+  "review": "Paste the result into its destination and check that every sign is visible.",
+  "bestFor": "Making a decorative version of a name.",
   "steps": [
-    "Enter text with at least one letter from A to Z.",
-    "Select Run Tool to generate the symbols.",
-    "Run the tool and review the result.",
-    "Copy or download the output."
+    "Enter a name or your initials using English letters.",
+    "Keep any spaces or punctuation you want in the result.",
+    "Select Run Tool to convert the letters.",
+    "Copy the symbols into your design, or download the result as text."
   ],
   "useCases": [
-    "Make a decorative name.",
-    "Create a symbol sequence from initials.",
-    "Prepare a small sample for review.",
-    "Copy the result into a document or message."
+    "Make a name card with the symbols above the English spelling.",
+    "Compare the repeated letters in two names during a classroom activity.",
+    "Turn initials into a short label for a notebook.",
+    "Try a hyphenated name to see how the two parts look together."
   ],
   "tips": [
-    "Check whether the destination supports Egyptian hieroglyphs.",
-    "Start with a short sample.",
-    "Keep your original input for comparison.",
-    "Preview copied output in its destination."
+    "Use the spelling you want printed on the finished piece.",
+    "Enter two names on separate lines to compare their shapes.",
+    "Place the English spelling underneath if readers need to recognize the name.",
+    "Preview the result with a font that displays Egyptian hieroglyphs."
   ],
   "commonMistakes": [
-    "Treating the substitutions as an ancient Egyptian translation.",
-    "Pasting an incomplete sample.",
-    "Skipping the output check."
+    "Expecting uppercase and lowercase letters to produce different signs.",
+    "Pasting only numbers or punctuation into the editor.",
+    "Assuming each symbol can be matched back to only one English letter."
   ],
   "examples": [],
   "faq": [
     {
-      "question": "What does Hieroglyphics Translator produce?",
-      "answer": "Decorative Unicode hieroglyphs."
+      "question": "Can I use the hieroglyph translator for initials?",
+      "answer": "Yes. For example, A.B. becomes 𓄿.𓃀. The periods stay in place, and lowercase a.b. gives the same result."
+    },
+    {
+      "question": "Can this tool translate hieroglyphics to English?",
+      "answer": "It works in one direction, from English letters to decorative signs. Some letters share a sign, so the output cannot reliably recover the original spelling. The tool cannot interpret an Egyptian inscription."
     }
   ],
   "relatedTools": [
     "wingdings-translator"
   ],
   "keywords": [
-    "hieroglyphics translator"
+    "hieroglyphics translator",
+    "hieroglyph translator",
+    "Egyptian hieroglyphs"
   ],
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-02",
   "seoScore": 100
 }

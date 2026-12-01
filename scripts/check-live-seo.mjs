@@ -41,6 +41,7 @@ for (const canonicalUrl of urls) {
 }
 
 const ghostChecks = [
+  "/image-to-text-converter",
   "/json-formatter-and-minifier",
   "/html-formatter-minifier-and-beautifier",
   "/constructor",

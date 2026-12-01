@@ -41,13 +41,6 @@ const nextConfig = {
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           ...(!isDevelopment ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : [])
         ]
-      },
-      {
-        source: "/ocr-assets/worker.min.js",
-        headers: [{
-          key: "Content-Security-Policy",
-          value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'"
-        }]
       }
     ];
   }

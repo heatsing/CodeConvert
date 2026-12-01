@@ -362,7 +362,6 @@ const rawDirectoryTools: (DirectoryTool & { slug?: string })[] = [
   { name: "Copy and Paste Symbols", description: "Copy arrows, check marks, math and currency symbols", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "Email Extractor", description: "Extract unique email addresses from pasted text", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "Hieroglyphics Translator", description: "Replace Latin letters with decorative Egyptian glyphs", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
-  { name: "Image to Text Converter", description: "Extract English text from an image with OCR", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "Lorem Ipsum Generator", description: "Generate up to 20 paragraphs of filler text", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "Number to Words Converter", description: "Spell out numbers and decimals in English", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },
   { name: "Shakespeare Translator", description: "Rewrite common English phrases in an early modern style", category: "Text", href: "/tools/code-converter", iconName: "fileText", accent: "text-slate-700 bg-slate-100" },

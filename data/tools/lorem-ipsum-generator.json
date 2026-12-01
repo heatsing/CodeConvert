@@ -1,0 +1,57 @@
+{
+  "slug": "lorem-ipsum-generator",
+  "title": "Lorem Ipsum Generator",
+  "h1": "Lorem Ipsum Generator",
+  "description": "Generate lorem ipsum text in batches of 1 to 20 paragraphs for a layout or mockup.",
+  "intro": "To see how a page will read before the copy is ready, generate lorem ipsum text and paste it into your layout. One paragraph is enough to test a card. Three paragraphs reveal how the spacing looks between blocks of body copy.",
+  "audience": "Designers, developers, and editors testing page layouts.",
+  "input": "A whole number from 1 to 20.",
+  "outcome": "Plain text with a blank line between paragraphs.",
+  "review": "Check the line length and paragraph spacing at the width where the copy will appear.",
+  "bestFor": "Testing a layout while final copy is in progress.",
+  "steps": [
+    "Enter the number of paragraphs you need, from 1 to 20.",
+    "Select Run Tool to generate lorem ipsum.",
+    "Copy the output into your mockup, or download it as a text file.",
+    "Preview the page at both phone and desktop widths."
+  ],
+  "useCases": [
+    "Check how much space body copy takes up in an article template.",
+    "Compare card heights using the same placeholder paragraph.",
+    "Test the spacing between sections in an email draft.",
+    "Compare two typefaces using identical lorem ipsum text."
+  ],
+  "tips": [
+    "Start with one paragraph when testing a small component.",
+    "Keep the blank lines when pasting into a plain-text editor.",
+    "Use the same paragraph count for a fair comparison of two layouts.",
+    "Replace the placeholder text with final copy before publishing."
+  ],
+  "commonMistakes": [
+    "Entering a word count where the tool expects a paragraph count.",
+    "Pasting all paragraphs into one line and losing the original spacing.",
+    "Expecting a different passage each time you run the same count."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How many paragraphs can I generate?",
+      "answer": "Choose any whole number from 1 to 20. The generator cycles through three sample paragraphs, so the fourth repeats the first."
+    },
+    {
+      "question": "Can I use the text to compare fonts?",
+      "answer": "Yes. Copy the same passage into two text blocks and apply a different font to each one in your editor. This keeps the wording and punctuation identical while you compare the typefaces."
+    }
+  ],
+  "relatedTools": [
+    "online-notepad",
+    "ascii-art-generator"
+  ],
+  "keywords": [
+    "lorem ipsum generator",
+    "generate lorem ipsum",
+    "lorem ipsum text"
+  ],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

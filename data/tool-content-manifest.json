@@ -40,6 +40,7 @@
   "json-validator",
   "json-viewer",
   "jwt-decode",
+  "lorem-ipsum-generator",
   "markdown-formatter",
   "markdown-to-html",
   "mdx-formatter",
