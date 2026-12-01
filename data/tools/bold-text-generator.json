@@ -1,0 +1,51 @@
+{
+  "slug": "bold-text-generator",
+  "title": "Bold Text Generator",
+  "h1": "Bold Text Generator",
+  "description": "Generate bold Unicode letters and numbers to copy and paste.",
+  "intro": "Enter Open 24/7 to make the letters and digits bold while keeping the space and slash. Choose Bold for serif lettering or Sans-serif bold for a simpler shape.",
+  "audience": "People styling names, captions, and short messages.",
+  "input": "English letters, numbers, or a mixture of both.",
+  "outcome": "Copyable bold characters.",
+  "review": "Make sure the result stays legible in the destination app.",
+  "bestFor": "Short labels and headings in plain-text fields.",
+  "steps": [
+    "Enter your wording with its final capitalization.",
+    "Choose Bold or Sans-serif bold.",
+    "Run the tool and check the output.",
+    "Copy the bold text or download it as a text file."
+  ],
+  "useCases": [
+    "Emphasize a short heading in a message.",
+    "Make the digits on a label stand out.",
+    "Compare serif and sans-serif initials.",
+    "Create a short, high-contrast display name."
+  ],
+  "tips": [
+    "Use a short test phrase first.",
+    "Keep ordinary punctuation between words.",
+    "Check both uppercase and lowercase shapes.",
+    "Try the digits in the style you plan to use."
+  ],
+  "commonMistakes": [
+    "Expecting the pasted characters to behave like a rich-text bold setting.",
+    "Applying bold lettering to text that is already styled.",
+    "Relying on the style alone to communicate an important distinction."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Does bold work when I copy the result?",
+      "answer": "The copied letters and digits are Unicode characters. Their outlines depend on the fonts available in the app where you paste them."
+    }
+  ],
+  "relatedTools": [
+    "cursive-generator",
+    "fancy-text-generator"
+  ],
+  "keywords": [
+    "bold text generator"
+  ],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

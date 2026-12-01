@@ -1,0 +1,51 @@
+{
+  "slug": "zalgo-text-generator",
+  "title": "Zalgo Text Generator",
+  "h1": "Zalgo Text Generator",
+  "description": "Create copyable glitch text with light, medium, or heavy marks.",
+  "intro": "Zalgo text stacks combining marks on letters and numbers. Try the same word at Light and Heavy intensity to compare a subtle accent with a crowded glitch effect. Spaces and line breaks keep the words apart.",
+  "audience": "People styling names, captions, and short messages.",
+  "input": "A short word, name, or phrase.",
+  "outcome": "Glitch text with the chosen number of marks on each letter or digit.",
+  "review": "Preview the pasted result for clipped marks or overlapping lines.",
+  "bestFor": "Short decorative captions and game labels.",
+  "steps": [
+    "Type your original text.",
+    "Choose Light, Medium, or Heavy intensity.",
+    "Run the tool to add the marks.",
+    "Copy the result into the destination field."
+  ],
+  "useCases": [
+    "Give a game room a glitch-style name.",
+    "Add a distorted word to a Halloween caption.",
+    "Test combining-mark rendering in a text field.",
+    "Compare different intensities for a short title."
+  ],
+  "tips": [
+    "Start at Light for a small text field.",
+    "Try Medium before using Heavy in multiline text.",
+    "Keep your plain-text source for later edits.",
+    "Leave space above and below a decorated heading."
+  ],
+  "commonMistakes": [
+    "Assuming all apps allow combining marks.",
+    "Pasting the generated result back into the input and adding another layer.",
+    "Using heavy marks for a paragraph that needs to be easy to read."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What changes between intensity levels?",
+      "answer": "Light adds one combining mark per letter or number, Medium adds three, and Heavy adds six. Punctuation and spaces are preserved."
+    }
+  ],
+  "relatedTools": [
+    "fancy-text-generator",
+    "ascii-art-generator"
+  ],
+  "keywords": [
+    "zalgo text generator"
+  ],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

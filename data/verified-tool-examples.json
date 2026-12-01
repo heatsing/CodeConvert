@@ -1018,6 +1018,105 @@
       "output": "ABC"
     }
   ],
+  "cursive-generator": [
+    {
+      "title": "Script",
+      "description": "Apply the script setting.",
+      "input": "Hello, Belle!",
+      "mode": "Script",
+      "output": "ℋℯ𝓁𝓁ℴ, ℬℯ𝓁𝓁ℯ!"
+    },
+    {
+      "title": "Bold script",
+      "description": "Apply the bold script setting.",
+      "input": "Hello, Belle!",
+      "mode": "Bold script",
+      "output": "𝓗𝓮𝓵𝓵𝓸, 𝓑𝓮𝓵𝓵𝓮!"
+    }
+  ],
+  "fancy-text-generator": [
+    {
+      "title": "Circled",
+      "description": "Apply the circled setting.",
+      "input": "Studio 27",
+      "mode": "Circled",
+      "output": "Ⓢⓣⓤⓓⓘⓞ ②⑦"
+    },
+    {
+      "title": "Script",
+      "description": "Apply the script setting.",
+      "input": "Studio 27",
+      "mode": "Script",
+      "output": "𝒮𝓉𝓊𝒹𝒾ℴ 27"
+    },
+    {
+      "title": "Bold script",
+      "description": "Apply the bold script setting.",
+      "input": "Studio 27",
+      "mode": "Bold script",
+      "output": "𝓢𝓽𝓾𝓭𝓲𝓸 27"
+    },
+    {
+      "title": "Bold",
+      "description": "Apply the bold setting.",
+      "input": "Studio 27",
+      "mode": "Bold",
+      "output": "𝐒𝐭𝐮𝐝𝐢𝐨 𝟐𝟕"
+    },
+    {
+      "title": "Monospace",
+      "description": "Apply the monospace setting.",
+      "input": "Studio 27",
+      "mode": "Monospace",
+      "output": "𝚂𝚝𝚞𝚍𝚒𝚘 𝟸𝟽"
+    },
+    {
+      "title": "Double-struck",
+      "description": "Apply the double-struck setting.",
+      "input": "Studio 27",
+      "mode": "Double-struck",
+      "output": "𝕊𝕥𝕦𝕕𝕚𝕠 𝟚𝟟"
+    }
+  ],
+  "zalgo-text-generator": [
+    {
+      "title": "Light",
+      "description": "Apply the light setting.",
+      "input": "Glitch 9",
+      "mode": "Light",
+      "output": "G̀ĺît̃c̴h̖ 9̣"
+    },
+    {
+      "title": "Medium",
+      "description": "Apply the medium setting.",
+      "input": "Glitch 9",
+      "mode": "Medium",
+      "output": "G̀́̂ĺ̂̃î̴̃t̴̖̃c̴̖̣h̖̣̤ 9̣̤̈"
+    },
+    {
+      "title": "Heavy",
+      "description": "Apply the heavy setting.",
+      "input": "Glitch 9",
+      "mode": "Heavy",
+      "output": "G̴̖̀́̂̃ĺ̴̖̣̂̃î̴̖̣̤̃t̴̖̣̤̃̈c̴̖̣̤̈͜ḧ̖̣̤̀͜ 9̣̤̈̀́͜"
+    }
+  ],
+  "bold-text-generator": [
+    {
+      "title": "Bold",
+      "description": "Apply the bold setting.",
+      "input": "Open 24/7",
+      "mode": "Bold",
+      "output": "𝐎𝐩𝐞𝐧 𝟐𝟒/𝟕"
+    },
+    {
+      "title": "Sans-serif bold",
+      "description": "Apply the sans-serif bold setting.",
+      "input": "Open 24/7",
+      "mode": "Sans-serif bold",
+      "output": "𝗢𝗽𝗲𝗻 𝟮𝟰/𝟳"
+    }
+  ],
   "apa-citation-generator": [
     {
       "title": "Website citation",

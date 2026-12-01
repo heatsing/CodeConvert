@@ -1,0 +1,51 @@
+{
+  "slug": "cursive-generator",
+  "title": "Cursive Generator",
+  "h1": "Cursive Generator",
+  "description": "Turn English letters into copyable cursive text.",
+  "intro": "Enter Belle and select Script to get ℬℯ𝓁𝓁ℯ. Try Bold script for a heavier version of the same name. Both results use Unicode characters that you can copy into a message.",
+  "audience": "People styling names, captions, and short messages.",
+  "input": "A name or phrase containing English letters.",
+  "outcome": "Script lettering that retains your original spacing and punctuation.",
+  "review": "Preview the name where you intend to use it.",
+  "bestFor": "Short names and invitation headings.",
+  "steps": [
+    "Type a name or short phrase.",
+    "Choose Script or Bold script under Style.",
+    "Select Run Tool to see the lettering.",
+    "Copy the result and paste it into your layout."
+  ],
+  "useCases": [
+    "Set a name apart on a digital invitation.",
+    "Create a signature line for an informal message.",
+    "Compare light and heavy lettering on a short heading.",
+    "Make a decorative label for a shared album."
+  ],
+  "tips": [
+    "Keep capitalization as you want it to appear.",
+    "Try both styles with letters like B and H.",
+    "Leave spaces between words for readability.",
+    "Use the output preview to check punctuation."
+  ],
+  "commonMistakes": [
+    "Expecting digits to turn into cursive letters.",
+    "Pasting an image of handwriting into the editor.",
+    "Assuming the app where you paste supports every glyph."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Will numbers or emoji change?",
+      "answer": "The generator styles A–Z and a–z. Numbers, emoji, and other characters pass through unchanged."
+    }
+  ],
+  "relatedTools": [
+    "fancy-text-generator",
+    "bold-text-generator"
+  ],
+  "keywords": [
+    "cursive generator"
+  ],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

@@ -1,3 +1,4 @@
+import { generateStyledText, textStylesFor } from "./text-styles.ts";
 import { validateJavaScript, validateXml, validateYaml } from "./syntax-validators.ts";
 import { translateWingdings } from "./wingdings.ts";
 import { jsonToAny } from "./json-to-any.ts";
@@ -180,6 +181,17 @@ add(["wingdings-translator"], [
   sample("Decode symbols", "Unicode presentation selectors are optional.", "✌️🖏👍", "decode"),
   sample("Decode legacy symbols", "Decode Wingdings symbols copied with private-use code points.", "\uF041\uF042\uF043", "decode")
 ], translateWingdings);
+
+for (const [slug, input] of Object.entries({
+  "cursive-generator": "Hello, Belle!",
+  "fancy-text-generator": "Studio 27",
+  "zalgo-text-generator": "Glitch 9",
+  "bold-text-generator": "Open 24/7"
+})) {
+  const styles = textStylesFor(`/${slug}`)!;
+  add([slug], styles.map(style => sample(style, `Apply the ${style.toLowerCase()} setting.`, input, style)),
+    (value, style = styles[0]) => generateStyledText(value, style));
+}
 
 const textSamplesBySlug: Record<string, [string, string]> = {
   "apa-citation-generator": ["Website citation", "Example Organization\n2026, November 29\nA guide to public records\nExample Organization\nhttps://example.com/guide"],

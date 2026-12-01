@@ -1,0 +1,51 @@
+{
+  "slug": "fancy-text-generator",
+  "title": "Fancy Text Generator",
+  "h1": "Fancy Text Generator",
+  "description": "Turn plain text into six copyable Unicode styles.",
+  "intro": "Try Studio 27 in Circled for Ⓢⓣⓤⓓⓘⓞ ②⑦, then switch to Monospace for wider, evenly spaced letters. You can copy a single finished version to use as a label or caption.",
+  "audience": "People styling names, captions, and short messages.",
+  "input": "Plain text, including English letters or digits.",
+  "outcome": "One styled version of your text.",
+  "review": "Check the pasted text at its intended size.",
+  "bestFor": "Comparing lettering for a short name or heading.",
+  "steps": [
+    "Type the text you want to style.",
+    "Choose a style from the menu.",
+    "Run the tool to generate that version.",
+    "Copy it, or select a different style and run it again."
+  ],
+  "useCases": [
+    "Create a circled section label.",
+    "Try a double-struck display name.",
+    "Use monospace characters for a short caption.",
+    "Compare a script heading with a bold version."
+  ],
+  "tips": [
+    "Compare the styles using the same input.",
+    "Choose a style with distinct digits for numbered labels.",
+    "Keep a plain copy of a name for search.",
+    "Preview multiline text after pasting it."
+  ],
+  "commonMistakes": [
+    "Pasting a previously styled name as the source for another style.",
+    "Expecting every style to change the digits.",
+    "Using a style with characters your destination displays as boxes."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Which styles are available?",
+      "answer": "Choose Circled, Script, Bold script, Bold, Monospace, or Double-struck. Script styles leave digits as typed."
+    }
+  ],
+  "relatedTools": [
+    "cursive-generator",
+    "bold-text-generator"
+  ],
+  "keywords": [
+    "fancy text generator"
+  ],
+  "updatedAt": "2026-12-02",
+  "seoScore": 100
+}

@@ -10,7 +10,6 @@ const labels: Record<string, string> = {
   "nav.format": "Formatter",
   "nav.security": "Security",
   "nav.network": "Network",
-  "nav.regex": "Regex",
   "nav.text": "Text",
   "nav.online": "Online",
   "nav.code": "Code",

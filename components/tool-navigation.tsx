@@ -28,7 +28,7 @@ const labels: Record<string, string> = {
   text: "category.text", "font-styles": "category.fontStyles", encode: "nav.encode",
   decode: "nav.decode", encoding: "category.encoding", convert: "nav.convert",
   utility: "nav.utility", format: "nav.format", beautifiers: "category.beautifiers",
-  security: "nav.security", network: "nav.network", regex: "nav.regex", code: "nav.code",
+  security: "nav.security", network: "nav.network", code: "nav.code",
   "language-tools": "home.languageTools", online: "home.onlineTools"
 };
 

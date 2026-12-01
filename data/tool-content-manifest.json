@@ -4,6 +4,7 @@
   "base64-encode",
   "base64-encode-and-decode",
   "binary-code-translator",
+  "bold-text-generator",
   "character-counter",
   "character-remover",
   "code-beautifier",
@@ -21,9 +22,11 @@
   "css-minifier",
   "csv-to-json",
   "csv-to-markdown",
+  "cursive-generator",
   "duplicate-line-remover",
   "duplicate-word-finder",
   "email-extractor",
+  "fancy-text-generator",
   "graphql-formatter",
   "hieroglyphics-translator",
   "html-decode",
@@ -71,5 +74,6 @@
   "xml-beautifier",
   "xml-formatter",
   "xml-to-json",
-  "yaml-formatter"
+  "yaml-formatter",
+  "zalgo-text-generator"
 ]

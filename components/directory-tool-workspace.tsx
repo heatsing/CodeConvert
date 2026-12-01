@@ -4,6 +4,7 @@ import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { validateJavaScript, validateXml, validateYaml } from "@/lib/syntax-validators";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
+import { generateStyledText, textStylesFor } from "@/lib/text-styles";
 import { ownEntry } from "@/lib/own-entry";
 import { translateWingdings } from "@/lib/wingdings";
 import { defaultJsonFormat, jsonFormats, jsonToAny, parseJsonFormat } from "@/lib/json-to-any";
@@ -35,7 +36,6 @@ function localizedCategoryLabel(category: string, t: (key: string) => string) {
     Beautifiers: t("category.beautifiers"),
     Security: t("nav.security"),
     Network: t("nav.network"),
-    Regex: t("nav.regex"),
     Code: t("nav.code")
   };
 
@@ -47,6 +47,8 @@ function countWords(value: string) {
 }
 
 function defaultTextOption(tool: DirectoryTool) {
+  const styles = textStylesFor(tool.href);
+  if (styles) return styles[0];
   const name = tool.name.toLowerCase();
   if (name.includes("character remover")) return sampleFor(tool).split(/\r?\n/)[0];
   if (name.includes("repeat text")) return sampleFor(tool).split(/\r?\n/)[0];
@@ -219,6 +221,13 @@ function sampleFor(tool: DirectoryTool) {
   if (name.includes("soap formatter")) return "<soap:Envelope><soap:Body><getUser><id>1</id></getUser></soap:Body></soap:Envelope>";
   if (name.includes("markdown formatter")) return "# Title\n\n- item one\n- item two";
   if (name.includes("yaml formatter")) return "name: CodeTools\nitems:\n- format\n- convert";
+  if (name.includes("regex replace")) return "/cat/gi\ndog\nThe cat sat with another Cat.";
+  if (name.includes("regex split")) return "/[,;\\s]+/g\nred, green; blue yellow";
+  if (name.includes("regex escape")) return "https://example.com/search?q=(code tools)+ai";
+  if (name.includes("regex unescape")) return "https:\\/\\/example\\.com\\/search\\?q=\\(code tools\\)\\+ai";
+  if (name.includes("regex") || name.includes("email regex") || name.includes("url regex") || name.includes("phone regex") || name.includes("password regex")) {
+    return "/\\w+@\\w+\\.com/g\nEmail us at hello@example.com or support@codetools.dev.";
+  }
   if (tool.category === "Text") return "Paste clean text here.\nAdd another line here.";
   if (name.includes(" to ") && name.includes("converter")) return "function greet(name) {\n  return `Hello ${name}`;\n}";
   if (name.includes("unit test")) return "function add(a, b) {\n  return a + b;\n}";
@@ -229,13 +238,6 @@ function sampleFor(tool: DirectoryTool) {
   if (name.includes("readme")) return "CodeTools AI - online developer tools built with Next.js.";
   if (name.includes("code diff")) return "const a = 1;\nconst b = 2;\n---\nconst a = 1;\nconst b = 3;";
   if (name.includes("code")) return "function greet(name) {\nconsole.log('Hello ' + name)\n}";
-  if (name.includes("regex replace")) return "/cat/gi\ndog\nThe cat sat with another Cat.";
-  if (name.includes("regex split")) return "/[,;\\s]+/g\nred, green; blue yellow";
-  if (name.includes("regex escape")) return "https://example.com/search?q=(code tools)+ai";
-  if (name.includes("regex unescape")) return "https:\\/\\/example\\.com\\/search\\?q=\\(code tools\\)\\+ai";
-  if (name.includes("regex") || name.includes("email regex") || name.includes("url regex") || name.includes("phone regex") || name.includes("password regex")) {
-    return "/\\w+@\\w+\\.com/g\nEmail us at hello@example.com or support@codetools.dev.";
-  }
   if (name.includes("json")) return '{"name":"CodeTools","items":[1,2,3]}';
   if (name.includes("url")) return "https://example.com/search?q=code tools";
   if (name.includes("base64")) return "CodeTools AI";
@@ -254,23 +256,19 @@ function looksLikeBinaryCode(value: string) {
   return compact.length > 0 && compact.length % 8 === 0 && /^[01]+$/.test(compact);
 }
 
+const regexOperations = new Map<string, SafeRegexOperation>([
+  ["/regex-tester", "match"], ["/regex-matcher", "match"], ["/regex-extractor", "match"],
+  ["/regex-groups", "groups"], ["/regex-split", "split"], ["/regex-replace", "replace"]
+]);
+
 async function runProtectedRegexTool(tool: DirectoryTool, value: string) {
-  const name = tool.name.toLowerCase();
-  const nonExecutingTools = ["generator", "explainer", "validator", "cheat sheet", "regex escape", "regex unescape", "email regex", "url regex", "phone regex", "password regex"];
-  if (tool.category !== "Regex" || nonExecutingTools.some((part) => name.includes(part))) return null;
+  const operation = regexOperations.get(tool.href);
+  if (!operation) return null;
 
   const lines = value.split(/\r?\n/);
   const { pattern, flags } = parseRegexLiteral(lines[0] || "");
-  let operation: SafeRegexOperation = "match";
-  let replacement = "";
-  let text = lines.slice(1).join("\n");
-
-  if (name.includes("replace")) {
-    operation = "replace";
-    replacement = lines[1] ?? "";
-    text = lines.slice(2).join("\n");
-  } else if (name.includes("split")) operation = "split";
-  else if (name.includes("groups")) operation = "groups";
+  const replacement = operation === "replace" ? lines[1] ?? "" : "";
+  const text = lines.slice(operation === "replace" ? 2 : 1).join("\n");
 
   const { result, regex } = await runSafeRegex({ pattern, flags, text, operation, replacement });
   if (operation === "replace") return result as string;
@@ -723,8 +721,9 @@ function rgbToHex(value: string) {
   return `#${parts.map((part) => Math.max(0, Math.min(255, part)).toString(16).padStart(2, "0")).join("")}`;
 }
 
-async function processTool(tool: DirectoryTool, input: string, mode: ToolMode = "encode") {
+async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, style?: string) {
   assertToolInput(input);
+  if (style) return generateStyledText(input, style);
   const value = input;
   const name = tool.name.toLowerCase();
   if (name === "wingdings translator") return translateWingdings(value, mode);
@@ -1058,6 +1057,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const [loading, setLoading] = useState(false);
   const [textOption, setTextOption] = useState(defaultTextOption(tool));
   const slug = tool.href.slice(1);
+  const styles = textStylesFor(tool.href);
   const documentKind = slug === "pdf-to-markdown-converter" ? "pdf" : slug === "word-to-markdown-converter" ? "docx" : null;
   const isNotepad = slug === "online-notepad";
   const isSymbols = slug === "copy-and-paste-symbols";
@@ -1180,7 +1180,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
       const payload = tool.category === "Text" ? textToolPayload(tool, input, textOption) : input;
       assertToolInput(payload);
       const protectedRegexResult = await runProtectedRegexTool(tool, payload);
-      const result = assertToolOutput(isJsonToAny ? await jsonToAny(payload, jsonTarget) : protectedRegexResult ?? await processTool(tool, payload, mode));
+      const result = assertToolOutput(isJsonToAny ? await jsonToAny(payload, jsonTarget) : protectedRegexResult ?? await processTool(tool, payload, mode, styles ? textOption : undefined));
       if (currentRequest !== requestId.current) return;
       setOutput(result);
       setStatus("Processing complete.");
@@ -1353,6 +1353,15 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
 
             <section className="mt-5 rounded border border-slate-300 bg-white p-4 shadow-sm">
               <div className="grid gap-4 lg:grid-cols-[minmax(240px,360px)_1fr_auto] lg:items-end">
+                {styles && (
+                  <label className="grid gap-2 text-sm font-semibold">
+                    {slug === "zalgo-text-generator" ? "Intensity" : "Style"}
+                    <select value={textOption} onChange={(event) => updateOption(event.target.value)}
+                      className="h-10 rounded border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                      {styles.map((style) => <option key={style}>{style}</option>)}
+                    </select>
+                  </label>
+                )}
                 {hasOption && (
                   <label className="grid gap-2 text-sm font-semibold text-slate-900">
                     {textOptionLabel(tool)}

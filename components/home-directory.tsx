@@ -36,7 +36,6 @@ function localizedCategoryLabel(category: string, t: (key: string) => string) {
     Beautifiers: t("category.beautifiers"),
     Security: t("nav.security"),
     Network: t("nav.network"),
-    Regex: t("nav.regex"),
     Code: t("nav.code")
   };
 
