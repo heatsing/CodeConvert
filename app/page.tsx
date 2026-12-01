@@ -6,7 +6,7 @@ import { buildJsonLdScripts, buildMetadata, buildOrganizationJsonLd } from "@/li
 import { siteLogoUrl, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Browser Developer Tools",
+  title: "Free Online Code Conversion Tool | CodeConvert.net",
   description: "Encode and decode text, format code, convert JSON and CSV, and clean source comments with tested local tools.",
   path: "",
   keywords: ["online code tools", "developer tools", "code converter", "base64 encode", "json formatter"]
