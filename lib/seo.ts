@@ -23,7 +23,8 @@ const directoryMetaTitles: Readonly<Record<string, string | undefined>> = {
   "/css-formatter": "CSS Formatter online | CodeConvert",
   "/code-formatter": "Code Formatter Online | CodeConvert",
   "/code-beautifier": "Code Beautifier Online | CodeConvert",
-  "/json-viewer": "Online Json Viewer | CodeConvert"
+  "/json-viewer": "Online Json Viewer | CodeConvert",
+  "/json-validator": "JSON Validator Online | CodeConvert"
 };
 
 type SeoTool = {
