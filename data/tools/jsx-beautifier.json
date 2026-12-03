@@ -1,0 +1,48 @@
+{
+  "slug": "jsx-beautifier",
+  "title": "JSX Beautifier",
+  "h1": "JSX Beautifier",
+  "description": "Beautify JSX source in your browser.",
+  "intro": "Break up a compact React component so the element hierarchy is easier to follow. JSX expressions and component props stay in the source.",
+  "audience": "People working with a JavaScript component with JSX.",
+  "input": "a JavaScript component with JSX.",
+  "outcome": "an indented copy of your source.",
+  "review": "Check the formatted example against your original before saving it.",
+  "bestFor": "Review JSX code in a pull request.",
+  "steps": [
+    "Paste a JavaScript component with JSX into Input.",
+    "Include the complete expression or document so the parser can read it.",
+    "Select Run Tool and inspect the indentation of nested elements.",
+    "Copy the result back into your editor."
+  ],
+  "useCases": [
+    "Review JSX code in a pull request.",
+    "Compare compact source with an indented version.",
+    "Make a small example easier to discuss with a teammate.",
+    "Prepare a readable snippet for technical documentation."
+  ],
+  "tips": [
+    "Check the formatted example against your original before saving it.",
+    "Include the complete expression or document so the parser can read it.",
+    "Select Run Tool and inspect the indentation of nested elements.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What happens to expressions inside braces?",
+      "answer": "They are formatted as JavaScript expressions within JSX. The component is processed as source text."
+    }
+  ],
+  "relatedTools": [],
+  "keywords": [
+    "jsx beautifier"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

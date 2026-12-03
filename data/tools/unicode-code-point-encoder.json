@@ -1,0 +1,50 @@
+{
+  "slug": "unicode-code-point-encoder",
+  "title": "Unicode Code Point Encoder",
+  "h1": "Unicode Code Point Encoder",
+  "description": "List the Unicode code points in text using U+ notation.",
+  "intro": "The letter A is U+0041 and the emoji 😀 is U+1F600. Accents and emoji sequences can contain several code points.",
+  "audience": "People working with the original text.",
+  "input": "the original text.",
+  "outcome": "Unicode code points.",
+  "review": "A displayed symbol can contain multiple Unicode code points. Combining accents and joined emoji can produce more than one entry.",
+  "bestFor": "Identify the code points in a label or sample of text.",
+  "steps": [
+    "Paste the original text into Input.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see Unicode code points.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Identify the code points in a label or sample of text.",
+    "Compare a precomposed accented letter with a combining sequence.",
+    "Look up which characters are represented by a list of U+ values.",
+    "Check a round trip using the matching decoder."
+  ],
+  "tips": [
+    "Copy the full output to preserve the last group of digits.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see Unicode code points.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What happens to a joined emoji?",
+      "answer": "Each code point gets its own entry, including joiners and variation selectors. Decoding the full list restores the sequence."
+    }
+  ],
+  "relatedTools": [
+    "unicode-code-point-decoder"
+  ],
+  "keywords": [
+    "unicode code point encoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

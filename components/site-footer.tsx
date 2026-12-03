@@ -1,8 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const { t } = useI18n();
 
   return (
@@ -22,10 +24,14 @@ export function SiteFooter() {
         <a href="/terms-of-service" className="underline underline-offset-2 hover:text-blue-700">
           {t("footer.termsOfService")}
         </a>
-        <span> | </span>
-        <a href="/sitemap.xml" className="underline underline-offset-2 hover:text-blue-700">
-          {t("footer.siteMap")}
-        </a>
+        {pathname !== "/" && (
+          <>
+            <span> | </span>
+            <a href="/sitemap.xml" className="underline underline-offset-2 hover:text-blue-700">
+              {t("footer.siteMap")}
+            </a>
+          </>
+        )}
       </div>
     </footer>
   );

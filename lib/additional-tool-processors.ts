@@ -104,11 +104,30 @@ export async function md5Hash(value: string) {
   return md5(value);
 }
 
-export async function formatXml(value: string) {
+export function formatXml(value: string) {
+  return prettyXml(value, false);
+}
+
+export function formatSvg(value: string) {
+  return prettyXml(value, true);
+}
+
+async function prettyXml(value: string, svg: boolean) {
   if (/<!DOCTYPE|<!ENTITY/i.test(value)) throw new Error("XML document types and entities are not supported.");
   const [{ default: format }, { SaxesParser }] = await Promise.all([import("xml-formatter"), import("saxes")]);
-  new SaxesParser({ xmlns: true }).write(value).close();
-  return format(value, { indentation: "  ", lineSeparator: "\n", collapseContent: true, throwOnFailure: true });
+  const parser = new SaxesParser({ xmlns: true });
+  const ignoredPaths = new Set<string>();
+  if (svg) {
+    let root = true;
+    const preserve = new Set(["text", "tspan", "textPath", "style", "script", "foreignObject", "title", "desc", "metadata"]);
+    parser.on("opentag", (tag) => {
+      if (root && (tag.local !== "svg" || (tag.uri && tag.uri !== "http://www.w3.org/2000/svg"))) throw new Error("Enter an SVG document with an svg root element.");
+      root = false;
+      if (preserve.has(tag.local)) ignoredPaths.add(tag.name);
+    });
+  }
+  parser.write(value).close();
+  return format(value, { ignoredPaths: Array.from(ignoredPaths), indentation: "  ", lineSeparator: "\n", collapseContent: true, throwOnFailure: true });
 }
 
 export async function minifyHtml(value: string) {

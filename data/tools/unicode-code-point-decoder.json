@@ -1,0 +1,50 @@
+{
+  "slug": "unicode-code-point-decoder",
+  "title": "Unicode Code Point Decoder",
+  "h1": "Unicode Code Point Decoder",
+  "description": "Convert hexadecimal Unicode code points into text.",
+  "intro": "The letter A is U+0041 and the emoji 😀 is U+1F600. Accents and emoji sequences can contain several code points.",
+  "audience": "People working with Unicode code points.",
+  "input": "Unicode code points.",
+  "outcome": "the decoded text.",
+  "review": "A displayed symbol can contain multiple Unicode code points. Combining accents and joined emoji can produce more than one entry.",
+  "bestFor": "Reconstruct text from a list of U+ values.",
+  "steps": [
+    "Paste Unicode code points into Input.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Reconstruct text from a list of U+ values.",
+    "Compare a precomposed accented letter with a combining sequence.",
+    "Look up which characters are represented by a list of U+ values.",
+    "Check a round trip using the matching encoder."
+  ],
+  "tips": [
+    "Compare punctuation and spaces with the text you expected.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "What about spaces and line breaks?",
+      "answer": "A space has the value U+0020 and a line feed is U+000A. Both can appear in the decoded text or in an encoded listing."
+    }
+  ],
+  "relatedTools": [
+    "unicode-code-point-encoder"
+  ],
+  "keywords": [
+    "unicode code point decoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

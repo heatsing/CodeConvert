@@ -1,0 +1,50 @@
+{
+  "slug": "base64url-decoder",
+  "title": "Base64URL Decoder",
+  "h1": "Base64URL Decoder",
+  "description": "Decode padded or unpadded Base64URL as UTF-8.",
+  "intro": "Hyphens and underscores represent the last two alphabet values. The encoder leaves off trailing equals signs.",
+  "audience": "People working with URL-safe Base64 text.",
+  "input": "URL-safe Base64 text.",
+  "outcome": "the decoded text.",
+  "review": "A plus sign and a slash belong to the standard Base64 alphabet. Base64URL uses a hyphen and an underscore.",
+  "bestFor": "Read the text stored in a URL-safe Base64 value.",
+  "steps": [
+    "Paste URL-safe Base64 text into Input.",
+    "Paste just the encoded value from the URL.",
+    "Select Run Tool to see the decoded text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Read the text stored in a URL-safe Base64 value.",
+    "Copy an encoded URL parameter without the parameter name.",
+    "Check a Unicode value that contains non-ASCII letters.",
+    "Check a round trip using the matching encoder."
+  ],
+  "tips": [
+    "Compare punctuation and spaces with the text you expected.",
+    "Paste just the encoded value from the URL.",
+    "Select Run Tool to see the decoded text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Can I paste a whole URL?",
+      "answer": "Paste just the encoded value from the URL. Remove the parameter name and any surrounding punctuation."
+    }
+  ],
+  "relatedTools": [
+    "base64url-encoder"
+  ],
+  "keywords": [
+    "base64url decoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

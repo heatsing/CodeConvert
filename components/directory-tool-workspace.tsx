@@ -4,6 +4,7 @@ import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { validateJavaScript, validateXml, validateYaml } from "@/lib/syntax-validators";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
+import { encodingTools } from "@/lib/encoding-tools";
 import { generateStyledText, textStylesFor } from "@/lib/text-styles";
 import { ownEntry } from "@/lib/own-entry";
 import { translateWingdings } from "@/lib/wingdings";
@@ -19,8 +20,8 @@ import verifiedExamples from "@/data/verified-tool-examples.json";
 import { toolIcons } from "@/lib/tool-icons";
 import { parseRegexLiteral, runSafeRegex, type SafeRegexOperation } from "@/lib/safe-regex";
 import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "@/lib/browser-text-codecs";
-import { base32Alphabet, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
-import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatXml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
+import { base32Encode, base32Decode, base58Alphabet, base58Decode, morseDecode, morseEncode } from "@/lib/text-decoders";
+import { a1z26Decode, base64Codec, caesarCipher, caesarDecode, formatSvg, formatXml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "@/lib/additional-tool-processors";
 import { assertToolInput, assertToolOutput, maxToolInputLength, binaryToText, textToBinary, textToHex, hexToText, unicodeEncode, unicodeDecode, reverseText, removeCharacters, csvRows, csvToJson, jsonToCsv, csvCell, baseConvert, runLengthCodec, digestText, generatePassword, decodeJwt, xpathLookup, jsonToXml, xmlToJson, unavailableToolReason, formatSource, minifyJavaScript, compressText, jsonToClass, parseJsonSafely, formatJson, minifyJson, decodeBase64Text, replaceLiteralText, urlBatch } from "@/lib/tool-processors";
 
 function localizedCategoryLabel(category: string, t: (key: string) => string) {
@@ -544,15 +545,6 @@ function jsDecode(value: string) {
   }
 }
 
-function base32Encode(value: string) {
-  const bytes = new TextEncoder().encode(value);
-  let bits = "";
-  bytes.forEach((byte) => {
-    bits += byte.toString(2).padStart(8, "0");
-  });
-  return bits.match(/.{1,5}/g)?.map((chunk) => base32Alphabet[Number.parseInt(chunk.padEnd(5, "0"), 2)]).join("") ?? "";
-}
-
 function base58Encode(value: string) {
   if (value.length > 4096) throw new Error("Base58 input must be 4,096 characters or fewer.");
   if (!value) return "";
@@ -726,9 +718,10 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   if (style) return generateStyledText(input, style);
   const value = input;
   const name = tool.name.toLowerCase();
+  if (name === "svg beautifier") return formatSvg(value);
   if (name === "wingdings translator") return translateWingdings(value, mode);
   if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
-  const textProcessor = ownEntry(textUtilityProcessors, tool.href.slice(1));
+  const textProcessor = ownEntry(textUtilityProcessors, tool.href.slice(1)) ?? ownEntry(encodingTools, tool.href.slice(1));
   if (textProcessor) return textProcessor(value);
   if (name === "a1z26 cipher decoder") return a1z26Decode(value);
   if (name === "caesar cipher decoder") return caesarDecode(value);
@@ -746,8 +739,8 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   if (name.includes("regex generator")) throw new Error("Automatic regex generation is not available. Use Regex Tester to test an expression you provide.");
   if (/javascript minifier|minify js|code minifier/.test(name)) return minifyJavaScript(value);
   if (/formatter|beautifier/.test(name) && !/json|xml|wsdl|soap|text|url parameter/.test(name)) {
-    const language = /typescript/.test(name) ? "typescript"
-      : /javascript|js beautifier|react|babel|lwc|flow|^code /.test(name) ? "javascript"
+    const language = /typescript|^tsx beautifier$/.test(name) ? "typescript"
+      : /javascript|jsx? beautifier|react|babel|lwc|flow|^code /.test(name) ? "javascript"
       : /graphql/.test(name) ? "graphql" : /scss/.test(name) ? "scss"
       : /less/.test(name) ? "less" : /css/.test(name) ? "css"
       : /yaml/.test(name) ? "yaml" : /mdx/.test(name) ? "mdx" : /markdown/.test(name) ? "markdown"
@@ -1352,7 +1345,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
             </div>
 
             <section className="mt-5 rounded border border-slate-300 bg-white p-4 shadow-sm">
-              <div className="grid gap-4 lg:grid-cols-[minmax(240px,360px)_1fr_auto] lg:items-end">
+              <div className="grid gap-4 lg:grid-cols-[minmax(240px,360px)_1fr] lg:items-end">
                 {styles && (
                   <label className="grid gap-2 text-sm font-semibold">
                     {slug === "zalgo-text-generator" ? "Intensity" : "Style"}
@@ -1380,8 +1373,8 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                     )}
                   </label>
                 )}
-                <p className="text-sm leading-6 text-slate-600">{inputHints[slug] || textOptionHelp(tool)}</p>
-                <div className="flex flex-wrap gap-3">
+                {(inputHints[slug] || textOptionHelp(tool)) && <p className="text-sm leading-6 text-slate-600">{inputHints[slug] || textOptionHelp(tool)}</p>}
+                <div className="col-span-full flex flex-wrap justify-center gap-3">
                   <Button type="button" variant="gradient" onClick={run} disabled={loading || Boolean(availabilityNote)}>
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
                     {loading ? t("online.running") : t("online.runTool")}
@@ -1500,7 +1493,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button type="button" variant="gradient" onClick={run} disabled={loading || Boolean(availabilityNote)}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
             {loading ? t("online.running") : t("online.runTool")}

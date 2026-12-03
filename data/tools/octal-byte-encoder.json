@@ -1,0 +1,50 @@
+{
+  "slug": "octal-byte-encoder",
+  "title": "Octal Byte Encoder",
+  "h1": "Octal Byte Encoder",
+  "description": "Write each UTF-8 byte as three octal digits.",
+  "intro": "Uppercase A is the byte 101 in octal. Separate the groups so their boundaries stay clear.",
+  "audience": "People working with the original text.",
+  "input": "the original text.",
+  "outcome": "octal UTF-8 bytes.",
+  "review": "An octal number has digits 0 through 7. A three-digit token greater than 377 falls outside the byte range.",
+  "bestFor": "Write a UTF-8 sample with three octal digits per byte.",
+  "steps": [
+    "Paste the original text into Input.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see octal UTF-8 bytes.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Write a UTF-8 sample with three octal digits per byte.",
+    "Check the octal value of a punctuation mark.",
+    "Inspect multibyte text one octal group at a time.",
+    "Check a round trip using the matching decoder."
+  ],
+  "tips": [
+    "Copy the full output to preserve the last group of digits.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see octal UTF-8 bytes.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How wide is each group?",
+      "answer": "The encoder writes three digits for each byte. For example, a space is 040."
+    }
+  ],
+  "relatedTools": [
+    "octal-byte-decoder"
+  ],
+  "keywords": [
+    "octal byte encoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

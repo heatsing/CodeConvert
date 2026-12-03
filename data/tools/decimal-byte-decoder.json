@@ -1,0 +1,50 @@
+{
+  "slug": "decimal-byte-decoder",
+  "title": "Decimal Byte Decoder",
+  "h1": "Decimal Byte Decoder",
+  "description": "Read text from decimal UTF-8 bytes between 0 and 255.",
+  "intro": "An accented letter can span more than one byte. The letter é is 195 169 in UTF-8.",
+  "audience": "People working with decimal UTF-8 bytes.",
+  "input": "decimal UTF-8 bytes.",
+  "outcome": "the decoded text.",
+  "review": "The decimal number 65 represents uppercase A. The two digits in the text 65 are themselves bytes 54 and 53.",
+  "bestFor": "Read a comma-separated dump of decimal UTF-8 bytes.",
+  "steps": [
+    "Paste decimal UTF-8 bytes into Input.",
+    "Use spaces, commas, or line breaks between numbers.",
+    "Select Run Tool to see the decoded text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Read a comma-separated dump of decimal UTF-8 bytes.",
+    "Inspect the byte sequence produced by an accented letter.",
+    "Compare a text sample with a list of bytes from a program.",
+    "Check a round trip using the matching encoder."
+  ],
+  "tips": [
+    "Compare punctuation and spaces with the text you expected.",
+    "Use spaces, commas, or line breaks between numbers.",
+    "Select Run Tool to see the decoded text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I separate byte values?",
+      "answer": "Use spaces, commas, or line breaks between numbers. Each token represents one decimal byte."
+    }
+  ],
+  "relatedTools": [
+    "decimal-byte-encoder"
+  ],
+  "keywords": [
+    "decimal byte decoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

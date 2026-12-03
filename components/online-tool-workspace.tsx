@@ -169,7 +169,7 @@ export function OnlineToolWorkspace({ tool }: { tool: OnlineTool }) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button type="button" variant="gradient" onClick={run} disabled={loading || !available}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
             {loading ? t("online.running") : t("online.runTool")}

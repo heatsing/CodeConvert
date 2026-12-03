@@ -1,0 +1,50 @@
+{
+  "slug": "decimal-byte-encoder",
+  "title": "Decimal Byte Encoder",
+  "h1": "Decimal Byte Encoder",
+  "description": "List the UTF-8 bytes of text as decimal numbers.",
+  "intro": "An accented letter can span more than one byte. The letter é is 195 169 in UTF-8.",
+  "audience": "People working with the original text.",
+  "input": "the original text.",
+  "outcome": "decimal UTF-8 bytes.",
+  "review": "The decimal number 65 represents uppercase A. The two digits in the text 65 are themselves bytes 54 and 53.",
+  "bestFor": "List the decimal bytes in a UTF-8 text sample.",
+  "steps": [
+    "Paste the original text into Input.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see decimal UTF-8 bytes.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "List the decimal bytes in a UTF-8 text sample.",
+    "Inspect the byte sequence produced by an accented letter.",
+    "Compare a text sample with a list of bytes from a program.",
+    "Check a round trip using the matching decoder."
+  ],
+  "tips": [
+    "Copy the full output to preserve the last group of digits.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see decimal UTF-8 bytes.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How is the number 65 encoded?",
+      "answer": "Typing 65 as text produces two bytes, 54 and 53. Typing the letter A produces the single byte 65."
+    }
+  ],
+  "relatedTools": [
+    "decimal-byte-decoder"
+  ],
+  "keywords": [
+    "decimal byte encoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "base32hex-decoder",
+  "title": "Base32hex Decoder",
+  "h1": "Base32hex Decoder",
+  "description": "Read UTF-8 from the Base32hex alphabet.",
+  "intro": "Base32hex uses the digits 0–9 and letters A–V. For example, the word foo encodes to CPNMU===.",
+  "audience": "People working with Base32hex text.",
+  "input": "Base32hex text.",
+  "outcome": "the decoded text.",
+  "review": "Use the alphabet specified by your source. Standard Base32 and Base32hex assign different values to the same letters.",
+  "bestFor": "Read text from an extended-hex Base32 test vector.",
+  "steps": [
+    "Paste Base32hex text into Input.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Read text from an extended-hex Base32 test vector.",
+    "Compare an encoded value against the foo example.",
+    "Identify padding at the end of the last eight-character group.",
+    "Check a round trip using the matching encoder."
+  ],
+  "tips": [
+    "Compare punctuation and spaces with the text you expected.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Does this use ordinary Base32?",
+      "answer": "The alphabets differ. The same word foo is MZXW6=== in standard Base32 and CPNMU=== in Base32hex."
+    }
+  ],
+  "relatedTools": [
+    "base32hex-encoder"
+  ],
+  "keywords": [
+    "base32hex decoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

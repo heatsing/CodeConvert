@@ -1,0 +1,50 @@
+{
+  "slug": "octal-byte-decoder",
+  "title": "Octal Byte Decoder",
+  "h1": "Octal Byte Decoder",
+  "description": "Read text from octal bytes in the range 000 to 377.",
+  "intro": "Uppercase A is the byte 101 in octal. Separate the groups so their boundaries stay clear.",
+  "audience": "People working with octal UTF-8 bytes.",
+  "input": "octal UTF-8 bytes.",
+  "outcome": "the decoded text.",
+  "review": "An octal number has digits 0 through 7. A three-digit token greater than 377 falls outside the byte range.",
+  "bestFor": "Read groups of octal bytes as text.",
+  "steps": [
+    "Paste octal UTF-8 bytes into Input.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Read groups of octal bytes as text.",
+    "Check the octal value of a punctuation mark.",
+    "Inspect multibyte text one octal group at a time.",
+    "Check a round trip using the matching encoder."
+  ],
+  "tips": [
+    "Compare punctuation and spaces with the text you expected.",
+    "Keep the character groups or digits in their original order.",
+    "Select Run Tool to see the decoded text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Can I use digits 8 or 9?",
+      "answer": "Octal uses digits 0–7. The encoder writes three digits per byte, and the decoder accepts one to three digits per group."
+    }
+  ],
+  "relatedTools": [
+    "octal-byte-encoder"
+  ],
+  "keywords": [
+    "octal byte decoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

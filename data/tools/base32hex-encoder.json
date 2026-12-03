@@ -1,0 +1,50 @@
+{
+  "slug": "base32hex-encoder",
+  "title": "Base32hex Encoder",
+  "h1": "Base32hex Encoder",
+  "description": "Encode UTF-8 with the extended hexadecimal Base32 alphabet.",
+  "intro": "Base32hex uses the digits 0–9 and letters A–V. For example, the word foo encodes to CPNMU===.",
+  "audience": "People working with the original text.",
+  "input": "the original text.",
+  "outcome": "Base32hex text.",
+  "review": "Use the alphabet specified by your source. Standard Base32 and Base32hex assign different values to the same letters.",
+  "bestFor": "Produce a test vector in the extended-hex Base32 alphabet.",
+  "steps": [
+    "Paste the original text into Input.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see Base32hex text.",
+    "Copy the output or download the text file."
+  ],
+  "useCases": [
+    "Produce a test vector in the extended-hex Base32 alphabet.",
+    "Compare an encoded value against the foo example.",
+    "Identify padding at the end of the last eight-character group.",
+    "Check a round trip using the matching decoder."
+  ],
+  "tips": [
+    "Copy the full output to preserve the last group of digits.",
+    "Keep any spaces and line breaks you want to encode.",
+    "Select Run Tool to see Base32hex text.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Which characters can appear in the result?",
+      "answer": "The encoder uses digits 0 through 9, letters A through V, and equals signs for padding."
+    }
+  ],
+  "relatedTools": [
+    "base32hex-decoder"
+  ],
+  "keywords": [
+    "base32hex encoder"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

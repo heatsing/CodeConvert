@@ -1,9 +1,10 @@
+import { encodingTools } from "./encoding-tools.ts";
 import { generateStyledText, textStylesFor } from "./text-styles.ts";
 import { validateJavaScript, validateXml, validateYaml } from "./syntax-validators.ts";
 import { translateWingdings } from "./wingdings.ts";
 import { jsonToAny } from "./json-to-any.ts";
 import { textUtilityProcessors } from "./text-utility-processors.ts";
-import { a1z26Decode, base64Codec, caesarDecode, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
+import { a1z26Decode, base64Codec, caesarDecode, formatSvg, formatXml, jsonToYaml, md5Hash, minifyHtml, rot13, toCamelCase, toPascalCase, unstringifyJson, urlCodec, urlSlug, utf8Codec, utmUrl, wordsForCase, type ToolMode } from "./additional-tool-processors.ts";
 import { base32Decode, base58Decode, morseDecode, morseEncode } from "./text-decoders.ts";
 import { qrCodeSvg } from "./qr-code-tool.ts";
 import { decodeJwt, hexToText, minifyJson, textToHex, unicodeDecode } from "./tool-processors.ts";
@@ -22,6 +23,21 @@ const jsSamples = [sample("URL and comment-like string", "The URL and comment-li
 
 export const verifiedExampleCases: Record<string, ExampleCase> = {};
 const add = (slugs: string[], examples: ExampleInput[], run: ExampleCase["run"]) => { for (const slug of slugs) verifiedExampleCases[slug] = { examples, run }; };
+add(["base64url-encoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "foo"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "é中 🐢")], encodingTools["base64url-encoder"]);
+add(["base64url-decoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "Zm9v"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "w6nkuK0g8J-Qog")], encodingTools["base64url-decoder"]);
+add(["base32hex-encoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "foo"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "é中 🐢")], encodingTools["base32hex-encoder"]);
+add(["base32hex-decoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "CPNMU==="), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "OEKU9E5D43O9V452")], encodingTools["base32hex-decoder"]);
+add(["decimal-byte-encoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "foo"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "é中 🐢")], encodingTools["decimal-byte-encoder"]);
+add(["decimal-byte-decoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "102 111 111"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "195 169 228 184 173 32 240 159 144 162")], encodingTools["decimal-byte-decoder"]);
+add(["octal-byte-encoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "foo"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "é中 🐢")], encodingTools["octal-byte-encoder"]);
+add(["octal-byte-decoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "146 157 157"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "303 251 344 270 255 040 360 237 220 242")], encodingTools["octal-byte-decoder"]);
+add(["unicode-code-point-encoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "foo"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "é中 🐢")], encodingTools["unicode-code-point-encoder"]);
+add(["unicode-code-point-decoder"], [sample("ASCII text", "A short text value makes the representation easy to check.", "U+0066 U+006F U+006F"), sample("Multilingual text", "Keep the accented letter, Chinese character, emoji, and space.", "U+00E9 U+4E2D U+0020 U+1F422")], encodingTools["unicode-code-point-decoder"]);
+add(["graphql-beautifier"], [sample("GraphQL source", "Format a compact sample while retaining its structure.", "query Library{books{id title}}")], (input) => formatSource(input, "graphql"));
+add(["less-beautifier"], [sample("Less source", "Format a compact sample while retaining its structure.", "@gap:8px;.card{padding:@gap;&:hover{color:blue}}")], (input) => formatSource(input, "less"));
+add(["jsx-beautifier"], [sample("JSX source", "Format a compact sample while retaining its structure.", "export function Card(){return <article><h2>Tea</h2><span>Hot</span></article>}")], (input) => formatSource(input, "javascript"));
+add(["tsx-beautifier"], [sample("TSX source", "Format a compact sample while retaining its structure.", "type Props={name:string};export const Card=({name}:Props)=><strong>{name}</strong>;")], (input) => formatSource(input, "typescript"));
+add(["svg-beautifier"], [sample("SVG source", "Format a compact sample while retaining its structure.", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><g><path d=\"M0 0L10 10\"/></g></svg>")], formatSvg);
 add(["json-formatter", "json-beautifier"], jsonSamples, formatJson);
 add(["json-validator", "json-viewer"], jsonSamples, formatJson);
 add(["javascript-formatter", "code-formatter", "code-beautifier"], jsSamples, (input) => formatSource(input, "javascript"));

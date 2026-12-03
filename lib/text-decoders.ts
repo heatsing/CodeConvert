@@ -40,7 +40,23 @@ const morseWords: Record<string, string> = {
 export const base32Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 export const base58Alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
-export function base32Decode(value: string) {
+export function base32Encode(value: string, alphabet = base32Alphabet) {
+  const digits: string[] = [];
+  let buffer = 0;
+  let bits = 0;
+  for (const byte of Array.from(new TextEncoder().encode(value))) {
+    buffer = (buffer << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      digits.push(alphabet[(buffer >> bits) & 31]);
+    }
+  }
+  if (bits) digits.push(alphabet[(buffer << (5 - bits)) & 31]);
+  return digits.join("");
+}
+
+export function base32Bytes(value: string) {
   const combined = value.replace(/\s+/g, "").toUpperCase();
   const match = /^([A-Z2-7]*)(=*)$/.exec(combined);
   if (!match) throw new Error("Invalid Base32 characters.");
@@ -64,7 +80,11 @@ export function base32Decode(value: string) {
     }
   }
   if (buffer) throw new Error("Invalid Base32 trailing bits.");
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  return bytes;
+}
+
+export function base32Decode(value: string) {
+  return new TextDecoder("utf-8", { fatal: true }).decode(base32Bytes(value));
 }
 
 export function base58Decode(value: string) {

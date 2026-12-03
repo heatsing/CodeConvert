@@ -1,0 +1,48 @@
+{
+  "slug": "graphql-beautifier",
+  "title": "GraphQL Beautifier",
+  "h1": "GraphQL Beautifier",
+  "description": "Beautify GraphQL source in your browser.",
+  "intro": "Field selection sets are easier to scan when nested fields line up. A compact query such as query Library{books{id title}} expands into a readable selection tree.",
+  "audience": "People working with a GraphQL query, mutation, or schema definition.",
+  "input": "a GraphQL query, mutation, or schema definition.",
+  "outcome": "an indented copy of your source.",
+  "review": "Check the formatted example against your original before saving it.",
+  "bestFor": "Review GraphQL code in a pull request.",
+  "steps": [
+    "Paste a GraphQL query, mutation, or schema definition into Input.",
+    "Include the complete expression or document so the parser can read it.",
+    "Select Run Tool and inspect the indentation of nested elements.",
+    "Copy the result back into your editor."
+  ],
+  "useCases": [
+    "Review GraphQL code in a pull request.",
+    "Compare compact source with an indented version.",
+    "Make a small example easier to discuss with a teammate.",
+    "Prepare a readable snippet for technical documentation."
+  ],
+  "tips": [
+    "Check the formatted example against your original before saving it.",
+    "Include the complete expression or document so the parser can read it.",
+    "Select Run Tool and inspect the indentation of nested elements.",
+    "Compare the example input and output before processing a longer entry."
+  ],
+  "commonMistakes": [
+    "Pasting a label or quotation marks along with the sample.",
+    "Mixing the example with your own input.",
+    "Copying the input pane when you meant to copy the result."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "Can I use a query with variables?",
+      "answer": "Yes. Include the operation declaration and its variable definitions. This tool formats the document locally."
+    }
+  ],
+  "relatedTools": [],
+  "keywords": [
+    "graphql beautifier"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}
