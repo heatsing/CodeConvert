@@ -4,6 +4,8 @@ import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { validateJavaScript, validateXml, validateYaml } from "@/lib/syntax-validators";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
+import { removeJavaScriptComments } from "@/lib/source-comments";
+import { unicodeUnitCodec } from "@/lib/browser-text-codecs";
 import { encodingTools } from "@/lib/encoding-tools";
 import { generateStyledText, textStylesFor } from "@/lib/text-styles";
 import { ownEntry } from "@/lib/own-entry";
@@ -121,6 +123,19 @@ function sampleFor(tool: DirectoryTool) {
     return (verifiedExamples as Record<string, { input: string }[]>)[slug][0].input;
   }
   const name = tool.name.toLowerCase();
+  const byPath: Record<string, string> = {
+    "/binary-to-text": "01001000 01101001",
+    "/babel-formatter": "export const double=n=>n*2",
+    "/css-validator": ".card { padding: 1rem; }",
+    "/hash-identifier": "900150983cd24fb0d6963f7d28e17f72",
+    "/ipv4-converter": "192.0.2.1",
+    "/xaml-beautifier": '<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"><TextBlock Text="Hello" /></Grid>',
+    "/glimmer-js-formatter": "<section>{{#if @ready}}Hello{{/if}}</section>",
+    "/remove-comments": "const count = 2; // number of items",
+    "/utf-16-encoder-decoder": "Hi 😀",
+    "/utf-32-encoder-decoder": "Hi 😀"
+  };
+  if (Object.hasOwn(byPath, tool.href)) return byPath[tool.href];
   if (name === "regex tester") return "/[a-z]+/gi\nOne 42 two";
   if (name.includes("base64 to xml")) return "PHJvb3Q+SGVsbG88L3Jvb3Q+";
   if (name.includes("base64 to yaml")) return "bmFtZTogQ29kZVRvb2xz";
@@ -718,6 +733,13 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   if (style) return generateStyledText(input, style);
   const value = input;
   const name = tool.name.toLowerCase();
+  if (tool.href === "/utf-16-encoder-decoder" || tool.href === "/utf-32-encoder-decoder") {
+    return unicodeUnitCodec(value, tool.href.startsWith("/utf-16") ? 16 : 32, mode === "decode");
+  }
+  if (name === "xaml beautifier") return formatXml(value);
+  if (name === "remove comments") return removeJavaScriptComments(value, "JavaScript");
+  if (name === "text minifier") return value.trim().replace(/\s+/g, " ");
+  if (name === "text beautifier") return value.trim().split(/\r?\n/).map(line => line.trim().replace(/[ \t]+/g, " ")).join("\n");
   if (name === "svg beautifier") return formatSvg(value);
   if (name === "wingdings translator") return translateWingdings(value, mode);
   if (name === "qr code generator") return (await import("@/lib/qr-code-tool")).qrCodeSvg(value);
@@ -741,7 +763,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   if (/formatter|beautifier/.test(name) && !/json|xml|wsdl|soap|text|url parameter/.test(name)) {
     const language = /typescript|^tsx beautifier$/.test(name) ? "typescript"
       : /javascript|jsx? beautifier|react|babel|lwc|flow|^code /.test(name) ? "javascript"
-      : /graphql/.test(name) ? "graphql" : /scss/.test(name) ? "scss"
+      : /glimmer/.test(name) ? "glimmer" : /graphql/.test(name) ? "graphql" : /scss/.test(name) ? "scss"
       : /less/.test(name) ? "less" : /css/.test(name) ? "css"
       : /yaml/.test(name) ? "yaml" : /mdx/.test(name) ? "mdx" : /markdown/.test(name) ? "markdown"
       : /vue/.test(name) ? "vue" : /angular/.test(name) ? "angular"
@@ -878,7 +900,7 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   if (name.includes("snake_case converter")) return wordsForCase(value).join("_");
   if (name.includes("kebab-case converter")) return wordsForCase(value).join("-");
   if (name.includes("dot.case converter")) return wordsForCase(value).join(".");
-  if (name.includes("case converter")) return `UPPER\n${value.toUpperCase()}\n\nlower\n${value.toLowerCase()}`;
+  if (name === "case converter") return `UPPER\n${value.toUpperCase()}\n\nlower\n${value.toLowerCase()}`;
   if (name.includes("remove duplicates")) return Array.from(new Set(value.split(/\r?\n/))).join("\n");
   if (name.includes("sort lines")) return value.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join("\n");
   if (name.includes("number sorter")) return value.match(/-?\d+(\.\d+)?/g)?.map(Number).sort((a, b) => a - b).join("\n") ?? "";
@@ -1011,8 +1033,9 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
     const url = new URL(value.startsWith("http") ? value : `https://${value}`);
     return `Protocol: ${url.protocol}\nHost: ${url.host}\nPath: ${url.pathname}\nQuery: ${url.search}`;
   }
-  if (name.includes("query string parser")) {
-    const query = value.includes("?") ? value.split("?")[1] : value;
+  if (name.includes("query string parser") || name === "url parameter formatter") {
+    const text = value.trim();
+    const query = /^https?:\/\//i.test(text) ? new URL(text).search : text.split("#", 1)[0];
     return Array.from(new URLSearchParams(query).entries()).map(([key, item]) => `${key}: ${item}`).join("\n") || "No query params found.";
   }
 
@@ -1042,9 +1065,10 @@ async function processTool(tool: DirectoryTool, input: string, mode: ToolMode, s
   throw new Error("This operation is not implemented yet. Your input has been kept unchanged; no result has been generated.");
 }
 
-export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
+export function DirectoryToolWorkspace({ tool, unavailableReason }: { tool: DirectoryTool; unavailableReason?: string }) {
   const [input, setInput] = useState(tool.category === "Text" ? defaultTextInput(tool) : sampleFor(tool));
-  const [output, setOutput] = useState("");
+  const [resultText, setOutput] = useState<string | null>(null);
+  const output = resultText ?? "";
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
@@ -1062,7 +1086,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const isCsvOutput = isJsonToAny && jsonTarget === "csv";
   const isWingdings = slug === "wingdings-translator";
   const combinedBase64 = slug === "base64-encode";
-  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder", "wingdings-translator"].includes(slug);
+  const codec = ["base64-encode", "base64-encode-and-decode", "url-encode-and-decode", "utf-8-encoder-decoder", "utf-16-encoder-decoder", "utf-32-encoder-decoder", "wingdings-translator"].includes(slug);
   const minifier = ["json-formatter", "html-formatter"].includes(slug);
   const defaultMode = minifier ? "format" : "encode";
   const [mode, setMode] = useState<ToolMode>(defaultMode);
@@ -1072,19 +1096,24 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
   const Icon = toolIcons[tool.iconName];
   const headerCopy = getDirectoryToolHeader(tool);
   const pageDescription = headerCopy.description;
-  const availabilityNote = unavailableToolReason(tool.name);
+  const availabilityNote = unavailableReason ?? unavailableToolReason(tool.name);
   const category = tool.category;
   const isTextHex = slug === "text-to-hex";
   const hexDecode = mode === "decode";
   const breadcrumbs = <ToolBreadcrumbs name={tool.name} category={localizedCategoryLabel(category, t)} section={getCategoryId(category)} />;
   const inputId = useId();
   const inputHelpId = useId();
+  const optionLabelId = useId();
   const outputId = useId();
   const requestId = useRef(0);
   const running = useRef(false);
   const inputHints: Record<string, string> = {
     "a1z26-cipher-decoder": "Use 1–26 for letters and / between words.",
     "caesar-cipher-decoder": "Enter the original shift (0–25) on line 1 and the encoded text below.",
+    "remove-comments": "Enter JavaScript source. To remove comments from TypeScript, use Comment Remover.",
+    "utf-16-encoder-decoder": mode === "decode" ? "Enter four-digit hexadecimal UTF-16 code units separated by spaces." : "Enter text to list its four-digit hexadecimal UTF-16 code units.",
+    "utf-32-encoder-decoder": mode === "decode" ? "Enter eight-digit hexadecimal Unicode values separated by spaces." : "Enter text to list its eight-digit hexadecimal UTF-32 values.",
+    "glimmer-js-formatter": "Paste a Glimmer template, including any Handlebars expressions.",
     "regex-tester": "Put a pattern such as /[a-z]+/gi on line 1 and the text to test below.",
     "utm-generator": "Enter the full URL, source, medium, and campaign on separate lines. Optional lines 5 and 6 are term and content.",
     "text-to-hex": hexDecode ? "Paste hexadecimal UTF-8 bytes, with or without spaces." : "Enter text to encode as hexadecimal UTF-8 bytes.",
@@ -1125,7 +1154,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     setTextOption(defaultTextOption(tool));
     setMode(startsInJsonMode ? "decode-json" : defaultMode);
     setFile(null);
-    setOutput("");
+    setOutput(null);
     setError("");
     setStatus("");
     setLoading(false);
@@ -1135,7 +1164,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     requestId.current += 1;
     running.current = false;
     setLoading(false);
-    setOutput("");
+    setOutput(null);
     setError("");
     setStatus("");
   };
@@ -1157,7 +1186,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
     running.current = true;
     const currentRequest = ++requestId.current;
     setLoading(true);
-    setOutput("");
+    setOutput(null);
     setError("");
     setStatus("");
     try {
@@ -1176,10 +1205,10 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
       const result = assertToolOutput(isJsonToAny ? await jsonToAny(payload, jsonTarget) : protectedRegexResult ?? await processTool(tool, payload, mode, styles ? textOption : undefined));
       if (currentRequest !== requestId.current) return;
       setOutput(result);
-      setStatus("Processing complete.");
+      setStatus(result === "" ? "Processing complete. The result is empty." : "Processing complete.");
     } catch (err) {
       if (currentRequest === requestId.current) {
-        setOutput("");
+        setOutput(null);
         setStatus("");
         setError(err instanceof Error ? err.message : t("online.processError"));
       }
@@ -1318,19 +1347,19 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                   aria-label={t("online.output")}
                   value={output}
                   readOnly
-                  placeholder={t("online.outputPlaceholder")}
+                  placeholder={resultText === null ? t("online.outputPlaceholder") : undefined}
                   className={`min-h-[420px] w-full resize-y bg-white p-4 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-500 ${slug === "hieroglyphics-translator" ? "hieroglyph-output" : ""}`}
                   spellCheck={false}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t-8 border-slate-300 bg-white px-4 py-3">
                   <div className="flex gap-2">
-                    <button type="button" onClick={copy} disabled={!output} aria-label={t("online.copy")} title={t("online.copy")} className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-slate-400">
+                    <button type="button" onClick={copy} disabled={resultText === null} aria-label={t("online.copy")} title={t("online.copy")} className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-slate-400">
                       <Copy className="h-5 w-5" />
                     </button>
                     <button type="button" onClick={share} aria-label="Share tool link" title="Share tool link" className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50">
                       <Share2 className="h-5 w-5" />
                     </button>
-                    <button type="button" onClick={download} disabled={!output} aria-label={t("tool.download")} title={t("tool.download")} className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-slate-400">
+                    <button type="button" onClick={download} disabled={resultText === null} aria-label={t("tool.download")} title={t("tool.download")} className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-slate-400">
                       <Download className="h-5 w-5" />
                     </button>
                     <button type="button" onClick={clearAll} aria-label={t("online.clear")} title={t("online.clear")} className="grid h-9 w-9 place-items-center rounded bg-slate-100 text-slate-900 transition hover:bg-blue-50">
@@ -1357,15 +1386,17 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                 )}
                 {hasOption && (
                   <label className="grid gap-2 text-sm font-semibold text-slate-900">
-                    {textOptionLabel(tool)}
+                    <span id={optionLabelId}>{textOptionLabel(tool)}</span>
                     {textOption.includes("\n") || tool.name.toLowerCase().includes("find and replace") ? (
                       <textarea
+                        aria-labelledby={optionLabelId}
                         value={textOption}
                         onChange={(event) => updateOption(event.target.value)}
                         className="min-h-20 rounded border border-slate-300 px-3 py-2 text-sm font-normal outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                       />
                     ) : (
                       <input
+                        aria-labelledby={optionLabelId}
                         value={textOption}
                         onChange={(event) => updateOption(event.target.value)}
                         className="h-10 rounded border border-slate-300 px-3 text-sm font-normal outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
@@ -1424,7 +1455,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
         {isTextHex && (
           <Button type="button" variant="outline" className="mt-5" onClick={() => {
             invalidate();
-            if (output) setInput(output);
+            if (resultText !== null) setInput(output);
             setMode(hexDecode ? "encode" : "decode");
           }}>
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
@@ -1472,11 +1503,11 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
             <div className="flex min-h-9 flex-wrap items-center justify-between gap-3">
               <span id={outputId} className="text-sm font-black text-slate-900">{t("online.output")}</span>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" size="sm" disabled={!output} onClick={copy}>
+                <Button type="button" variant="outline" size="sm" disabled={resultText === null} onClick={copy}>
                   <Copy className="h-4 w-4" />
                   {t("online.copy")}
                 </Button>
-                <Button type="button" variant="outline" size="sm" disabled={!output} onClick={download}>
+                <Button type="button" variant="outline" size="sm" disabled={resultText === null} onClick={download}>
                   <Download className="h-4 w-4" />
                   {t("tool.download")}
                 </Button>
@@ -1487,7 +1518,7 @@ export function DirectoryToolWorkspace({ tool }: { tool: DirectoryTool }) {
                 <Image unoptimized width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
               </div>
             ) : <pre aria-labelledby={outputId} tabIndex={0} className={`code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 ${isWingdings ? "wingdings-output" : ""}`}>
-              {output || <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
+              {resultText ?? <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}
             </pre>}
             {error && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
           </div>

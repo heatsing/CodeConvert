@@ -23,7 +23,7 @@ export function getToolCapability(path: string): ToolCapability {
   if (unavailableReason) return { status: "unavailable", discoverable: false, indexable: false, reason: unavailableReason };
   if (Object.hasOwn(examples, slug) && (examples as Record<string, unknown[]>)[slug].length > 0) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has executable acceptance examples." };
   if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: false, reason: "Local processing has browser fixture coverage." };
-  if (/-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: "This conversion is not implemented. No processed result is available." };
+  if (slug !== "unicode-to-text-converter" && /-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: "This conversion is not implemented. No processed result is available." };
   return { status: "unreviewed", discoverable: false, indexable: false, reason: "This tool has not passed the current acceptance checks and is not included in the recommended directory." };
 }
 export function isDiscoverableTool(tool: { href?: string; slug?: string }) {
@@ -32,6 +32,9 @@ export function isDiscoverableTool(tool: { href?: string; slug?: string }) {
 
 export function unavailableToolReason(name: string) {
   const title = name.toLowerCase();
+  const formatter = /^(?:c|csharp|c#|c\/c\+\+|c cplusplus|c\+\+|cplusplus|java|php|python|nginx|ruby|perl|lua|go) (?:formatter|beautifier)$/;
+  if (formatter.test(title) || /^(?:sql|lua) minifier$/.test(title)) return "A parser for this language is not available in this workspace.";
+  if (title === "html validator") return "HTML validation is not available in this workspace.";
   if (title.includes("css to inline")) return "CSS inlining is not implemented. Applying selectors requires an HTML document and a cascade-aware inliner; no inline styles have been generated.";
   if (title.includes("regex generator")) return "Automatic regex generation is not available. Use Regex Tester to test an expression you provide.";
   const liveChecks = ["ssl checker", "whois lookup", "dns lookup", "dns record viewer", "dns propagation", "ip lookup", "ip information", "url scanner", "security headers", "http headers", "ping test", "traceroute", "port scanner", "subdomain finder", "http status checker", "redirect checker", "mac address lookup", "cidr calculator"];

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds } from "../lib/browser-text-codecs.ts";
+import { encodeBase64Text, decodeHtmlEntities, decodeUrlText, unixSecondsToIso, dateToUnixSeconds, unicodeUnitCodec } from "../lib/browser-text-codecs.ts";
 import { decodeBase64Text, unavailableToolReason } from "../lib/tool-processors.ts";
 
 test("Base64 modes use the same UTF-8 codecs as the independent tools", () => {
@@ -46,4 +46,14 @@ test("dates reject calendar normalization and require an explicit time zone for 
 test("CSS inlining and automatic regex generation explicitly report unavailable", () => {
   assert.match(unavailableToolReason("CSS to Inline") ?? "", /not implemented/);
   assert.match(unavailableToolReason("Regex Generator") ?? "", /not available/);
+});
+
+test("UTF-16 code units and UTF-32 scalar values round-trip non-BMP text", () => {
+  for (const [bits, encoded] of [[16, "0041 D83D DE00"], [32, "00000041 0001F600"]] as const) {
+    assert.equal(unicodeUnitCodec("A😀", bits, false), encoded);
+    assert.equal(unicodeUnitCodec(encoded.toLowerCase(), bits, true), "A😀");
+    assert.throws(() => unicodeUnitCodec("12", bits, true), /digits/);
+  }
+  for (const invalid of ["00110000", "0000D800"]) assert.throws(() => unicodeUnitCodec(invalid, 32, true), /scalar/);
+  assert.throws(() => unicodeUnitCodec(String.fromCharCode(0xd800), 32, false), /scalar/);
 });

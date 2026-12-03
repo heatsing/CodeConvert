@@ -2,7 +2,7 @@ import { assertToolOutput, removeCharacters, replaceLiteralText, reverseText } f
 
 const unicodeWords = new RegExp(String.raw`[\p{L}\p{N}][\p{L}\p{M}\p{N}'’]*`, "gu");
 const splitLines = (value: string) => value.split(/\r?\n/);
-const numberToken = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i;
+const numberToken = /^([-+]?)(\d+(?:\.\d*)?|\.\d+)(?:e([-+]?\d+))?$/i;
 const discardHtmlTags = [{ selector: "script", format: "skip" }, { selector: "style", format: "skip" }];
 
 export const symbolGroups = {
@@ -65,8 +65,24 @@ export function duplicateWords(value: string) {
 
 export function sortNumbers(value: string) {
   const tokens = value.trim().split(/[\s,;]+/).filter(Boolean);
-  if (tokens.some((token) => !numberToken.test(token) || !Number.isFinite(Number(token)))) throw new Error("Enter numbers separated by whitespace, commas, or semicolons.");
-  return tokens.sort((a, b) => Number(a) - Number(b)).join("\n");
+  const numbers = tokens.map((token) => {
+    const match = numberToken.exec(token);
+    if (!match) throw new Error("Enter numbers separated by whitespace, commas, or semicolons.");
+    const [, prefix, mantissa, exponent = "0"] = match;
+    const [whole, fraction = ""] = mantissa.split(".");
+    const digits = (whole + fraction).replace(/^0+/, "");
+    // Compare the leading digit's position before comparing the significant digits.
+    // This avoids rounding large integers or expanding a scientific exponent into zeros.
+    const magnitude = BigInt(exponent) + BigInt(digits.length - fraction.length);
+    return { token, sign: digits ? (prefix === "-" ? -1 : 1) : 0, magnitude, digits: digits.replace(/0+$/, "") };
+  });
+  return numbers.sort((left, right) => {
+    if (left.sign !== right.sign) return left.sign - right.sign;
+    if (!left.sign) return 0;
+    if (left.magnitude !== right.magnitude) return left.magnitude < right.magnitude ? -left.sign : left.sign;
+    if (left.digits === right.digits) return 0;
+    return left.digits < right.digits ? -left.sign : left.sign;
+  }).map(({ token }) => token).join("\n");
 }
 
 export async function plainText(value: string) {

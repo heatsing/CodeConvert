@@ -16,6 +16,10 @@ export function parseRegexLiteral(value: string) {
 // Exported so tests execute the exact browser worker program in an isolated worker thread.
 export const regexWorkerSource = String.raw`
   self.onmessage = ({ data }) => {
+    if (data === 'initialize') {
+      self.postMessage({ ready: true });
+      return;
+    }
     try {
       const flags = data.operation === 'replace' || data.operation === 'split' || data.flags.includes('g') ? data.flags : data.flags + 'g';
       const regex = new RegExp(data.pattern, flags);
@@ -93,11 +97,20 @@ export function runSafeRegex({ pattern, flags = "", text, operation = "match", r
       worker.terminate();
       URL.revokeObjectURL(url);
     };
-    const timer = window.setTimeout(() => {
+    let timer = window.setTimeout(() => {
       cleanup();
-      reject(new Error("The regular expression took too long and was stopped."));
-    }, 500);
+      reject(new Error("The regular expression worker could not start."));
+    }, 5000);
     worker.onmessage = ({ data }) => {
+      if (data.ready) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          cleanup();
+          reject(new Error("The regular expression took too long and was stopped."));
+        }, 500);
+        worker.postMessage({ pattern, flags, text, operation, replacement });
+        return;
+      }
       cleanup();
       if (data.ok) resolve({ result: data.result, regex: data.regex });
       else reject(new Error(data.error));
@@ -107,7 +120,7 @@ export function runSafeRegex({ pattern, flags = "", text, operation = "match", r
       reject(new Error("The regular expression worker could not run."));
     };
     try {
-      worker.postMessage({ pattern, flags, text, operation, replacement });
+      worker.postMessage("initialize");
     } catch {
       cleanup();
       reject(new Error("The regular expression request could not be sent."));

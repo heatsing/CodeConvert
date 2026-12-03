@@ -347,6 +347,10 @@ export async function formatSource(value: string, language: string) {
     const yaml = await import("prettier/plugins/yaml");
     return format(value, { parser: "yaml", plugins: [yaml] });
   }
+  if (language === "glimmer") {
+    const glimmer = await import("prettier/plugins/glimmer");
+    return format(value, { parser: "glimmer", plugins: [glimmer] });
+  }
   if (language === "graphql") {
     const graphql = await import("prettier/plugins/graphql");
     return format(value, { parser: "graphql", plugins: [graphql] });

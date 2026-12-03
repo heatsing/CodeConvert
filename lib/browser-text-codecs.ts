@@ -52,3 +52,24 @@ export function dateToUnixSeconds(value: string) {
   if (!Number.isFinite(milliseconds)) throw new Error("This date is outside the supported range.");
   return String(Math.floor(milliseconds / 1000));
 }
+
+export function unicodeUnitCodec(value: string, bits: 16 | 32, decode: boolean) {
+  const width = bits / 4;
+  if (!decode) {
+    const units = bits === 16 ? value.split("") : Array.from(value);
+    return units.map(unit => {
+      const point = unit.codePointAt(0)!;
+      if (bits === 32 && point >= 0xd800 && point <= 0xdfff) throw new Error("Enter valid Unicode scalar values.");
+      return point.toString(16).toUpperCase().padStart(width, "0");
+    }).join(" ");
+  }
+  if (!value.trim()) return "";
+  const pattern = bits === 16 ? /^[a-f\d]{4}$/i : /^[a-f\d]{8}$/i;
+  return value.trim().split(/\s+/).map(token => {
+    if (!pattern.test(token)) throw new Error(`Each UTF-${bits} group needs ${width} hexadecimal digits.`);
+    const point = Number.parseInt(token, 16);
+    if (bits === 16) return String.fromCharCode(point);
+    if (point > 0x10ffff || (point >= 0xd800 && point <= 0xdfff)) throw new Error("Enter valid Unicode scalar values.");
+    return String.fromCodePoint(point);
+  }).join("");
+}

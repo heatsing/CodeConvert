@@ -150,7 +150,7 @@ export default async function RootToolPage({ params }: RootToolPageProps) {
           { name: tool.name, url }
         ])
       ])}
-      <DirectoryToolWorkspace key={normalizedSlug} tool={tool} />
+      <DirectoryToolWorkspace key={normalizedSlug} tool={tool} unavailableReason={route?.kind === "language" ? getToolCapability(normalizedSlug).reason : undefined} />
       <ToolSeoContent title={headerCopy.title} description={headerCopy.description} category={tool.category} content={content} />
     </>
   );
