@@ -20,6 +20,8 @@ const brandName = "CodeConvert.net";
 const titleBrandName = "CodeConvert";
 const defaultOgImage = "/android-chrome-512x512.png";
 const directoryMetaTitles: Readonly<Record<string, string | undefined>> = {
+  "/character-remover": "Character Remover for Text and Strings | CodeConvert",
+  "/apa-citation-generator": "Free APA Citation Generator for Websites | CodeConvert",
   "/css-formatter": "CSS Formatter online | CodeConvert",
   "/code-formatter": "Code Formatter Online | CodeConvert",
   "/code-beautifier": "Code Beautifier Online | CodeConvert",

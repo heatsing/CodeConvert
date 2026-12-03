@@ -1,0 +1,55 @@
+{
+  "slug": "apa-citation-generator",
+  "title": "APA Citation Generator",
+  "h1": "APA Citation Generator",
+  "description": "Create an APA 7 reference for a webpage using its author, publication date, title, site name, and URL.",
+  "intro": "Use this free APA 7 citation generator when you need a reference for a specific webpage. For example, if a museum signs a page about its collection, enter the museum as the author. When the author and website name match, the museum’s name appears just once in the finished reference.",
+  "audience": "Students and writers citing webpages in APA Style.",
+  "input": "the byline, date, title, site name, and direct link from the page you read.",
+  "outcome": "a single reference-list entry with the source URL at the end.",
+  "review": "The output uses asterisks to mark the webpage title for italics. In Word or Google Docs, remove the asterisks and italicize the title after pasting.",
+  "bestFor": "Adding a webpage to an APA 7th edition reference list.",
+  "steps": [
+    "On the first line, enter the author’s surname and initials, such as Reed, J., or the organization’s full name.",
+    "On the second line, enter the publication date as year, month and day, such as 2025, March 4. If only the year is shown, enter the year alone.",
+    "Put the webpage title in sentence case on line three, the website name on line four, and the direct URL on line five.",
+    "Select Run Tool and copy the reference. Check the spelling of names and the title against the original page."
+  ],
+  "useCases": [
+    "Credit a museum’s collection page in an art history paper.",
+    "Cite a signed article from a university writing center.",
+    "Reference a government agency’s webpage using the agency as the author.",
+    "Add an undated organization webpage to a class reading list."
+  ],
+  "tips": [
+    "Keep each of the five input lines in place, including blank lines.",
+    "Use the date attached to the specific page. A copyright year in the site footer may cover the whole site.",
+    "Copy the address of the page you read so a reader can find the same material.",
+    "Check italics and hanging indentation in your final document."
+  ],
+  "commonMistakes": [
+    "Entering a personal name in first-name-first order.",
+    "Removing the empty date line and moving the title into its place.",
+    "Pasting a reference-list entry into the body of a paper as an in-text citation."
+  ],
+  "examples": [],
+  "faq": [
+    {
+      "question": "How do I cite a webpage with no author or date?",
+      "answer": "First check whether an organization takes credit for the page. If you find no author, leave line one empty and the reference will start with the title. If the page has no date, leave line two empty and the generator will insert (n.d.)."
+    },
+    {
+      "question": "How do I use the reference for an APA in-text citation?",
+      "answer": "Copy the full entry to the reference list at the end of your paper. In the paragraph where you paraphrase the source, use the author and year. For a webpage by J. Reed published in 2025, you could write (Reed, 2025) or introduce the paraphrase with Reed (2025)."
+    }
+  ],
+  "relatedTools": [],
+  "keywords": [
+    "APA citation generator",
+    "free APA citation generator",
+    "APA 7 citation generator",
+    "APA website citation generator"
+  ],
+  "updatedAt": "2026-12-03",
+  "seoScore": 100
+}

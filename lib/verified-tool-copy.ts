@@ -54,7 +54,8 @@ const descriptions: Record<string, string> = {
   "/text-compare": "shows added and removed lines in two versions of a text.",
   "/phonetic-spelling-tool": "spells Latin letters using NATO phonetic alphabet words.",
   "/roman-numeral-dates": "converts a year or a date in YYYY-MM-DD format into Roman numerals.",
-  "/apa-citation-generator": "formats a website citation from the author, date, page title, site name, and URL you enter.",
+  "/character-remover": "removes every occurrence of the letters, spaces, or symbols you choose.",
+  "/apa-citation-generator": "formats webpage details as an APA 7 reference you can copy into your reference list.",
   "/utm-generator": "adds campaign parameters to a URL. Provide the URL, source, medium, and campaign on separate lines."
 };
 
