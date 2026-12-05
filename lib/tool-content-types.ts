@@ -33,4 +33,5 @@ export type ToolPageContent = {
   keywords: string[];
   updatedAt: string;
   seoScore: number;
+  usage?: string;
 };

@@ -59,6 +59,29 @@ function CodePanel({ label, code }: { label: ReactNode; code: string }) {
   );
 }
 
+function ToolExamples({ examples }: { examples: ToolPageContent["examples"] }) {
+  if (!examples.length) return null;
+  return (
+    <section className="mt-8">
+      <h2 className="text-xl font-black text-slate-950"><SeoContentLabel label="examples" /></h2>
+      <div className="mt-5 space-y-8">
+        {examples.map((example) => (
+          <div key={example.title}>
+            <h3 className="text-base font-black text-slate-950">{example.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{example.description}</p>
+            {example.file && <a href={example.file} download className="mt-2 inline-block font-semibold text-blue-700 underline">Download {example.input}</a>}
+            {example.mode && <p className="mt-2 text-sm font-semibold text-slate-700">Setting: {example.mode}</p>}
+            <div className="mt-4 grid gap-4 lg:grid-cols-2">
+              <CodePanel label={<SeoContentLabel label="input" />} code={example.input} />
+              <CodePanel label={<SeoContentLabel label="output" />} code={example.output} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ToolSeoContent({ title, description, category, content }: ToolSeoContentProps) {
   const capability = getToolCapability(content.slug);
   if (capability.status !== "verified") {
@@ -71,6 +94,23 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           <Link href="/" className="mt-4 inline-block font-semibold text-blue-700 underline">Browse verified tools</Link>
         </div>
       </section>
+    );
+  }
+  if (content.usage) {
+    return (
+      <article className="tool-documentation min-w-0">
+        <h2 className="text-xl font-black text-slate-950">{content.slug === "css-formatter" ? "CSS Formatter online" : `How to use ${title}`}</h2>
+        <p className="mt-3 text-sm leading-6">{content.intro}</p>
+        <p className="mt-3 text-sm leading-6">{content.usage}</p>
+        <ToolExamples examples={content.examples} />
+        {content.faq.map(({ question, answer }) => (
+          <section key={question} className="mt-6">
+            <h2 className="text-lg font-black text-slate-950">{question}</h2>
+            <p className="mt-2 text-sm leading-6">{answer}</p>
+          </section>
+        ))}
+        <WorkflowNote slug={content.slug} />
+      </article>
     );
   }
   const faqs = content.faq.length > 0 ? content.faq : buildToolFaqs(title, getCategoryLabel(category));
@@ -105,25 +145,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           </div>
         </section>
 
-        {content.examples.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-black text-slate-950"><SeoContentLabel label="examples" /></h2>
-            <div className="mt-5 space-y-8">
-              {content.examples.map((example) => (
-                <div key={example.title}>
-                  <h3 className="text-base font-black text-slate-950">{example.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{example.description}</p>
-                  {example.file && <a href={example.file} download className="mt-2 inline-block font-semibold text-blue-700 underline">Download {example.input}</a>}
-                  {example.mode && <p className="mt-2 text-sm font-semibold text-slate-700">Setting: {example.mode}</p>}
-                  <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                    <CodePanel label={<SeoContentLabel label="input" />} code={example.input} />
-                    <CodePanel label={<SeoContentLabel label="output" />} code={example.output} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <ToolExamples examples={content.examples} />
 
         <section className="mt-8">
           <h2 className="text-xl font-black text-slate-950">Common Use Cases</h2>

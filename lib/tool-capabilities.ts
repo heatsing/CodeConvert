@@ -1,9 +1,26 @@
 import examples from "../data/verified-tool-examples.json" with { type: "json" };
-import contentSlugs from "../data/tool-content-manifest.json" with { type: "json" };
+
 
 export type ToolStatus = "verified" | "limited" | "unavailable" | "unreviewed";
 export type ToolCapability = { status: ToolStatus; discoverable: boolean; indexable: boolean; reason: string };
-const reviewedContent = new Set<string>(contentSlugs);
+// These live workspaces perform the same conversion as their preferred search URL.
+const equivalentTools: Record<string, string> = {
+  "html-beautifier": "html-formatter",
+  "javascript-beautifier": "javascript-formatter",
+  "less-formatter": "less-beautifier",
+  "markdown-beautifier": "markdown-formatter",
+  "markdown-table-generator": "csv-to-markdown",
+  "phonetic-spelling-tool": "nato-phonetic-alphabet-translator",
+  "remove-text-formatting": "plain-text-converter",
+  "scss-beautifier": "scss-formatter",
+  "typescript-beautifier": "typescript-formatter",
+  "yaml-beautifier": "yaml-formatter"
+};
+
+export function canonicalToolSlug(slug: string) {
+  return Object.hasOwn(equivalentTools, slug) ? equivalentTools[slug] : slug;
+}
+
 const limited: Record<string, string> = {
   "code-converter": "Creates a migration worksheet; automatic code translation is not available.",
   "code-generator": "Creates a fixed starter template; it does not implement a requested program.",
@@ -21,8 +38,8 @@ export function getToolCapability(path: string): ToolCapability {
   if (Object.hasOwn(limited, slug)) return { status: "limited", discoverable: false, indexable: false, reason: limited[slug] };
   const unavailableReason = unavailableToolReason(slug.replace(/-/g, " "));
   if (unavailableReason) return { status: "unavailable", discoverable: false, indexable: false, reason: unavailableReason };
-  if (Object.hasOwn(examples, slug) && (examples as Record<string, unknown[]>)[slug].length > 0) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has executable acceptance examples." };
-  if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has browser fixture coverage." };
+  if (Object.hasOwn(examples, slug) && (examples as Record<string, unknown[]>)[slug].length > 0) return { status: "verified", discoverable: true, indexable: canonicalToolSlug(slug) === slug, reason: "Local processing has executable acceptance examples." };
+  if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: canonicalToolSlug(slug) === slug, reason: "Local processing has browser fixture coverage." };
   if (slug !== "unicode-to-text-converter" && /-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: "This conversion is not implemented. No processed result is available." };
   return { status: "unreviewed", discoverable: false, indexable: false, reason: "This tool has not passed the current acceptance checks and is not included in the recommended directory." };
 }

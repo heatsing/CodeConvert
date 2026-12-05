@@ -1,4 +1,4 @@
-import { getToolCapability } from "../lib/tool-capabilities.ts";
+import { canonicalToolSlug, getToolCapability } from "../lib/tool-capabilities.ts";
 const baseUrl = (process.env.SEO_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 
 function values(xml, tag) {
@@ -77,8 +77,19 @@ for (const path of new Set(homepageLinks)) {
   if (!getToolCapability(path).discoverable) failures.push(`${path}: unaccepted tool appears on homepage`);
   const response = await fetch(new URL(path, baseUrl), { redirect: "manual" });
   if (!response.ok) failures.push(`${path}: homepage link returned ${response.status}`);
-  await response.body?.cancel();
+  const slug = path.slice(1);
+  const preferred = new URL("/" + canonicalToolSlug(slug), "https://codeconvert.net").href;
+  if (canonicalToolSlug(slug) !== slug) {
+    const html = await response.text();
+    if (!html.includes(`rel="canonical" href="${preferred}"`) || !urls.includes(preferred)) failures.push(`${path}: preferred URL must be canonical and in sitemap`);
+    if (urls.includes("https://codeconvert.net" + path) || /<meta name="(?:robots|googlebot)" content="[^"]*noindex/.test(html)) failures.push(`${path}: duplicate URL must consolidate on its preferred page`);
+  } else {
+    if (!urls.includes(preferred)) failures.push(`${path}: public primary tool is missing from sitemap`);
+    await response.body?.cancel();
+  }
 }
+const mixedCase = await fetch(new URL("/JSON-Formatter?test=one&test=two", baseUrl), { redirect: "manual" });
+if (mixedCase.status !== 308 || new URL(mixedCase.headers.get("location") || "/", baseUrl).href !== baseUrl + "/json-formatter?test=one&test=two") failures.push("Mixed-case tool URLs must redirect permanently and preserve query values.");
 const jsonToolRedirect = await fetch(new URL("/json-to-xml", baseUrl), { redirect: "manual" });
 if (jsonToolRedirect.status !== 308 || jsonToolRedirect.headers.get("location") !== "/json-to-any?format=xml") failures.push("/json-to-xml: expected a permanent redirect to JSON to Any in XML mode.");
 const base64Redirect = await fetch(new URL("/base64-to-json", baseUrl), { redirect: "manual" });

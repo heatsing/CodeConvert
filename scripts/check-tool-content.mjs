@@ -3,6 +3,7 @@ import { basename, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { browserVerifiedTools, getToolCapability } from "../lib/tool-capabilities.ts";
 import examples from "../data/verified-tool-examples.json" with { type: "json" };
+import compactGuides from "../data/compact-tool-guides.json" with { type: "json" };
 import contentManifest from "../data/tool-content-manifest.json" with { type: "json" };
 
 const contentDirectory = join(process.cwd(), "data", "tools");
@@ -40,10 +41,16 @@ for (const [slug, entries] of Object.entries(examples)) {
     if (/Review case:|Review note:|The processed result appears here\./.test(`${example.input}\n${example.output}`)) errors.push(`${slug}: fabricated example annotations detected.`);
   }
 }
+for (const [slug, guide] of Object.entries(compactGuides)) {
+  if (!getToolCapability(slug).discoverable || knownSlugs.includes(slug)) errors.push(slug + ": unexpected compact tool guide.");
+  for (const field of ["description", "usage", "question", "answer"]) {
+    if (typeof guide[field] !== "string" || !guide[field].trim()) errors.push(slug + ": incomplete tool guide.");
+  }
+}
 if (errors.length) {
   errors.forEach((error) => console.error(`Error: ${error}`));
   process.exit(1);
 }
 console.log(`Checked ${pages.length} content files and ${Object.keys(examples).length} tools with executable examples.`);
-console.log(`${pages.filter((page) => getToolCapability(page.slug).indexable).length} indexable tool pages share the verified capability registry.`);
+console.log(`${[...knownSlugs, ...Object.keys(compactGuides)].filter((slug) => getToolCapability(slug).indexable).length} indexable tool pages share the verified capability registry.`);
 console.log("Example outputs are checked against real processors by npm test; unverified pages do not publish example outputs.");

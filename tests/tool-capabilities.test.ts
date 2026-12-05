@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readdirSync } from "node:fs";
-import { browserVerifiedTools, getToolCapability, isDiscoverableTool, unavailableToolReason } from "../lib/tool-capabilities.ts";
+import compactGuides from "../data/compact-tool-guides.json" with { type: "json" };
+import { browserVerifiedTools, canonicalToolSlug, getToolCapability, isDiscoverableTool, unavailableToolReason } from "../lib/tool-capabilities.ts";
 import { directoryTools } from "../lib/home-tools.ts";
 import examples from "../data/verified-tool-examples.json" with { type: "json" };
 import contentSlugs from "../data/tool-content-manifest.json" with { type: "json" };
@@ -23,7 +24,11 @@ test("every promoted directory tool has executable text examples or browser fixt
     const slug = tool.href.slice(1);
     assert.ok(Object.hasOwn(examples, slug) || browserVerifiedTools.has(slug), slug);
     assert.equal(unavailableToolReason(tool.name), null, slug);
-    if (getToolCapability(slug).indexable) assert.ok(contentSlugs.includes(slug), slug);
+    assert.ok(contentSlugs.includes(slug) || Object.hasOwn(compactGuides, slug), "Missing public tool guide for " + slug);
+    const primary = canonicalToolSlug(slug);
+    assert.equal(getToolCapability(slug).indexable, primary === slug);
+    assert.ok(getToolCapability(primary).indexable, primary);
+    assert.ok(accepted.some((entry) => entry.href === "/" + primary), primary);
   }
   for (const slug of Object.keys(examples)) assert.ok(directoryTools.some((tool) => tool.href === `/${slug}`), `Example has no public route: ${slug}`);
 });

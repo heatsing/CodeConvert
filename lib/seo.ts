@@ -3,6 +3,8 @@ import { createElement } from "react";
 import { getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
 import type { OnlineTool } from "@/lib/online-tools";
 import { intentKeywords, keywordVariants, uniqueKeywords } from "@/lib/seo-keywords";
+import { canonicalToolSlug } from "./tool-capabilities.ts";
+import { getCompactToolGuide } from "./compact-tool-guides.ts";
 import { siteAvailableLanguages, siteIconUrl, siteLogoUrl, siteOpenGraphLocale, siteUrl } from "@/lib/site";
 import {
   getCoreToolHeader,
@@ -183,17 +185,19 @@ export function buildToolMetadata(tool: ToolConfig): Metadata {
 }
 
 export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
+  const slug = tool.href.slice(1);
+  const canonical = canonicalToolSlug(slug);
   const isCssFormatter = tool.href === "/css-formatter";
   const title = directoryMetaTitles[tool.href] ?? getDirectoryToolHeader(tool).title;
   const description = isCssFormatter
     ? "CSS Formatter online. Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing."
-    : tool.href === "/text-compare" ? "Compare two texts line by line. Paste both versions to see added and removed lines, then copy or download the differences." : buildDirectoryMetaDescription(tool);
+    : tool.href === "/text-compare" ? "Compare two texts line by line. Paste both versions to see added and removed lines, then copy or download the differences." : (getCompactToolGuide(slug)?.description ?? buildDirectoryMetaDescription(tool));
 
   return buildMetadata({
     title,
     description,
-    path: tool.href,
-    robots: robotsForIndexablePage(shouldIndexDirectoryTool(tool)),
+    path: "/" + canonical,
+    robots: robotsForIndexablePage(canonical !== slug || shouldIndexDirectoryTool(tool)),
     keywords: uniqueKeywords([
       ...keywordVariants(tool.name),
       ...intentKeywords(tool.name, tool.category, getCategoryLabel(tool.category)),

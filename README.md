@@ -184,13 +184,12 @@ See [operations and recovery](docs/operations.md) for release checks, rollback i
 
 ## Adding Programmatic SEO Content
 
-Indexable tool pages read their long-form content from `data/tools/<slug>.json`. To add or promote a page:
+Public tools use an entry in `data/compact-tool-guides.json` or a longer guide in `data/tools/<slug>.json`. Keep one source per slug. Compact guides have a description, instructions, a specific question and answer, and the date of the last substantive change.
 
-1. Add the tool to the existing tool catalog so its current URL and workspace continue to work.
-2. Copy an existing JSON file in `data/tools` and rename it to the exact page slug.
-3. Write an independent introduction, audience, input, outcome, review guidance, examples, tips, FAQs, and related tool list.
-4. Add the slug to the indexable set in `lib/seo-quality.ts` only after the content is complete.
-5. Run `npm run seo:check`, followed by the normal lint, type, and build checks.
+1. Register the workspace in the tool catalog.
+2. Verify the tool with executable examples or browser fixtures and add its guide.
+3. For an equivalent workspace, specify its preferred URL in `lib/tool-capabilities.ts`. The sitemap includes the preferred page.
+4. Run `npm run build:verified` to check the guides, metadata, canonical links and sitemap together.
 
 The page component does not need to be copied or edited. `app/[slug]/page.tsx` loads the JSON during static rendering and passes it into the existing visual components.
 

@@ -1,3 +1,4 @@
+import compactGuides from "../data/compact-tool-guides.json" with { type: "json" };
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -317,7 +318,7 @@ let skipped = 0;
 
 for (const slug of slugs) {
   const outputPath = join(outputDirectory, `${slug}.json`);
-  if (!force && existsSync(outputPath)) {
+  if (Object.hasOwn(compactGuides, slug) || (!force && existsSync(outputPath))) {
     skipped += 1;
     continue;
   }

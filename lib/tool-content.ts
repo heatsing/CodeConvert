@@ -1,4 +1,5 @@
 import "server-only";
+import { getCompactToolGuide } from "./compact-tool-guides.ts";
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -81,7 +82,15 @@ export function getToolPageContent(
   const path = join(contentDirectory, `${slug}.json`);
   const examples = Object.hasOwn(verifiedExamples, slug) && getToolCapability(slug).status === "verified"
     ? (verifiedExamples as Record<string, ToolContentExample[]>)[slug] : [];
-  if (!existsSync(path)) return { ...fallbackContent(slug, title, description, category), examples };
+  if (!existsSync(path)) {
+    const fallback = fallbackContent(slug, title, description, category);
+    const guide = getCompactToolGuide(slug);
+    if (!guide) return { ...fallback, examples };
+    return {
+      ...fallback, description: guide.description, intro: guide.description, usage: guide.usage, examples,
+      faq: [{ question: guide.question, answer: guide.answer }]
+    };
+  }
 
   const parsed: unknown = JSON.parse(readFileSync(path, "utf8"));
   if (!isToolPageContent(parsed)) {

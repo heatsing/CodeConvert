@@ -1,0 +1,625 @@
+{
+  "a1z26-cipher-decoder": {
+    "description": "Decode number puzzles that use A=1 through Z=26. Separate letters with spaces or hyphens and words with a slash.",
+    "usage": "For a two-word puzzle, enter the letter numbers in order and place / where the word changes. Each number produces one uppercase English letter.",
+    "question": "Why is 27 rejected?",
+    "answer": "The alphabet ends at 26. To mark a new word, use / between the two groups.",
+    "updatedAt": "2026-12-06"
+  },
+  "angular-formatter": {
+    "description": "Indent Angular templates with structural directives and interpolation expressions.",
+    "usage": "Paste the template markup, including any *ngIf directives and double-brace bindings. Run the formatter and check the nesting of elements inside each directive.",
+    "question": "Can I paste the component class here?",
+    "answer": "Use the Angular template for this page. Put the TypeScript class in the TypeScript Formatter separately.",
+    "updatedAt": "2026-12-06"
+  },
+  "base32-decode": {
+    "description": "Read UTF-8 text encoded with the standard Base32 alphabet, with or without trailing padding.",
+    "usage": "Paste the entire encoded value. Lowercase letters are accepted. Keep any equals signs at the end of the input.",
+    "question": "Why does a value containing 0 or 1 fail?",
+    "answer": "Standard Base32 uses A–Z and 2–7. Base32hex has a different alphabet and needs its own decoder.",
+    "updatedAt": "2026-12-06"
+  },
+  "base58-decode": {
+    "description": "Decode Base58 text using the Bitcoin alphabet and read the recovered UTF-8 characters.",
+    "usage": "Copy the characters exactly, keeping uppercase and lowercase distinct. Run the decoder and inspect the recovered text.",
+    "question": "Can I inspect an arbitrary binary payload here?",
+    "answer": "The output expects UTF-8 text. A Base58 value containing other bytes can be valid Base58 and still fail the text conversion.",
+    "updatedAt": "2026-12-06"
+  },
+  "base64-decode": {
+    "description": "Decode Base64 as UTF-8 and recover text such as accented letters, newlines and emoji.",
+    "usage": "Paste the encoded text without the data URL prefix. Copy the decoded characters to an editor that preserves whitespace when you need to compare the result byte for byte.",
+    "question": "Can I use this to preview an image stored in Base64?",
+    "answer": "This decoder expects text. An encoded image holds binary data and needs an image viewer.",
+    "updatedAt": "2026-12-06"
+  },
+  "base64-encode-and-decode": {
+    "description": "Encode a text message as Base64 or decode a Base64 value back to UTF-8 in the same workspace.",
+    "usage": "Choose Encode for ordinary text and Decode for a Base64 value. To check a round trip, copy the output into Input and select the opposite direction.",
+    "question": "Why does my decoded output start or end with a space?",
+    "answer": "Leading and trailing whitespace can be part of the original message. It is encoded along with its other characters.",
+    "updatedAt": "2026-12-06"
+  },
+  "binary-code-translator": {
+    "description": "Translate between text and eight-bit binary groups representing its UTF-8 bytes.",
+    "usage": "Paste byte groups such as 01001000 01101001 to read the word Hi. Enter ordinary text to go the other way. Each UTF-8 byte produces its own eight-digit group.",
+    "question": "How can I encode literal text that already looks like binary?",
+    "answer": "Use Text to Binary for that case. This translator interprets a sequence of complete binary bytes as encoded input.",
+    "updatedAt": "2026-12-06"
+  },
+  "caesar-cipher-decoder": {
+    "description": "Decode a Caesar cipher by supplying the original letter shift and the encrypted message.",
+    "usage": "Put the shift, from 0 to 25, on the first line. Paste the message on the next line. The decoder shifts English letters backward and wraps at the ends of the alphabet.",
+    "question": "Which shift should I enter for Khoor?",
+    "answer": "Use 3 to recover Hello. Uppercase and lowercase letters keep their case.",
+    "updatedAt": "2026-12-06"
+  },
+  "camelcase-converter": {
+    "description": "Turn a phrase or identifier into lower camel case for a variable or property name.",
+    "usage": "Paste one identifier or phrase. Word boundaries can come from separators, a lowercase-to-uppercase change or the end of an acronym.",
+    "question": "What happens to an acronym such as HTTP?",
+    "answer": "The converter treats it as a word. For example, parseHTTPResponse becomes parseHttpResponse.",
+    "updatedAt": "2026-12-06"
+  },
+  "code-beautifier": {
+    "description": "Beautify compact JavaScript source so that callbacks, expressions and object literals are easier to inspect.",
+    "usage": "Paste a snippet in its original form. Compare nesting around each callback and check whether the new line breaks make the return value easier to follow.",
+    "question": "Will beautifying recover original variable names?",
+    "answer": "Formatting can make structure visible. Names shortened by a minifier cannot be reconstructed from indentation.",
+    "updatedAt": "2026-12-06"
+  },
+  "code-formatter": {
+    "description": "Format JavaScript snippets for a README, code review or bug report with consistent source layout.",
+    "usage": "Paste the complete snippet, including opening and closing braces. After formatting, check the example in its original JavaScript environment before publishing it.",
+    "question": "Which language does this workspace format?",
+    "answer": "This general code workspace uses the JavaScript parser. Use the TypeScript, HTML or CSS formatter for those file types.",
+    "updatedAt": "2026-12-06"
+  },
+  "copy-and-paste-symbols": {
+    "description": "Copy individual arrows, check marks, math signs and currency symbols as Unicode text.",
+    "usage": "Choose a group, then select the symbol you need. Paste it into your document after the copy confirmation appears.",
+    "question": "Why does the same symbol look different in another app?",
+    "answer": "The destination font draws the character. Try a font that includes that symbol if you see an empty box.",
+    "updatedAt": "2026-12-06"
+  },
+  "css-beautifier": {
+    "description": "Expand densely packed CSS rules so selectors and declarations are easy to read side by side.",
+    "usage": "Paste the compact stylesheet. Check quoted content strings and declaration boundaries in the formatted copy, especially when a string contains a semicolon or brace.",
+    "question": "Does it rename classes or remove unused rules?",
+    "answer": "Beautifying changes source layout. Selector names and rules remain available for review.",
+    "updatedAt": "2026-12-06"
+  },
+  "css-formatter": {
+    "description": "Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing.",
+    "usage": "Paste the CSS rules, including any media queries. Run the formatter and check the grouping of declarations before returning the stylesheet to your project.",
+    "question": "What happens to semicolons inside quoted CSS content?",
+    "answer": "A quoted value is parsed as a string. The semicolon inside it remains part of the content.",
+    "updatedAt": "2026-12-06"
+  },
+  "csv-to-json": {
+    "description": "Convert CSV records into a JSON array using the header row for field names. Text values retain leading zeros.",
+    "usage": "Paste the header row and data rows together. Quote fields containing commas or line breaks. Every row must have the same number of fields as the header.",
+    "question": "Why does the converter reject two columns with the same name?",
+    "answer": "Each field becomes an object key. Duplicate headers would map two values to the same key, so give each column its own name before converting.",
+    "updatedAt": "2026-12-06"
+  },
+  "date-to-unix": {
+    "description": "Convert an ISO date or a timestamp with a time zone to whole Unix seconds.",
+    "usage": "Enter a date as YYYY-MM-DD for midnight UTC. For a time of day, include Z or an explicit offset so that the timestamp identifies a single instant.",
+    "question": "How do I compare the result with JavaScript time?",
+    "answer": "JavaScript Date timestamps use milliseconds. Multiply the whole seconds shown here by 1,000 to compare values at second precision.",
+    "updatedAt": "2026-12-06"
+  },
+  "dot-case-converter": {
+    "description": "Convert a phrase or identifier into lowercase words separated by periods.",
+    "usage": "Paste the words for a dotted label, such as a configuration key. Check the word boundaries before inserting the result into a configuration file.",
+    "question": "Does this create a nested configuration object?",
+    "answer": "It returns the dotted name as text. The software reading the name decides how a dot is interpreted.",
+    "updatedAt": "2026-12-06"
+  },
+  "duplicate-line-remover": {
+    "description": "Keep the first occurrence of each distinct line of text and remove later identical lines.",
+    "usage": "Paste one entry per line. The result follows the order of first appearance, which is useful when an exported list already has a meaningful sequence.",
+    "question": "Why are two similar lines both still present?",
+    "answer": "Comparison uses the full line. Differences in letter case or surrounding spaces can keep both entries.",
+    "updatedAt": "2026-12-06"
+  },
+  "duplicate-word-finder": {
+    "description": "Find words repeated in a passage and inspect their occurrence counts.",
+    "usage": "Paste the paragraph or draft and run the search. Review the words that occur several times before deciding whether a repetition is intentional.",
+    "question": "Does it edit the original paragraph?",
+    "answer": "The result reports repeated words. You can revise the draft yourself after checking them in context.",
+    "updatedAt": "2026-12-06"
+  },
+  "em-dash-remover": {
+    "description": "Replace each em dash in a passage with a plain hyphen and preserve en dashes in ranges.",
+    "usage": "Paste a paragraph containing the long dash. Review the punctuation and spacing around each replacement before copying the edited text.",
+    "question": "Will a year range such as 2024–2026 change?",
+    "answer": "The shorter en dash in that range stays in place. Only the em dash character is replaced.",
+    "updatedAt": "2026-12-06"
+  },
+  "find-and-replace-text": {
+    "description": "Replace all exact occurrences of a word, phrase or literal character sequence in pasted text.",
+    "usage": "Paste the passage in the input box. In Find and Replace, enter the search text on the first line and the replacement on the second. Leave the replacement empty to delete matching text.",
+    "question": "Are dots and brackets treated as regex syntax?",
+    "answer": "The search is literal and case-sensitive. A dot matches a dot and a bracket matches that bracket.",
+    "updatedAt": "2026-12-06"
+  },
+  "graphql-formatter": {
+    "description": "Format GraphQL query text so nested fields, arguments and variable declarations are easier to review.",
+    "usage": "Paste the query or operation, including any variable definitions. Compare the shape of the requested fields with the response your application expects.",
+    "question": "Will it send the query or check field names against my schema?",
+    "answer": "Formatting uses the query text locally. Send the query to your own GraphQL service to check it against that service's schema.",
+    "updatedAt": "2026-12-06"
+  },
+  "hex-to-text": {
+    "description": "Read hexadecimal byte pairs as UTF-8 text, including accented letters and emoji.",
+    "usage": "Paste complete pairs such as 48 69, with or without spaces. Two hex digits represent one byte. A character outside ASCII can span several bytes.",
+    "question": "Why can a valid-looking hex string fail?",
+    "answer": "A trailing half-byte or a byte sequence that cannot be decoded as UTF-8 produces an error. Check the source encoding.",
+    "updatedAt": "2026-12-06"
+  },
+  "html-beautifier": {
+    "description": "Indent nested HTML markup so that opening tags, child elements and attributes are easier to review.",
+    "usage": "Paste the HTML source and compare the indented elements with the original structure. The output panel displays markup as text.",
+    "question": "Can I compact the markup again?",
+    "answer": "HTML Formatter also has a Minify mode for creating a compact copy.",
+    "updatedAt": "2026-12-06"
+  },
+  "html-decode": {
+    "description": "Decode HTML entities into readable text, including named references and numeric character codes.",
+    "usage": "Paste a string containing references such as &amp; or &#169;. Run the decoder once and copy the resulting characters from Output.",
+    "question": "Why did doubly encoded input still contain an entity?",
+    "answer": "One run decodes one layer. For instance, a doubly escaped ampersand needs a second pass if you want the underlying character.",
+    "updatedAt": "2026-12-06"
+  },
+  "html-formatter": {
+    "description": "Indent HTML markup or use Minify mode to create a compact copy of a document or fragment.",
+    "usage": "Choose the output mode and paste your source. Check inline text around tags such as strong or a so that adjacent words still read correctly.",
+    "question": "Does the output execute embedded scripts?",
+    "answer": "The workspace displays the resulting markup as source text. Preview the page in your own project to check rendering.",
+    "updatedAt": "2026-12-06"
+  },
+  "html-to-markdown": {
+    "description": "Convert HTML headings, paragraphs, lists and links into Markdown that you can edit as plain text.",
+    "usage": "Paste the HTML source of the passage you want. Compare link destinations and list nesting after conversion, then preview the Markdown in its destination editor.",
+    "question": "Will CSS and page layout be reproduced?",
+    "answer": "Markdown represents document structure. Styling and positioning from the original webpage need separate handling.",
+    "updatedAt": "2026-12-06"
+  },
+  "invisible-text-generator": {
+    "description": "Generate a chosen number of zero-width space characters and copy them as text.",
+    "usage": "Enter a whole number from 1 to 1,000. Run the tool and copy the output. The character count helps confirm the length even though the output looks blank.",
+    "question": "Which invisible character is generated?",
+    "answer": "Each character is U+200B ZERO WIDTH SPACE. It differs from an ordinary space and a nonbreaking space.",
+    "updatedAt": "2026-12-06"
+  },
+  "javascript-beautifier": {
+    "description": "Expand compact JavaScript into readable statements for code review.",
+    "usage": "Paste the source and inspect the indentation around object literals, callbacks and nested expressions. The formatter parses the code without running it.",
+    "question": "Will formatting test my program?",
+    "answer": "Use your normal tests for behavior. The output is a reformatted copy of the source.",
+    "updatedAt": "2026-12-06"
+  },
+  "javascript-formatter": {
+    "description": "Format JavaScript functions, arrays and object literals without executing the source.",
+    "usage": "Paste a complete JavaScript expression or program. Read string literals alongside the surrounding punctuation after formatting, particularly where a URL contains two slashes.",
+    "question": "Do slashes inside a URL start a comment?",
+    "answer": "Inside a quoted string they are part of the URL. The formatter parses the surrounding JavaScript before laying it out.",
+    "updatedAt": "2026-12-06"
+  },
+  "javascript-minifier": {
+    "description": "Minify JavaScript source for a smaller text representation and copy the resulting program.",
+    "usage": "Paste a working source snippet. Save a readable original and run the minified version in the same tests and build environment before distributing it.",
+    "question": "Can minification replace a project bundler?",
+    "answer": "A snippet can be minified here. Resolving imports and assembling multiple modules belong to the project build.",
+    "updatedAt": "2026-12-06"
+  },
+  "javascript-validator": {
+    "description": "Check whether JavaScript source parses and see a syntax error when it fails.",
+    "usage": "Paste a script or module, then run the syntax check. When parsing fails, use the reported location to inspect the surrounding brackets, quotes or declarations.",
+    "question": "Will a successful check catch an undefined variable?",
+    "answer": "A name can be syntactically valid and still fail at runtime. The validator parses your source without executing it.",
+    "updatedAt": "2026-12-06"
+  },
+  "json-formatter": {
+    "description": "Format valid JSON with indentation or choose Minify to produce compact JSON while preserving numeric tokens.",
+    "usage": "Paste the entire object, array or value. Run Format for a readable copy, then use Minify if the destination expects one compact line. Compare large identifiers with the input.",
+    "question": "Will a 17-digit identifier be rounded?",
+    "answer": "The formatter validates the JSON and formats the original number tokens. The large-identifier example below lets you check that behavior directly.",
+    "updatedAt": "2026-12-06"
+  },
+  "json-stringify-text": {
+    "description": "Quote plain text as a JSON string, escaping quotes, backslashes and line breaks.",
+    "usage": "Enter the actual text, including any newlines you want to preserve. Copy the entire result, with its outer double quotes, when inserting it as a JSON string value.",
+    "question": "What happens if I paste a JSON object?",
+    "answer": "The input is treated as text. Braces and field names become characters inside the resulting string.",
+    "updatedAt": "2026-12-06"
+  },
+  "json-unstringifier": {
+    "description": "Decode a quoted JSON string and recover its original text, line breaks and quotation marks.",
+    "usage": "Paste one valid JSON string with its outer double quotes. Run the tool to interpret its escapes once. The output can be pasted directly into a text editor.",
+    "question": "Why is a JSON object rejected?",
+    "answer": "The input must be a string value. Use JSON Formatter to inspect an object or array.",
+    "updatedAt": "2026-12-06"
+  },
+  "json-validator": {
+    "description": "Check JSON syntax and inspect an indented copy of a valid value. Errors identify input that the parser could not accept.",
+    "usage": "Paste a complete document, including outer braces or brackets. Check quotes, commas and escaping near a reported error before running it again.",
+    "question": "Does valid JSON also meet my API schema?",
+    "answer": "Syntax validation confirms that the document parses. An API can additionally require particular keys or value types.",
+    "updatedAt": "2026-12-06"
+  },
+  "json-viewer": {
+    "description": "Display compact JSON with indentation so that keys, arrays and nested objects are easier to follow.",
+    "usage": "Paste the raw JSON, run the viewer and trace a value starting from its enclosing object or array. Use the formatted copy when discussing the structure with a teammate.",
+    "question": "Can I paste a JavaScript object literal with unquoted keys?",
+    "answer": "Use JSON syntax with double-quoted keys and strings. JavaScript-only features can prevent the value from parsing.",
+    "updatedAt": "2026-12-06"
+  },
+  "jwt-decode": {
+    "description": "Read the header and payload of a JSON Web Token as JSON and inspect its signature segment.",
+    "usage": "Paste a compact token with three dot-separated parts. Read the decoded header and claims as unverified text. Use your application's verifier for access decisions.",
+    "question": "Does a decoded expiry or issuer prove the token is valid?",
+    "answer": "Those fields are claims from the token. Decoding alone does not authenticate the signature, issuer, audience or expiration.",
+    "updatedAt": "2026-12-06"
+  },
+  "kebab-case-converter": {
+    "description": "Convert words and mixed-case identifiers to lowercase kebab-case with hyphen separators.",
+    "usage": "Enter a label such as ReleaseNotes or release_notes and inspect the resulting word breaks. Paste the result where a single hyphenated name is expected.",
+    "question": "How does this differ from subtracting two names in code?",
+    "answer": "The output is a text label. Whether a hyphen is valid in an identifier depends on the destination language.",
+    "updatedAt": "2026-12-06"
+  },
+  "less-formatter": {
+    "description": "Format LESS source while retaining variables, nested selectors and mixins.",
+    "usage": "Paste the stylesheet before compilation. Review indented declarations inside nested blocks, especially selectors using the parent reference ampersand.",
+    "question": "Does the result contain compiled CSS?",
+    "answer": "The result stays in LESS syntax. Compile it with the project's LESS compiler when you need CSS.",
+    "updatedAt": "2026-12-06"
+  },
+  "markdown-beautifier": {
+    "description": "Normalize Markdown spacing, list markers and indentation for a more consistent source document.",
+    "usage": "Paste a Markdown passage including any fenced code blocks. Compare the source and preview the result in the Markdown renderer you use for publishing.",
+    "question": "Does this produce a rendered webpage?",
+    "answer": "The output is Markdown source. Use Markdown to HTML if you need HTML markup.",
+    "updatedAt": "2026-12-06"
+  },
+  "markdown-formatter": {
+    "description": "Normalize Markdown headings, lists and fenced blocks for a consistent source document.",
+    "usage": "Paste the complete Markdown fragment, including opening and closing fences. Inspect indentation beneath list items, then render the result in your usual Markdown editor.",
+    "question": "How do I format Markdown that contains JSX components?",
+    "answer": "Use an MDX formatter for a document containing component markup. This workspace targets ordinary Markdown.",
+    "updatedAt": "2026-12-06"
+  },
+  "markdown-table-generator": {
+    "description": "Build a Markdown table from comma-separated rows, with the first row as column names.",
+    "usage": "Paste the header row followed by data rows of the same width. Quote a field that contains a comma so that it remains a single cell.",
+    "question": "Where does the Markdown separator row come from?",
+    "answer": "The generator inserts it below your headers. Include only column names and data in the CSV input.",
+    "updatedAt": "2026-12-06"
+  },
+  "markdown-to-html": {
+    "description": "Convert Markdown headings, links, lists and emphasis into HTML source.",
+    "usage": "Paste Markdown as you would write it in a text editor. Read the generated tags to check structure and link targets before copying them into a page.",
+    "question": "What happens to HTML tags typed directly into Markdown?",
+    "answer": "Raw embedded HTML is escaped as text. Markdown syntax such as a pair of asterisks is converted into the corresponding HTML markup.",
+    "updatedAt": "2026-12-06"
+  },
+  "md5-hash-generator": {
+    "description": "Compute the 32-character MD5 digest of a text sample for comparison with a legacy checksum.",
+    "usage": "Paste exactly the text used to produce the reference digest. Include a final newline only if it was present in the original input.",
+    "question": "Why does my file checksum differ from the result?",
+    "answer": "This tool hashes the UTF-8 bytes of text. A file can contain a different encoding, a byte-order mark or different line endings.",
+    "updatedAt": "2026-12-06"
+  },
+  "minify-json": {
+    "description": "Compact a JSON document by removing formatting whitespace while preserving its values.",
+    "usage": "Paste valid JSON. Review quoted text and large numeric identifiers in the result. Spaces inside strings remain part of those strings.",
+    "question": "Will it remove comments or trailing commas?",
+    "answer": "Input must already be valid JSON. Correct syntax errors before creating the compact version.",
+    "updatedAt": "2026-12-06"
+  },
+  "morse-code-translator": {
+    "description": "Translate English letters and digits into Morse code, or turn a sequence of dots and dashes back into text.",
+    "usage": "Enter words to encode, or enter Morse with spaces between letters and a slash between words. The tool selects the direction from the input.",
+    "question": "How can I keep SOS and 12 as separate words?",
+    "answer": "Use SOS 12 when encoding, and keep the slash separating their Morse sequences when decoding.",
+    "updatedAt": "2026-12-06"
+  },
+  "nato-phonetic-alphabet-translator": {
+    "description": "Spell English letters using NATO alphabet words for reading a name or identifier aloud.",
+    "usage": "Enter the name or reference, then read the resulting words in order. Digits and punctuation are carried into the spelling sequence.",
+    "question": "What does the letter J become?",
+    "answer": "J becomes Juliett. Capital and lowercase letters use the same spelling word.",
+    "updatedAt": "2026-12-06"
+  },
+  "online-notepad": {
+    "description": "Write a plain-text note with browser-local autosave and download a text copy.",
+    "usage": "Type directly in Notes. Reopening the page in the same browser profile restores the draft when local storage is available. Download a copy before clearing the browser's site data.",
+    "question": "Will the draft appear on a second device?",
+    "answer": "The draft stays in this browser profile. Use Download to move a copy to another device.",
+    "updatedAt": "2026-12-06"
+  },
+  "online-sentence-counter": {
+    "description": "Count sentences in English text using sentence boundaries instead of counting punctuation marks.",
+    "usage": "Paste the passage with its original punctuation. Run the counter and inspect passages with dialogue, abbreviations or fragmented lines if you need an editorial count.",
+    "question": "Is every line break a new sentence?",
+    "answer": "The tool uses English sentence segmentation. A visual line break alone does not prescribe the sentence count.",
+    "updatedAt": "2026-12-06"
+  },
+  "pascalcase-converter": {
+    "description": "Build a PascalCase name from a phrase or an existing identifier for a class, type or component.",
+    "usage": "Enter the words for one name, then inspect the first letter of each word. Both the first word and later words begin with capitals.",
+    "question": "How is this different from camelCase?",
+    "answer": "PascalCase starts with a capital letter. Lower camel case starts with a lowercase word.",
+    "updatedAt": "2026-12-06"
+  },
+  "phonetic-spelling-tool": {
+    "description": "Spell a name letter by letter with radio alphabet words such as Alfa, Bravo and Charlie.",
+    "usage": "Enter the letters you want someone to hear clearly. Read each returned word in sequence, keeping any digits in their original order.",
+    "question": "Does this show how a name is pronounced?",
+    "answer": "It spells the letters of the name using NATO alphabet words. It does not transcribe its spoken syllables.",
+    "updatedAt": "2026-12-06"
+  },
+  "pig-latin-translator": {
+    "description": "Transform English words into Pig Latin while retaining surrounding punctuation.",
+    "usage": "Enter a sentence. Words starting with a consonant move the opening consonant group to the end and gain ay. Words starting with a vowel gain way.",
+    "question": "How are words in capitals handled?",
+    "answer": "All-uppercase words keep their uppercase style. An initial capital is carried to the start of the transformed word.",
+    "updatedAt": "2026-12-06"
+  },
+  "plain-text-converter": {
+    "description": "Extract readable text from HTML and decode entities such as ampersands for a plain-text draft.",
+    "usage": "Paste the HTML source. The conversion drops markup and skips script and style contents. Review paragraph breaks before copying the result into an editor.",
+    "question": "What happens to input that is already plain text?",
+    "answer": "Ordinary text without HTML tags passes through as entered.",
+    "updatedAt": "2026-12-06"
+  },
+  "qr-code-generator": {
+    "description": "Create a downloadable SVG QR code for a short message or URL and preview it in the browser.",
+    "usage": "Paste the exact text to encode. For a web destination, include the full URL. Generate the code, download the SVG and test it with a phone before printing.",
+    "question": "Why can fewer than 2,000 characters exceed the limit?",
+    "answer": "The limit is 2,000 UTF-8 bytes. Accented characters and emoji can each occupy several bytes.",
+    "updatedAt": "2026-12-06"
+  },
+  "react-formatter": {
+    "description": "Format React component source with JSX so that nested elements and JavaScript expressions are easy to follow.",
+    "usage": "Paste a JavaScript component with its JSX. Compare the nesting of returned elements and braces around expressions before putting the code back in your project.",
+    "question": "Can I paste a component with TypeScript types?",
+    "answer": "Use the TSX Beautifier for a component with type annotations. This formatter uses the JavaScript parser.",
+    "updatedAt": "2026-12-06"
+  },
+  "remove-line-breaks": {
+    "description": "Join wrapped text lines into one paragraph, trimming each line and separating the pieces with spaces.",
+    "usage": "Paste a passage copied from a narrow column. Review the joins where a sentence wrapped, especially if the original used a hyphen at the end of a printed line.",
+    "question": "Will this preserve blank lines between paragraphs?",
+    "answer": "Blank lines are skipped. Process paragraphs separately when their boundaries matter.",
+    "updatedAt": "2026-12-06"
+  },
+  "remove-text-formatting": {
+    "description": "Remove HTML formatting from a passage and copy its text without tag markup.",
+    "usage": "Paste the source markup when you want to extract its text. If you paste from a rich-text editor, the browser may already put plain text into the input field.",
+    "question": "Will styles or scripts be included in the text?",
+    "answer": "Contents of style and script elements are skipped when converting HTML.",
+    "updatedAt": "2026-12-06"
+  },
+  "remove-underscores": {
+    "description": "Replace underscore characters with spaces in labels, filenames or pasted text.",
+    "usage": "Enter the text to clean. Each underscore becomes one space, including repeated underscores. Review the spacing before reusing a label.",
+    "question": "Will this rename files on my device?",
+    "answer": "It changes the text you paste. Copy the result when you want to use it as a display name.",
+    "updatedAt": "2026-12-06"
+  },
+  "repeat-text-generator": {
+    "description": "Repeat a word, line or multiline block a chosen number of times, with a newline between copies.",
+    "usage": "Paste the block in Input and enter a whole number from 1 to 100 in Repeat Count. Run the tool and check the boundary between the first two copies.",
+    "question": "What happens to line breaks inside my block?",
+    "answer": "They stay inside each copy. A separate newline is added between successive copies.",
+    "updatedAt": "2026-12-06"
+  },
+  "reverse-text-generator": {
+    "description": "Reverse the order of visible text characters, including grouped emoji, in a pasted string.",
+    "usage": "Paste the text in its original order and run the reversal. Use the result to inspect mirrored character order in a word or line.",
+    "question": "Does a joined emoji get split apart?",
+    "answer": "The reversal works on grapheme clusters, so a joined emoji sequence stays together as one unit.",
+    "updatedAt": "2026-12-06"
+  },
+  "roman-numeral-dates": {
+    "description": "Write a year or a full calendar date in Roman numerals, retaining year-month-day order.",
+    "usage": "Type a year from 1 to 3999, or enter a full date as YYYY-MM-DD. For full dates the converter checks the month and day before converting each part.",
+    "question": "Can I enter a date such as 04/05/2026?",
+    "answer": "Use 2026-04-05 for April 5. The fixed input order avoids mixing up day and month.",
+    "updatedAt": "2026-12-06"
+  },
+  "rot13-encoder-decoder": {
+    "description": "Apply ROT13 to English letters to encode or decode a short piece of text.",
+    "usage": "Paste the message and run the transformation. Letters keep their case while digits, spaces and punctuation stay in place.",
+    "question": "How do I recover the original text?",
+    "answer": "Run the output through ROT13 a second time. Two shifts of thirteen return each English letter to its starting position.",
+    "updatedAt": "2026-12-06"
+  },
+  "scss-beautifier": {
+    "description": "Indent SCSS with variables and nested rules to make stylesheet structure easier to read.",
+    "usage": "Paste the original SCSS and inspect nested selectors such as &:hover. The output can be returned to the same SCSS source file.",
+    "question": "Will the tool resolve my variables?",
+    "answer": "Variables and nesting stay in the SCSS source. Compilation is a separate step.",
+    "updatedAt": "2026-12-06"
+  },
+  "scss-formatter": {
+    "description": "Format SCSS variables, nested selectors and declarations with consistent indentation.",
+    "usage": "Paste SCSS with its braces and semicolons. Run the formatter and compare nested selectors before compiling the stylesheet in your project.",
+    "question": "Can I enter indentation-only Sass syntax?",
+    "answer": "This page expects brace-delimited SCSS. Supply the SCSS version of the source.",
+    "updatedAt": "2026-12-06"
+  },
+  "sha1-generator": {
+    "description": "Generate a 40-character hexadecimal SHA-1 digest from text for comparison with an existing SHA-1 reference.",
+    "usage": "Paste the exact text, including spaces and line endings. Run the hash and compare the full digest against a reference generated from the same bytes.",
+    "question": "Does reversing this digest recover the text?",
+    "answer": "This tool computes a one-way hash. To check a candidate text, hash that text and compare the two digests.",
+    "updatedAt": "2026-12-06"
+  },
+  "sha256-generator": {
+    "description": "Hash UTF-8 text with SHA-256 and copy the 64-character hexadecimal digest.",
+    "usage": "Enter the exact text that should be hashed. For a reference check, start with the published abc example, then replace it with your own text.",
+    "question": "Will abc and abc followed by a newline have the same digest?",
+    "answer": "The newline adds a byte to the input. The resulting SHA-256 digest changes.",
+    "updatedAt": "2026-12-06"
+  },
+  "sha512-generator": {
+    "description": "Compute a SHA-512 digest for pasted text and copy its 128 hexadecimal characters.",
+    "usage": "Paste the text and run the hash. When comparing the result, confirm the reference also uses SHA-512 and the same text encoding.",
+    "question": "Why is the result 128 characters long?",
+    "answer": "SHA-512 produces 512 bits. Each hexadecimal digit represents four bits.",
+    "updatedAt": "2026-12-06"
+  },
+  "slugify-url-generator": {
+    "description": "Turn a page title into a lowercase URL slug with hyphens between words.",
+    "usage": "Paste the title alone. Accents with a decomposed mark are simplified, runs of separators become a hyphen, and outer hyphens are trimmed.",
+    "question": "Does this change an existing page address?",
+    "answer": "It generates a slug as text. Update your publishing system separately if you want to use it for a page.",
+    "updatedAt": "2026-12-06"
+  },
+  "snake-case-converter": {
+    "description": "Change a phrase or mixed-case identifier into lowercase words joined with underscores.",
+    "usage": "Enter a label such as parseHTTPResponse and check the output before using it for a field or variable name.",
+    "question": "Will all-uppercase acronyms stay uppercase?",
+    "answer": "Words are lowercased. The HTTP part of the example becomes http inside parse_http_response.",
+    "updatedAt": "2026-12-06"
+  },
+  "sort-words-alphabetically": {
+    "description": "Sort whitespace-separated words using English collation and display one word per line.",
+    "usage": "Paste the words separated by spaces or line breaks. Keep multiword names in mind because the tool treats each whitespace-separated word as its own entry.",
+    "question": "Are repeated words removed?",
+    "answer": "Duplicates remain in the sorted output, so repeated terms can appear on consecutive lines.",
+    "updatedAt": "2026-12-06"
+  },
+  "text-to-binary": {
+    "description": "Represent text as eight-bit UTF-8 byte groups, including characters that need multiple bytes.",
+    "usage": "Enter the original text. Read each output group as one byte. Spaces between the groups make the individual bytes easier to count.",
+    "question": "Why does one emoji generate several groups?",
+    "answer": "An emoji can take multiple UTF-8 bytes. Each byte gets its own eight binary digits.",
+    "updatedAt": "2026-12-06"
+  },
+  "text-to-hex": {
+    "description": "Convert text to UTF-8 hexadecimal bytes and switch direction to recover text from hex.",
+    "usage": "Run Text to HEX on a message. Switch to HEX to Text to reuse the result as input, then run it again to compare with the original.",
+    "question": "Why does a non-English character take more than two hex digits?",
+    "answer": "One byte uses two hex digits. Many Unicode characters take several bytes in UTF-8.",
+    "updatedAt": "2026-12-06"
+  },
+  "typescript-beautifier": {
+    "description": "Format TypeScript declarations, annotations and expressions into readable source code.",
+    "usage": "Paste TypeScript and review the layout of types, object literals and functions. Copy the result back into your editor for type checking.",
+    "question": "Does it report type mismatches?",
+    "answer": "Formatting parses syntax. Run the project's type checker to check type compatibility.",
+    "updatedAt": "2026-12-06"
+  },
+  "typescript-formatter": {
+    "description": "Format TypeScript source, retaining type annotations, type aliases and generic syntax.",
+    "usage": "Paste the full declaration or function. Compare the layout of property types and return types in the output before saving it in your project.",
+    "question": "Does a formatted function pass the TypeScript compiler?",
+    "answer": "The formatter reads TypeScript syntax. Run the project compiler to check how types relate across declarations and imports.",
+    "updatedAt": "2026-12-06"
+  },
+  "unicode-decode": {
+    "description": "Read Unicode escape sequences such as literal backslash-u codes and braced code points as characters.",
+    "usage": "Paste the escaped text exactly as it appears in the source. A four-digit escape represents a UTF-16 code unit, while a braced escape can hold a full code point.",
+    "question": "How is a supplementary character written?",
+    "answer": "It can appear as two surrogate escapes or as one braced code point, as shown in the examples.",
+    "updatedAt": "2026-12-06"
+  },
+  "unix-to-date": {
+    "description": "Convert a whole Unix timestamp in seconds to an ISO date and time in UTC.",
+    "usage": "Paste the timestamp as an integer. The output ends in Z to show UTC. A negative timestamp identifies a time before the Unix epoch.",
+    "question": "What should I do with a millisecond timestamp?",
+    "answer": "Convert it to seconds first. A millisecond value entered as seconds describes a different instant or falls outside the date range.",
+    "updatedAt": "2026-12-06"
+  },
+  "url-decode": {
+    "description": "Decode percent-encoded UTF-8 text from a URL component, including encoded separators and spaces.",
+    "usage": "Copy the component value as written in the URL. Decode it once, then review separators such as %26 before using the recovered value elsewhere.",
+    "question": "Why did a plus sign stay a plus sign?",
+    "answer": "This decoder uses URL component decoding. A literal plus sign is preserved. Some HTML form encodings handle plus signs as spaces.",
+    "updatedAt": "2026-12-06"
+  },
+  "url-encode": {
+    "description": "Percent-encode a query parameter or path component, including spaces, ampersands and Unicode text.",
+    "usage": "Paste the value that goes into the URL. Copy the result into that component so characters inside the value do not become URL separators.",
+    "question": "Should I paste an entire website address?",
+    "answer": "Encoding an entire address also encodes its separators. Use this tool on the individual value you are inserting.",
+    "updatedAt": "2026-12-06"
+  },
+  "url-encode-and-decode": {
+    "description": "Switch between encoding a URL component and decoding its percent escapes in one workspace.",
+    "usage": "Choose Encode for a readable value or Decode for a component copied from a URL. Run one pass at a time to avoid adding an extra layer of percent encoding.",
+    "question": "What does %2520 mean?",
+    "answer": "The percent sign in %20 has itself been encoded as %25. One decode produces %20, and a second decode produces a space.",
+    "updatedAt": "2026-12-06"
+  },
+  "utf-8-encoder-decoder": {
+    "description": "Encode text as space-separated hexadecimal UTF-8 bytes or decode those bytes into readable text.",
+    "usage": "Choose Encode for ordinary text. Use Decode for pairs of hex digits, keeping all bytes belonging to a multibyte character together.",
+    "question": "What does the space between byte pairs represent?",
+    "answer": "It separates bytes for readability. A space within the original text is encoded as the byte 20.",
+    "updatedAt": "2026-12-06"
+  },
+  "utm-generator": {
+    "description": "Build a campaign URL with source, medium and campaign parameters while retaining the original destination.",
+    "usage": "Enter the URL, source, medium and campaign on four separate lines. Add term and content on the next two lines when needed. Copy the completed URL and check its destination.",
+    "question": "What if the URL already has a query string or a fragment?",
+    "answer": "Existing unrelated parameters and the fragment are retained. Supplied campaign parameters are set on the URL.",
+    "updatedAt": "2026-12-06"
+  },
+  "vue-js-formatter": {
+    "description": "Format Vue single-file component markup, including template elements and interpolation expressions.",
+    "usage": "Paste the .vue source. After formatting, compare the template indentation and any script and style sections with your original component.",
+    "question": "Does this render a component preview?",
+    "answer": "The tool returns formatted source code. Use your Vue project to render the component with its data and dependencies.",
+    "updatedAt": "2026-12-06"
+  },
+  "xml-beautifier": {
+    "description": "Indent XML markup so element nesting and attributes are easier to inspect.",
+    "usage": "Paste a complete XML fragment with balanced tags. Pay special attention to mixed content such as text interrupted by a bold or linked element.",
+    "question": "Can whitespace between elements always be discarded?",
+    "answer": "Some XML vocabularies preserve text whitespace. Compare mixed-content passages with the original before replacing a document.",
+    "updatedAt": "2026-12-06"
+  },
+  "xml-formatter": {
+    "description": "Format XML with consistent indentation and inspect text around nested elements.",
+    "usage": "Paste the XML document, preserving attribute quotes and namespace declarations. Check the output around inline child elements and their surrounding words.",
+    "question": "Can formatting verify an XML schema?",
+    "answer": "Formatting makes the markup readable. A schema-aware validator is needed to verify a particular document model.",
+    "updatedAt": "2026-12-06"
+  },
+  "xml-validator": {
+    "description": "Check XML for well-formed markup and namespace errors and locate malformed tags.",
+    "usage": "Paste the complete XML document, including the root element. Run the validator after editing closing tags, quoted attributes or namespace prefixes.",
+    "question": "Does a successful result validate against an XSD?",
+    "answer": "It confirms that the XML parser accepted the document. Schema-specific element types and constraints require a separate schema validator.",
+    "updatedAt": "2026-12-06"
+  },
+  "yaml-beautifier": {
+    "description": "Reindent YAML mappings and sequences so their hierarchy is easier to review.",
+    "usage": "Paste the YAML document and inspect the indentation under each key. Pay particular attention to the level of list items before saving the formatted copy.",
+    "question": "Why should I review indentation closely?",
+    "answer": "Indentation determines YAML structure. A misplaced but syntactically valid key can belong to a different mapping.",
+    "updatedAt": "2026-12-06"
+  },
+  "yaml-formatter": {
+    "description": "Format YAML mappings, sequences and quoted values with consistent indentation.",
+    "usage": "Paste the configuration and compare the level of each key and list item with the original. A change in indentation can move a value into a different part of the document.",
+    "question": "How do I preserve punctuation inside a YAML value?",
+    "answer": "Keep quotes around a string when punctuation could otherwise be interpreted as YAML syntax. The example shows a quoted value containing a colon and a hash.",
+    "updatedAt": "2026-12-06"
+  },
+  "yaml-validator": {
+    "description": "Check the syntax of YAML documents, including streams separated by document markers.",
+    "usage": "Paste the full configuration and run the check. If the parser reports an error, inspect indentation, quoted strings and separators near that location.",
+    "question": "Will this verify my application's configuration settings?",
+    "answer": "The validator checks YAML syntax. Your application defines which keys, values and combinations it accepts.",
+    "updatedAt": "2026-12-06"
+  }
+}
