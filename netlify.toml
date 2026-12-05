@@ -2,6 +2,10 @@
   command = "npm run build:verified"
   publish = "dist"
 
+# This project originally enabled the framework adapter in the Netlify dashboard.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 [build.processing.html]
   pretty_urls = false
 
