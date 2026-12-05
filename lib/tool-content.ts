@@ -6,7 +6,7 @@ import { getToolUserIntent } from "@/lib/tool-user-intent";
 import type { ToolPageContent } from "@/lib/tool-content-types";
 import type { ToolContentExample } from "@/lib/tool-content-types";
 import verifiedExamples from "@/data/verified-tool-examples.json";
-import { getToolCapability } from "@/lib/tool-capabilities";
+import { browserVerifiedTools, getToolCapability } from "@/lib/tool-capabilities";
 
 const contentDirectory = join(process.cwd(), "data", "tools");
 
@@ -88,5 +88,5 @@ export function getToolPageContent(
     throw new Error(`Invalid tool content file: data/tools/${slug}.json`);
   }
 
-  return { ...parsed, examples };
+  return { ...parsed, examples: browserVerifiedTools.has(slug) ? parsed.examples : examples };
 }

@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, House, List, Pin } from "lucide-react";
+import { ChevronDown, House, List } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { categories, directoryTools, getCategoryId } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { developerOnlineTools, languageOnlineTools } from "@/lib/online-tools";
 import { useI18n } from "@/lib/i18n";
-import { toolIcons } from "@/lib/tool-icons";
 import jsonFormats from "@/data/json-to-any-formats.json";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 
@@ -78,20 +77,19 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
   const pinFocus = useRef<string | null>(null);
 
   function toolLink(tool: SidebarTool, pinned = false) {
-    const Icon = toolIcons[tool.iconName];
     const current = pathname === tool.href;
 
     return (
-      <div key={tool.href} className="flex items-center gap-1">
+      <div key={tool.href} className="rail-row">
         <Link href={tool.href} prefetch={false} aria-current={current ? "page" : undefined}
-          className="tool-nav-link min-w-0 flex-1" onClick={() => setMobileOpen(false)}>
-          <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{tool.name}</span>
+          className="tool-nav-link" onClick={() => setMobileOpen(false)}>
+          <svg aria-hidden="true" className="rail-icon"><use href={`/navigation-icons.svg#${tool.iconName}`} /></svg>
+          {tool.name}
         </Link>
         <button
           type="button"
-          className="tool-nav-pin grid h-9 w-9 shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-100"
-          aria-label={`${t("nav.pinTool")} ${tool.name}`}
+          className="tool-nav-pin"
+          aria-label={`${t(pinned ? "nav.unpinTool" : "nav.pinTool")} ${tool.name}`}
           title={pinned ? t("nav.unpinTool") : t("nav.pinTool")}
           aria-pressed={pinned}
           onClick={() => {
@@ -105,7 +103,7 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
             }
           }}
         >
-          <Pin className="h-4 w-4" aria-hidden="true" fill={pinned ? "currentColor" : "none"} />
+          <svg aria-hidden="true" className="rail-icon"><use href="/navigation-icons.svg#pin" /></svg>
         </button>
       </div>
     );

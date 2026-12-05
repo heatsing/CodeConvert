@@ -22,7 +22,7 @@ export function getToolCapability(path: string): ToolCapability {
   const unavailableReason = unavailableToolReason(slug.replace(/-/g, " "));
   if (unavailableReason) return { status: "unavailable", discoverable: false, indexable: false, reason: unavailableReason };
   if (Object.hasOwn(examples, slug) && (examples as Record<string, unknown[]>)[slug].length > 0) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has executable acceptance examples." };
-  if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: false, reason: "Local processing has browser fixture coverage." };
+  if (browserVerifiedTools.has(slug)) return { status: "verified", discoverable: true, indexable: reviewedContent.has(slug), reason: "Local processing has browser fixture coverage." };
   if (slug !== "unicode-to-text-converter" && /-to-.+-converter$/.test(slug)) return { status: "unavailable", discoverable: false, indexable: false, reason: "This conversion is not implemented. No processed result is available." };
   return { status: "unreviewed", discoverable: false, indexable: false, reason: "This tool has not passed the current acceptance checks and is not included in the recommended directory." };
 }

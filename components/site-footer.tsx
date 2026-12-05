@@ -11,7 +11,7 @@ export function SiteFooter() {
     <footer className="border-t site-chrome px-4 py-5 text-center text-[13px] leading-7 text-slate-950">
       <div>
         <span>{t("footer.copyrightLine")}</span>
-        <span> | {t("footer.lastUpdated")} | {t("footer.conceptBy")} </span>
+        <span> | {t("footer.conceptBy")} </span>
         <a href="/" className="underline underline-offset-2 hover:text-blue-700">
           CodeConvert.net
         </a>

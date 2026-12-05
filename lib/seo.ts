@@ -20,6 +20,7 @@ const brandName = "CodeConvert.net";
 const titleBrandName = "CodeConvert";
 const defaultOgImage = "/android-chrome-512x512.png";
 const directoryMetaTitles: Readonly<Record<string, string | undefined>> = {
+  "/text-compare": "Text Compare Online | CodeConvert",
   "/character-remover": "Character Remover for Text and Strings | CodeConvert",
   "/apa-citation-generator": "Free APA Citation Generator for Websites | CodeConvert",
   "/css-formatter": "CSS Formatter online | CodeConvert",
@@ -186,7 +187,7 @@ export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
   const title = directoryMetaTitles[tool.href] ?? getDirectoryToolHeader(tool).title;
   const description = isCssFormatter
     ? "CSS Formatter online. Beautify CSS rules, clean indentation, and prepare stylesheet code for review or editing."
-    : tool.href === "/text-compare" ? "Text Compare Online | CodeConvert" : buildDirectoryMetaDescription(tool);
+    : tool.href === "/text-compare" ? "Compare two texts line by line. Paste both versions to see added and removed lines, then copy or download the differences." : buildDirectoryMetaDescription(tool);
 
   return buildMetadata({
     title,

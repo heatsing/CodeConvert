@@ -3,8 +3,10 @@ import test from "node:test";
 import { Worker } from "node:worker_threads";
 import { parseRegexLiteral, regexWorkerSource, runSafeRegex } from "../lib/safe-regex.ts";
 
+import page from "../data/tools/regex-tester.json" with { type: "json" };
+
 function evaluate(request: { pattern: string; text: string; flags?: string; operation?: string; replacement?: string }, timeout = 1000) {
-  return new Promise<{ ok: boolean; result?: unknown; error?: string }>((resolve, reject) => {
+  return new Promise<{ ok: boolean; regex?: string; result?: unknown; error?: string }>((resolve, reject) => {
     const worker = new Worker(`const { parentPort } = require('node:worker_threads'); globalThis.self = {postMessage: value => parentPort.postMessage(value)}; ${regexWorkerSource}; parentPort.on('message', data => self.onmessage({data}));`, { eval: true });
     const timer = setTimeout(() => { void worker.terminate(); reject(new Error("Worker timed out and was terminated.")); }, timeout);
     worker.once("message", (response) => { clearTimeout(timer); void worker.terminate(); resolve(response); });
@@ -58,4 +60,17 @@ test("catastrophic backtracking remains killable inside an isolated worker", asy
 test("oversized expressions are rejected before a browser worker is allocated", async () => {
   await assert.rejects(runSafeRegex({ pattern: "a".repeat(501), text: "" }), /500 characters/);
   await assert.rejects(runSafeRegex({ pattern: "a", text: "a".repeat(100001) }), /100,000/);
+});
+
+test("published regex examples agree with the worker's matches", async () => {
+  for (const example of page.examples) {
+    const [literal, ...lines] = example.input.split("\n");
+    const response = await evaluate({ ...parseRegexLiteral(literal), text: lines.join("\n") });
+    assert.equal(response.ok, true);
+    const matches = response.result as string[];
+    const expected = matches.length
+      ? [`Pattern: ${response.regex}`, `Matches: ${matches.length}`, "", ...matches.map((value, index) => `${index + 1}. ${value}`)].join("\n")
+      : "No matches found.";
+    assert.equal(expected, example.output);
+  }
 });

@@ -1,0 +1,68 @@
+{
+  "slug": "word-to-markdown-converter",
+  "title": "Word to Markdown Converter",
+  "h1": "Word to Markdown Converter",
+  "description": "Convert a Word .docx file to Markdown with headings, lists, and links. Download a sample document and compare the Markdown output.",
+  "intro": "Choose a Word document to turn its headings, paragraphs, links, and lists into editable Markdown. The conversion runs in your browser. Word heading styles become Markdown headings, so a paragraph styled as Heading 1 starts with a single #.",
+  "audience": "Writers migrating Word documents to Markdown.",
+  "input": "A .docx file of up to 15 MB.",
+  "outcome": "Markdown text you can copy or download as an .md file.",
+  "review": "Compare heading levels and list nesting against the document.",
+  "bestFor": "Moving written instructions into a README or knowledge base.",
+  "steps": [
+    "Choose a .docx file, or download the release notes example below to try it.",
+    "Select Run Tool to convert the document in your browser.",
+    "Check the headings, paragraphs, and list items in the output.",
+    "Select Copy to paste the Markdown into an editor, or Download to save the .md file."
+  ],
+  "useCases": [
+    "Turn a release note into a Markdown changelog.",
+    "Move an onboarding checklist into a README.",
+    "Bring a Word outline into a documentation repository.",
+    "Extract editable text from a written brief."
+  ],
+  "commonMistakes": [
+    "Uploading a legacy .doc file.",
+    "Using large bold text in place of a Word heading style.",
+    "Expecting visual page layout to carry into Markdown."
+  ],
+  "tips": [
+    "Save older .doc files as .docx in Word first.",
+    "Check that each heading has the expected number of # marks.",
+    "Preview nested lists in your Markdown editor.",
+    "Keep the Word original if page layout or embedded images matter."
+  ],
+  "examples": [
+    {
+      "title": "Release notes with a heading and list",
+      "description": "The sample contains a Heading 1 paragraph, a sentence, and two bulleted steps.",
+      "file": "/examples/release-notes.docx",
+      "input": "release-notes.docx",
+      "output": "# Release notes\n\nUpdated the quick start guide.\n\n-   Open the settings panel.\n-   Choose a theme."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which Word files can I use?",
+      "answer": "Choose a .docx file up to 15 MB. For an older .doc document, open it in Word and save a .docx copy first."
+    },
+    {
+      "question": "Why did a large title become plain text?",
+      "answer": "Word stores font size separately from heading level. Apply a built-in heading style to the source paragraph and convert the document again."
+    },
+    {
+      "question": "Does the Markdown include the original page layout?",
+      "answer": "The conversion extracts document structure and text. Page margins, floating objects, and embedded images need separate handling in the destination document."
+    }
+  ],
+  "relatedTools": [
+    "markdown-formatter",
+    "markdown-to-html"
+  ],
+  "keywords": [
+    "Word to Markdown",
+    "DOCX to Markdown"
+  ],
+  "updatedAt": "2026-12-06",
+  "seoScore": 100
+}

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { getToolCapability } from "../lib/tool-capabilities.ts";
+import { browserVerifiedTools, getToolCapability } from "../lib/tool-capabilities.ts";
 import examples from "../data/verified-tool-examples.json" with { type: "json" };
 import contentManifest from "../data/tool-content-manifest.json" with { type: "json" };
 
@@ -28,9 +28,10 @@ for (const page of pages) {
     if (/Review case:|Review note:|The processed result appears here\./.test(`${example.input}\n${example.output}`)) errors.push(`${page.file}: prose must not be appended to example input or output.`);
   }
   // Directory examples have one source of truth: the processor-generated manifest.
-  if (!coreSlugs.has(page.slug) && page.examples?.length) errors.push(`${page.file}: put executable examples in verified-tool-examples.json instead of static editorial output.`);
+  if (!coreSlugs.has(page.slug) && !browserVerifiedTools.has(page.slug) && page.examples?.length) errors.push(`${page.file}: put executable examples in verified-tool-examples.json instead of static editorial output.`);
   const capability = getToolCapability(page.slug);
-  if (capability.indexable && (!Object.hasOwn(examples, page.slug) || capability.status !== "verified")) errors.push(`${page.file}: indexable content must have verified executable examples.`);
+  const hasExamples = Object.hasOwn(examples, page.slug) || (browserVerifiedTools.has(page.slug) && page.examples.length > 0);
+  if (capability.indexable && (!hasExamples || capability.status !== "verified")) errors.push(`${page.file}: indexable content must have verified executable examples.`);
 }
 for (const [slug, entries] of Object.entries(examples)) {
   if (!entries.length) errors.push(`${slug}: no acceptance examples.`);

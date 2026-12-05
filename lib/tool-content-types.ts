@@ -4,6 +4,7 @@ export type ToolContentExample = {
   input: string;
   output: string;
   mode?: string;
+  file?: string;
 };
 
 export type ToolContentFaq = {

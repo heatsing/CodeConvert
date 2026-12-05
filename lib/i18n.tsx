@@ -87,7 +87,6 @@ const labels: Record<string, string> = {
   "online.outputPlaceholder": "Run the tool to see output here.",
   "online.processError": "The tool could not process that input.",
   "footer.copyrightLine": "Copyright ©2026 CodeConvert.net",
-  "footer.lastUpdated": "Last Updated (Jul 2026)",
   "footer.conceptBy": "Concept by",
   "footer.privacyPolicy": "Privacy Policy",
   "footer.termsOfService": "Terms of Service",

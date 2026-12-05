@@ -1,0 +1,68 @@
+{
+  "slug": "pdf-to-markdown-converter",
+  "title": "PDF to Markdown Converter",
+  "h1": "PDF to Markdown Converter",
+  "description": "Extract selectable PDF text into Markdown with page headings. Try a two-page sample and download the result as an .md file.",
+  "intro": "Choose a PDF with selectable text to extract its words into Markdown. Each page with extracted text gets a heading such as ## Page 1. Page numbers refer to the original PDF, including when an empty page is skipped.",
+  "audience": "Readers and editors working with text-based PDFs.",
+  "input": "A PDF with selectable text, up to 15 MB and 100 pages.",
+  "outcome": "Markdown text grouped by original page number.",
+  "review": "Check the reading order against the original, especially on pages with columns.",
+  "bestFor": "Collecting text from reports while keeping its page references.",
+  "steps": [
+    "Choose a PDF with selectable text, or download the two-page field notes example below.",
+    "Select Run Tool to extract text on your device.",
+    "Compare the ## Page headings and reading order with the original pages.",
+    "Copy the result to your notes or download the .md file."
+  ],
+  "useCases": [
+    "Collect excerpts with their original page numbers.",
+    "Move field notes into a text-based notebook.",
+    "Extract a passage from a selectable-text report.",
+    "Prepare a transcript for editing in Markdown."
+  ],
+  "commonMistakes": [
+    "Choosing an image-only scan.",
+    "Expecting columns to retain their visual order.",
+    "Treating page headings as the original document outline."
+  ],
+  "tips": [
+    "Try selecting and copying a sentence in your PDF reader first.",
+    "Compare columns, text boxes, and table rows with the original.",
+    "Verify the source page number before citing an excerpt.",
+    "Keep the PDF alongside the Markdown when layout is important."
+  ],
+  "examples": [
+    {
+      "title": "A two-page field note",
+      "description": "Each sentence comes from a different page. The Markdown keeps the source page numbers.",
+      "file": "/examples/field-notes.pdf",
+      "input": "field-notes.pdf",
+      "output": "## Page 1\n\nThe first seedling opened.\n\n## Page 2\n\nTwo more seedlings opened."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I convert a scanned PDF?",
+      "answer": "Image-only scans need OCR first. Export a searchable PDF with a text layer, then choose that file here."
+    },
+    {
+      "question": "Which files fit the converter?",
+      "answer": "The file limit is 15 MB and the page limit is 100. For a longer report, export the pages you need as a smaller PDF."
+    },
+    {
+      "question": "Where did my columns or table layout go?",
+      "answer": "This tool reads text from the PDF and groups it by page. Check multi-column passages and tables against the original before using the result."
+    }
+  ],
+  "relatedTools": [
+    "word-to-markdown-converter",
+    "markdown-to-html"
+  ],
+  "keywords": [
+    "PDF to Markdown",
+    "extract PDF text by page"
+  ],
+  "updatedAt": "2026-12-06",
+  "seoScore": 100
+}

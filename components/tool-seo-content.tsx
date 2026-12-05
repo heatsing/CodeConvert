@@ -1,15 +1,12 @@
-import jsonFormats from "@/data/json-to-any-formats.json";
+import workflowNotes from "@/data/tool-workflow-notes.json";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SeoContentLabel } from "@/components/seo-content-label";
-import { directoryTools, getCategoryId, getCategoryLabel } from "@/lib/home-tools";
-import { onlineTools } from "@/lib/online-tools";
+import { getCategoryLabel } from "@/lib/home-tools";
 import { buildToolFaqs } from "@/lib/seo";
-import { normalizeSearchText } from "@/lib/seo-keywords";
-import { shouldIndexDirectoryTool, shouldIndexOnlineTool } from "@/lib/seo-quality";
 import type { ToolPageContent } from "@/lib/tool-content-types";
 import { getToolUserIntent } from "@/lib/tool-user-intent";
-import { getToolCapability, isDiscoverableTool } from "@/lib/tool-capabilities";
+import { getToolCapability } from "@/lib/tool-capabilities";
 
 type ToolSeoContentProps = {
   title: string;
@@ -18,76 +15,17 @@ type ToolSeoContentProps = {
   content: ToolPageContent;
 };
 
-function toolHref(tool: { name: string } & ({ href: string } | { slug: string })) {
-  return "href" in tool ? tool.href : `/${tool.slug}`;
-}
-
-function relatedAnchorLabel(name: string) {
-  const lowerName = name.toLowerCase();
-  if (lowerName.includes("json formatter")) return "format JSON online";
-  if (lowerName.includes("json validator")) return "validate JSON syntax";
-  if (lowerName.includes("base64 encode")) return "encode Base64 text";
-  if (lowerName.includes("base64 decode")) return "decode Base64 strings";
-  if (lowerName.includes("url encode")) return "encode URL parameters";
-  if (lowerName.includes("url decode")) return "decode URL strings";
-  if (lowerName.includes("regex tester")) return "test a regular expression";
-  if (lowerName.includes("regex")) return name.replace(/^Regex/i, "work with regex");
-  if (lowerName.includes("remove line breaks")) return "remove line breaks";
-  if (lowerName.includes("duplicate line")) return "remove duplicate lines";
-  if (lowerName.includes("duplicate word")) return "find duplicate words";
-  if (lowerName.includes("word counter")) return "count words online";
-  if (lowerName.includes("character counter")) return "count characters online";
-  if (lowerName.includes("formatter")) return `format ${name.replace(/\s*Formatter$/i, "")}`;
-  if (lowerName.includes("beautifier")) return `beautify ${name.replace(/\s*Beautifier$/i, "")}`;
-  if (lowerName.includes("converter")) return name.replace(/\s+Converter$/i, " converter");
-  return name;
-}
-
-function uniqueRelatedLinks(title: string, category: string, categoryLabel: string) {
-  const normalizedTitle = normalizeSearchText(title);
-  const directoryMatches = directoryTools
-    .filter(shouldIndexDirectoryTool)
-    .filter((tool) => tool.category.toLowerCase() === category.toLowerCase())
-    .filter((tool) => !normalizedTitle.includes(normalizeSearchText(tool.name)) && !normalizeSearchText(tool.name).includes(normalizedTitle))
-    .slice(0, 6);
-  const onlineMatches = onlineTools
-    .filter(shouldIndexOnlineTool)
-    .filter((tool) => tool.mode.toLowerCase() === category.toLowerCase())
-    .filter((tool) => !normalizedTitle.includes(normalizeSearchText(tool.name)) && !normalizeSearchText(tool.name).includes(normalizedTitle))
-    .slice(0, 6);
-
-  const fallbackLinks = [
-    { name: "JSON Formatter", href: "/json-formatter" },
-    { name: "Base64 Encode", href: "/base64-encode" },
-    { name: "Regex Tester", href: "/regex-tester" },
-    ...directoryTools.some((tool) => isDiscoverableTool(tool) && tool.category === category)
-      ? [{ name: categoryLabel, href: `/#${getCategoryId(category)}` }]
-      : []
-  ];
-
-  return [...directoryMatches, ...onlineMatches, ...fallbackLinks]
-    .filter((tool) => toolHref(tool).startsWith("/#") || getToolCapability(toolHref(tool)).discoverable)
-    .filter((tool, index, tools) => tools.findIndex((item) => toolHref(item) === toolHref(tool)) === index)
-    .slice(0, 5);
-}
-
-function configuredRelatedLinks(slugs: string[]) {
-  const links: Array<(typeof directoryTools)[number] | (typeof onlineTools)[number]> = [];
-
-  for (const requestedSlug of slugs) {
-    const slug = jsonFormats.some(({ legacy }) => legacy.includes(requestedSlug)) ? "json-to-any" : requestedSlug;
-    if (!getToolCapability(slug).discoverable) continue;
-    const href = `/${slug.replace(/^\/|\/$/g, "")}`;
-    const directoryTool = directoryTools.find((tool) => tool.href === href);
-    if (directoryTool) {
-      links.push(directoryTool);
-      continue;
-    }
-    const onlineTool = onlineTools.find((tool) => `/${tool.slug}` === href);
-    if (onlineTool) links.push(onlineTool);
+function WorkflowNote({ slug }: { slug: string }) {
+  const note = (workflowNotes as Record<string, string>)[slug];
+  if (!note) return null;
+  const parts: ReactNode[] = [];
+  let start = 0;
+  for (const match of Array.from(note.matchAll(/\[([^\]]+)\]\((\/[a-z0-9-]+)\)/g))) {
+    parts.push(note.slice(start, match.index));
+    parts.push(<Link key={match.index} href={match[2]} className="font-bold text-blue-700 underline underline-offset-2">{match[1]}</Link>);
+    start = match.index + match[0].length;
   }
-
-  return links;
+  return <p className="mt-3 text-sm leading-6 text-slate-700">{parts}{note.slice(start)}</p>;
 }
 
 function whatHeading(title: string) {
@@ -135,13 +73,8 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
       </section>
     );
   }
-  const categoryLabel = getCategoryLabel(category);
-  const configuredLinks = configuredRelatedLinks(content.relatedTools);
-  const faqs = content.faq.length > 0 ? content.faq : buildToolFaqs(title, categoryLabel);
+  const faqs = content.faq.length > 0 ? content.faq : buildToolFaqs(title, getCategoryLabel(category));
   const userIntent = getToolUserIntent(title, category);
-  const seoLinks = [...configuredLinks, ...uniqueRelatedLinks(title, category, categoryLabel)]
-    .filter((tool, index, tools) => tools.findIndex((item) => toolHref(item) === toolHref(tool)) === index)
-    .slice(0, 5);
   const currentWhatHeading = content.slug === "css-formatter" ? "CSS Formatter online" : whatHeading(title);
   const currentHowHeading = howHeading(title);
   const input = content.input || userIntent.input;
@@ -159,19 +92,6 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
             <h2 className="text-xl font-black text-slate-950">{currentWhatHeading}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">
               {content.seoScore > 0 ? content.intro : description}
-            </p>
-            <p className="mt-3 text-sm leading-6 text-slate-700">
-              Start with <strong>{input}</strong> A useful result is <strong>{outcome.charAt(0).toLowerCase()}
-              {outcome.slice(1)}</strong> For the next step in the same workflow, open{" "}
-              {seoLinks.slice(0, 3).map((tool, index) => (
-                <span key={toolHref(tool)}>
-                  {index > 0 ? (index === seoLinks.slice(0, 3).length - 1 ? ", or " : ", ") : ""}
-                  <Link href={toolHref(tool)} className="font-bold text-blue-700 underline-offset-4 hover:underline">
-                    {relatedAnchorLabel(tool.name)}
-                  </Link>
-                </span>
-              ))}
-              .
             </p>
             <p className="mt-3 text-sm leading-6 text-slate-700">
               <strong>Before you use the output:</strong> {review}
@@ -193,10 +113,10 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
                 <div key={example.title}>
                   <h3 className="text-base font-black text-slate-950">{example.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{example.description}</p>
+                  {example.file && <a href={example.file} download className="mt-2 inline-block font-semibold text-blue-700 underline">Download {example.input}</a>}
                   {example.mode && <p className="mt-2 text-sm font-semibold text-slate-700">Setting: {example.mode}</p>}
-                  <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_80px_1fr] lg:items-center">
+                  <div className="mt-4 grid gap-4 lg:grid-cols-2">
                     <CodePanel label={<SeoContentLabel label="input" />} code={example.input} />
-                    <div className="hidden text-center text-2xl font-black text-blue-600 lg:block"><SeoContentLabel label="to" /></div>
                     <CodePanel label={<SeoContentLabel label="output" />} code={example.output} />
                   </div>
                 </div>
@@ -220,20 +140,7 @@ export function ToolSeoContent({ title, description, category, content }: ToolSe
           <h2 className="text-xl font-black text-slate-950">
             What to Check Before You Use the Result
           </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700">
-            The output from <strong>{title}</strong> is most useful when you compare it with the original input and test it
-            where it will actually be used. The table separates the source state, expected result, and review responsibility.
-            If the next task changes, continue with{" "}
-            {seoLinks.slice(0, 4).map((tool, index) => (
-              <span key={`context-${toolHref(tool)}`}>
-                {index > 0 ? (index === seoLinks.slice(0, 4).length - 1 ? ", or " : ", ") : ""}
-                <Link href={toolHref(tool)} className="font-bold text-blue-700 underline-offset-4 hover:underline">
-                  {relatedAnchorLabel(tool.name)}
-                </Link>
-              </span>
-            ))}
-            .
-          </p>
+          <WorkflowNote slug={content.slug} />
           <div className="mt-4 overflow-x-auto rounded-md border">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-950">
