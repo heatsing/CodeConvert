@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Moon, Sun } from "lucide-react";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 
@@ -43,16 +41,16 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b site-chrome text-slate-950">
       <div className="flex h-14 w-full items-center gap-4 px-4">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="CodeConvert.net home">
-          <Image
+        <a href="/" className="flex shrink-0 items-center" aria-label="CodeConvert.net home">
+          <img
             src="/codeconvert-logo.png"
             alt="CodeConvert.net"
             width={1152}
             height={217}
-            priority
+            fetchPriority="high"
             className="h-7 w-auto"
           />
-        </Link>
+        </a>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />

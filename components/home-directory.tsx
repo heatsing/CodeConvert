@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories, directoryTools, getCategoryId, getCategoryLabel } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
@@ -46,7 +45,7 @@ function ToolTile({ tool }: { tool: (typeof directoryTools)[number] }) {
   const Icon = toolIcons[tool.iconName];
 
   return (
-    <Link href={tool.href} prefetch={false} className="directory-row group">
+    <a href={tool.href} className="directory-row group">
       <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${tool.accent}`}>
         <Icon className="h-4 w-4" aria-hidden="true" />
       </span>
@@ -55,7 +54,7 @@ function ToolTile({ tool }: { tool: (typeof directoryTools)[number] }) {
         <span className="block text-xs leading-5 text-slate-500">{tool.description}</span>
       </span>
       <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-slate-400 group-hover:text-orange-700" aria-hidden="true" />
-    </Link>
+    </a>
   );
 }
 
@@ -90,10 +89,10 @@ export function HomeDirectory() {
           {visibleLanguageTools.map((tool) => {
             const Icon = toolIcons[tool.iconName];
             return (
-              <Link
+              <a
                 key={tool.slug}
                 href={`/${tool.slug}`}
-                prefetch={false}
+
                 className="directory-row group"
               >
                 <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${tool.accent}`}>
@@ -107,7 +106,7 @@ export function HomeDirectory() {
                     {languageToolDescription(tool.name)}
                   </span>
                 </span>
-              </Link>
+              </a>
             );
           })}
         </div>
@@ -119,10 +118,10 @@ export function HomeDirectory() {
           {visibleOnlineTools.map((tool) => {
             const Icon = toolIcons[tool.iconName];
             return (
-              <Link
+              <a
                 key={tool.slug}
                 href={`/${tool.slug}`}
-                prefetch={false}
+
                 className="directory-row group"
               >
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${tool.accent}`}>
@@ -134,7 +133,7 @@ export function HomeDirectory() {
                     {shortDescription(tool.description)}
                   </span>
                 </span>
-              </Link>
+              </a>
             );
           })}
         </div>

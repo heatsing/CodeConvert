@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "start": "next start",
-    "build": "next build",
+    "dev": "npm run build && npm start",
+    "start": "node scripts/serve-static.mjs",
+    "build": "python3 sitegen/build.py",
     "build:verified": "npm run security:check && npm run check && npm run build && npm run smoke:production",
     "check": "npm run lint && npm run typecheck && npm test && npm run seo:check",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
     "security:check": "npm audit --audit-level=high",
     "smoke:production": "node scripts/check-production.mjs",
@@ -35,7 +35,6 @@
     "lucide-react": "^0.468.0",
     "mammoth": "^1.13.0",
     "markdown-it": "^15.0.3",
-    "next": "16.4.5",
     "number-to-words": "^1.2.5",
     "pdfjs-dist": "^6.5.438",
     "prettier": "3.9.10",
@@ -44,7 +43,7 @@
     "react-dom": "19.3.1",
     "saxes": "^6.0.0",
     "tailwind-merge": "^2.6.0",
-    "terser": "5.51.2",
+    "terser": "5.51.4",
     "turndown": "^7.2.5",
     "xml-formatter": "^3.7.1",
     "yaml": "^2.9.1"
@@ -59,11 +58,13 @@
     "@types/react-dom": "19.3.0",
     "@types/turndown": "^5.0.6",
     "autoprefixer": "^10.6.2",
+    "esbuild": "0.28.2",
     "eslint": "9.35.0",
-    "eslint-config-next": "16.4.5",
+    "eslint-plugin-react-hooks": "7.1.1",
     "postcss": "^8.5.32",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.74.0"
   },
   "imports": {
     "#html-minifier": {

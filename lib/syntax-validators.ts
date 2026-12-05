@@ -13,8 +13,8 @@ export async function validateYaml(value: string) {
 }
 
 export async function validateXml(value: string) {
-  const { SaxesParser } = await import("saxes");
-  const parser = new SaxesParser({ xmlns: true });
+  const { default: saxes } = await import("saxes");
+  const parser = new saxes.SaxesParser({ xmlns: true });
   parser.on("doctype", () => { throw new Error("XML document types are not supported."); });
   parser.write(value).close();
   return "Valid XML.";

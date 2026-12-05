@@ -35,7 +35,7 @@ async function stopProcess({ child, ended }) {
 
 const port = await availablePort();
 const baseUrl = `http://127.0.0.1:${port}`;
-const server = startNode(["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)]);
+const server = startNode(["scripts/serve-static.mjs", "--port", String(port)]);
 let check;
 
 try {

@@ -43,7 +43,7 @@ export function LegalPage({ kind }: { kind: LegalPageKind }) {
             </section>
           ))}
         </div>
-        {kind === "privacy" && <AnalyticsSettings />}
+        {kind === "privacy" && <div id="privacy-settings"><AnalyticsSettings /></div>}
       </article>
     </main>
   );

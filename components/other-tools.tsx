@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { toolIcons } from "@/lib/tool-icons";
@@ -20,7 +19,7 @@ export function OtherTools({ currentSlug }: { currentSlug: ToolSlug }) {
           {tools.map((tool) => {
             const Icon = toolIcons[tool.iconName];
             return (
-              <Link
+              <a
                 key={tool.slug}
                 href={`/${tool.slug}`}
                 className="flex items-center justify-between rounded-md border bg-slate-50 p-4 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:bg-white hover:shadow-sm"
@@ -30,7 +29,7 @@ export function OtherTools({ currentSlug }: { currentSlug: ToolSlug }) {
                   {tool.name}
                 </span>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
-              </Link>
+              </a>
             );
           })}
         </div>
