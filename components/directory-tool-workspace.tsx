@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import Image from "next/image";
 import { readPreference, writePreference } from "@/lib/client-preferences";
 import { validateJavaScript, validateXml, validateYaml } from "@/lib/syntax-validators";
 import { symbolGroups, textUtilityProcessors } from "@/lib/text-utility-processors";
@@ -1515,7 +1514,7 @@ export function DirectoryToolWorkspace({ tool, unavailableReason }: { tool: Dire
             </div>
             {isQr && output ? (
               <div className="grid h-[320px] place-items-center rounded-md border bg-white">
-                <Image unoptimized width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
+                <img width={240} height={240} alt="Generated QR code" src={`data:image/svg+xml,${encodeURIComponent(output)}`} />
               </div>
             ) : <pre aria-labelledby={outputId} tabIndex={0} className={`code-scrollbar h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 ${isWingdings ? "wingdings-output" : ""}`}>
               {resultText ?? <span className="text-slate-400">{t("online.outputPlaceholder")}</span>}

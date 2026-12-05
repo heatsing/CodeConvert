@@ -25,6 +25,8 @@ for (const canonicalUrl of urls) {
   const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "";
 
   if (response.status !== 200) failures.push(`${url.pathname}: expected 200, received ${response.status}`);
+  if (html.includes("/_next/") || !html.includes('type="module" src="/assets/')) failures.push(`${url.pathname}: expected the static build and its browser module`);
+  if (url.pathname !== "/" && (!html.includes('id="workspace"') || !html.includes('tool-documentation'))) failures.push(`${url.pathname}: missing prerendered workspace or guide`);
   if (!html.trim()) failures.push(`${url.pathname}: empty HTML`);
   if (h1Count !== 1) failures.push(`${url.pathname}: expected one H1, found ${h1Count}`);
   if (canonical !== canonicalUrl) failures.push(`${url.pathname}: canonical ${canonical || "missing"} does not match sitemap URL`);

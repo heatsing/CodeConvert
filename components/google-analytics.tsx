@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
-import { usePathname } from "next/navigation";
 import { gaMeasurementId } from "@/lib/site";
 import { analyticsAllowed, analyticsConsentEvent, analyticsConsentKey, analyticsPageDetails, readAnalyticsConsent, refreshAnalyticsConsent } from "@/lib/analytics-privacy";
 
@@ -12,7 +10,15 @@ export function GoogleAnalytics() {
   const [allowed, setAllowed] = useState(false);
   const [ready, setReady] = useState(false);
   const configured = useRef(false);
-  const pathname = usePathname();
+  useEffect(() => {
+    if (!allowed || !gaMeasurementId || ready) return;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
+    script.onload = () => setReady(true);
+    document.head.appendChild(script);
+    return () => { script.onload = null; script.remove(); };
+  }, [allowed, ready]);
 
   useEffect(() => {
     const update = (event?: Event) => {
@@ -46,11 +52,6 @@ export function GoogleAnalytics() {
       configured.current = true;
     }
     analytics.gtag("event", "page_view", { send_to: gaMeasurementId, ...analyticsPageDetails(window.location.href, document.referrer) });
-  }, [allowed, ready, pathname]);
-
-  if (!allowed || !gaMeasurementId) return null;
-
-  return (
-    <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`} strategy="afterInteractive" onReady={() => setReady(true)} />
-  );
+  }, [allowed, ready]);
+  return null;
 }

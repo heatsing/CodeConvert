@@ -27,6 +27,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: python3 -m pip install -r requirements.txt
       - run: npm ci
       - name: Check dependency advisories weekly
         if: github.event_name == 'schedule'

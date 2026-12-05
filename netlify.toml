@@ -1,20 +1,14 @@
 [build]
   command = "npm run build:verified"
-  publish = ".next"
+  publish = "dist"
 
-[[redirects]]
-  from = "https://codeconvenet.netlify.app/*"
-  to = "https://codeconvert.net/:splat"
-  status = 301
-  force = true
+[build.processing.html]
+  pretty_urls = false
 
-[[redirects]]
-  from = "https://main--codeconvenet.netlify.app/*"
-  to = "https://codeconvert.net/:splat"
-  status = 301
-  force = true
+[[edge_functions]]
+  function = "legacy-urls"
+  pattern = "^/([A-Za-z0-9-]*[A-Z][A-Za-z0-9-]*|tools/.*|online-tools/.*|json-to-[a-z0-9-]+|json-parser|all-tools|base64-to-json|morse-decode|index|[A-Za-z0-9-]+/|[A-Za-z0-9-]+[.]html)/?$"
 
-# Next.js handles dynamic response headers; Netlify serves public files directly.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -24,3 +18,9 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
     Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self' blob:; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

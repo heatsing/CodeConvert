@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ChevronDown, House, List } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { categories, directoryTools, getCategoryId } from "@/lib/home-tools";
@@ -36,8 +34,7 @@ const toolByHref = new Map<string, SidebarTool>(groups.flatMap(({ tools }) => to
 const pinPreference = "codetools-pinned-tools";
 const mergedJsonPaths = new Set(jsonFormats.flatMap(({ legacy }) => legacy.map((slug) => `/${slug}`)));
 
-export function ToolNavigation() {
-  const pathname = usePathname();
+export function ToolNavigation({ pathname }: { pathname: string }) {
   const { t } = useI18n();
   const [pins, setPins] = useState<string[]>([]);
 
@@ -81,11 +78,11 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
 
     return (
       <div key={tool.href} className="rail-row">
-        <Link href={tool.href} prefetch={false} aria-current={current ? "page" : undefined}
+        <a href={tool.href} aria-current={current ? "page" : undefined}
           className="tool-nav-link" onClick={() => setMobileOpen(false)}>
           <svg aria-hidden="true" className="rail-icon"><use href={`/navigation-icons.svg#${tool.iconName}`} /></svg>
           {tool.name}
-        </Link>
+        </a>
         <button
           type="button"
           className="tool-nav-pin"
@@ -118,9 +115,9 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
         <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
       </button>
       <nav id="tool-navigation" aria-label={t("home.sidebar")} className={`${mobileOpen ? "block" : "hidden"} p-3 lg:block`}>
-        <Link href="/" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
+        <a href="/" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
           <House className="h-4 w-4" aria-hidden="true" /> {t("nav.home")}
-        </Link>
+        </a>
         {pins.length > 0 && (
           <section aria-label={t("nav.pinned")} className="my-2 border-b pb-2">
             <p className="px-2 py-1 text-xs font-semibold text-slate-500">{t("nav.pinned")}</p>

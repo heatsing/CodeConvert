@@ -1,4 +1,3 @@
-import "server-only";
 import { getCompactToolGuide } from "./compact-tool-guides.ts";
 
 import { existsSync, readFileSync } from "node:fs";

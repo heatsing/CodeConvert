@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
-import { createElement } from "react";
 import { getCategoryLabel, type DirectoryTool } from "@/lib/home-tools";
 import type { OnlineTool } from "@/lib/online-tools";
 import { intentKeywords, keywordVariants, uniqueKeywords } from "@/lib/seo-keywords";
 import { canonicalToolSlug } from "./tool-capabilities.ts";
 import { getCompactToolGuide } from "./compact-tool-guides.ts";
-import { siteAvailableLanguages, siteIconUrl, siteLogoUrl, siteOpenGraphLocale, siteUrl } from "@/lib/site";
+import { siteAvailableLanguages, siteIconUrl, siteLogoUrl, siteUrl } from "@/lib/site";
 import {
   getCoreToolHeader,
   getCoreToolMetaDescription,
@@ -20,7 +18,6 @@ import { getToolUserIntent } from "@/lib/tool-user-intent";
 
 const brandName = "CodeConvert.net";
 const titleBrandName = "CodeConvert";
-const defaultOgImage = "/android-chrome-512x512.png";
 const directoryMetaTitles: Readonly<Record<string, string | undefined>> = {
   "/text-compare": "Text Compare Online | CodeConvert",
   "/character-remover": "Character Remover for Text and Strings | CodeConvert",
@@ -85,93 +82,20 @@ export function buildMetadata({
   description: string;
   path: string;
   keywords?: string[];
-  robots?: Metadata["robots"];
-}): Metadata {
+  robots?: boolean;
+}) {
   const url = `${siteUrl}${path}`;
   const brandedTitle = withBrand(title);
-  const imageUrl = `${siteUrl}${defaultOgImage}`;
-
-  return {
-    title: {
-      absolute: brandedTitle
-    },
-    description,
-    keywords,
-    robots: robots ?? {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1
-      }
-    },
-    alternates: {
-      canonical: url,
-      languages: {
-        "x-default": url,
-        en: url
-      }
-    },
-    openGraph: {
-      title: brandedTitle,
-      description,
-      url,
-      siteName: brandName,
-      type: "website",
-      locale: siteOpenGraphLocale,
-      images: [
-        {
-          url: imageUrl,
-          width: 512,
-          height: 512,
-          alt: brandName
-        }
-      ]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: brandedTitle,
-      description,
-      images: [imageUrl]
-    }
-  };
+  return { title: brandedTitle, description, keywords, canonical: url, index: robots ?? true };
 }
 
-function robotsForIndexablePage(indexable: boolean): Metadata["robots"] {
-  if (indexable) {
-    return {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1
-      }
-    };
-  }
-
-  return {
-    index: false,
-    follow: true,
-    googleBot: {
-      index: false,
-      follow: true
-    }
-  };
-}
-
-export function buildToolMetadata(tool: ToolConfig): Metadata {
+export function buildToolMetadata(tool: ToolConfig) {
   const headerCopy = getCoreToolHeader(tool);
   return buildMetadata({
     title: headerCopy.title,
     description: buildCoreToolMetaDescription(tool),
     path: `/${tool.slug}`,
-    robots: robotsForIndexablePage(shouldIndexCoreTool(tool)),
+    robots: shouldIndexCoreTool(tool),
     keywords: uniqueKeywords([
       ...keywordVariants(tool.name),
       ...intentKeywords(tool.name, "Code", getCategoryLabel("Code")),
@@ -184,7 +108,7 @@ export function buildToolMetadata(tool: ToolConfig): Metadata {
   });
 }
 
-export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
+export function buildDirectoryToolMetadata(tool: DirectoryTool) {
   const slug = tool.href.slice(1);
   const canonical = canonicalToolSlug(slug);
   const isCssFormatter = tool.href === "/css-formatter";
@@ -197,7 +121,7 @@ export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
     title,
     description,
     path: "/" + canonical,
-    robots: robotsForIndexablePage(canonical !== slug || shouldIndexDirectoryTool(tool)),
+    robots: canonical !== slug || shouldIndexDirectoryTool(tool),
     keywords: uniqueKeywords([
       ...keywordVariants(tool.name),
       ...intentKeywords(tool.name, tool.category, getCategoryLabel(tool.category)),
@@ -211,13 +135,13 @@ export function buildDirectoryToolMetadata(tool: DirectoryTool): Metadata {
   });
 }
 
-export function buildOnlineToolMetadata(tool: OnlineTool): Metadata {
+export function buildOnlineToolMetadata(tool: OnlineTool) {
   const headerCopy = getOnlineToolHeader(tool);
   return buildMetadata({
     title: headerCopy.title,
     description: buildOnlineMetaDescription(tool),
     path: `/${tool.slug}`,
-    robots: robotsForIndexablePage(shouldIndexOnlineTool(tool)),
+    robots: shouldIndexOnlineTool(tool),
     keywords: uniqueKeywords([
       ...keywordVariants(tool.name),
       ...intentKeywords(tool.name, "Code", getCategoryLabel("Code")),
@@ -508,14 +432,4 @@ export function buildOrganizationJsonLd() {
     },
     image: siteIconUrl
   };
-}
-
-export function buildJsonLdScripts(items: unknown[]) {
-  return items.map((item, index) =>
-    createElement("script", {
-      key: index,
-      type: "application/ld+json",
-      dangerouslySetInnerHTML: { __html: JSON.stringify(item).replace(/</g, "\\u003c") }
-    })
-  );
 }

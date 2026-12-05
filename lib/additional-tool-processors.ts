@@ -114,8 +114,8 @@ export function formatSvg(value: string) {
 
 async function prettyXml(value: string, svg: boolean) {
   if (/<!DOCTYPE|<!ENTITY/i.test(value)) throw new Error("XML document types and entities are not supported.");
-  const [{ default: format }, { SaxesParser }] = await Promise.all([import("xml-formatter"), import("saxes")]);
-  const parser = new SaxesParser({ xmlns: true });
+  const [{ default: format }, { default: saxes }] = await Promise.all([import("xml-formatter"), import("saxes")]);
+  const parser = new saxes.SaxesParser({ xmlns: true });
   const ignoredPaths = new Set<string>();
   if (svg) {
     let root = true;

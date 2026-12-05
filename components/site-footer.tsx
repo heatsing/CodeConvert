@@ -1,10 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
 
-export function SiteFooter() {
-  const pathname = usePathname();
+export function SiteFooter({ pathname }: { pathname: string }) {
   const { t } = useI18n();
 
   return (
