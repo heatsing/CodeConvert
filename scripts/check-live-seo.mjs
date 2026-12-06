@@ -31,8 +31,17 @@ for (const canonicalUrl of urls) {
   if (h1Count !== 1) failures.push(`${url.pathname}: expected one H1, found ${h1Count}`);
   if (canonical !== canonicalUrl) failures.push(`${url.pathname}: canonical ${canonical || "missing"} does not match sitemap URL`);
   if (robots.toLowerCase().includes("noindex")) failures.push(`${url.pathname}: sitemap page is noindex`);
-  if (!html.includes('"@type":"SoftwareApplication"') && url.pathname !== "/") failures.push(`${url.pathname}: SoftwareApplication JSON-LD missing`);
-  if (!html.includes('"@type":"BreadcrumbList"') && url.pathname !== "/") failures.push(`${url.pathname}: BreadcrumbList JSON-LD missing`);
+  const schemaTypes = new Set(
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, data]) => JSON.parse(data)["@type"])
+  );
+  const required = url.pathname === "/" ? ["WebSite", "ItemList"] : ["SoftwareApplication", "BreadcrumbList"];
+  for (const type of required) {
+    if (!schemaTypes.has(type)) failures.push(`${url.pathname}: ${type} JSON-LD missing`);
+  }
+  if (!/^ +<nav id="tool-navigation"/m.test(html) || !/^ +<main\b/m.test(html) || !/^ +<footer\b/m.test(html)) {
+    failures.push(`${url.pathname}: expected separate, indented navigation, main and footer`);
+  }
   if (!title) failures.push(`${url.pathname}: title missing`);
   if (!description) failures.push(`${url.pathname}: description missing`);
 

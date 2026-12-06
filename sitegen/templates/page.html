@@ -1,40 +1,109 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ meta.title }}</title>
-<meta name="description" content="{{ meta.description }}">
-<meta name="robots" content="{{ 'index' if meta.index else 'noindex' }}, follow">
-<meta name="googlebot" content="{{ 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' if meta.index else 'noindex, follow' }}">
-{% if meta.canonical %}
-<link rel="canonical" href="{{ meta.canonical }}">
-{% for lang in ['en','x-default'] %}<link rel="alternate" hreflang="{{ lang }}" href="{{ meta.canonical }}">
-{% endfor %}<meta property="og:url" content="{{ meta.canonical }}">
-{% endif %}
-<meta name="application-name" content="CodeConvert.net">
-<meta name="author" content="CodeConvert.net">
-<meta name="creator" content="CodeConvert.net">
-<meta name="publisher" content="CodeConvert.net">
-{% if meta.keywords %}<meta name="keywords" content="{{ meta.keywords|join(', ') }}">{% endif %}
-<meta property="og:locale" content="en_US"><meta property="og:type" content="website"><meta property="og:site_name" content="CodeConvert.net">
-<meta property="og:title" content="{{ meta.title }}"><meta property="og:description" content="{{ meta.description }}">
-<meta property="og:image" content="{{ site.siteUrl }}/android-chrome-512x512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="CodeConvert.net">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ meta.title }}"><meta name="twitter:description" content="{{ meta.description }}"><meta name="twitter:image" content="{{ site.siteUrl }}/android-chrome-512x512.png">
-<link rel="manifest" href="/site.webmanifest"><link rel="icon" href="/favicon.ico">
-{% for size in [16,32,192,512] %}<link rel="icon" type="image/png" sizes="{{ size }}x{{ size }}" href="/{{ 'favicon' if size <= 32 else 'android-chrome' }}-{{ size }}x{{ size }}.png">
-{% endfor %}<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="{{ assets.css }}">
-{% for schema in schemas %}<script type="application/ld+json">{{ schema|tojson }}</script>
-{% endfor %}<script type="module" src="{{ assets.js }}"></script>
-</head>
-<body><div id="site-header" class="contents">{{ site.header|safe }}</div><div class="site-columns">
-<div id="navigation" class="contents" data-path="{{ path }}">{{ navigation|safe }}</div>
-<div class="flex min-w-0 flex-col"><div class="flex-1">
-{% if props %}{% if props.kind == 'core' %}<main class="page-column">{% endif %}
-<div id="workspace" class="contents">{{ body|safe }}</div>
-<script type="application/json" id="workspace-data">{{ props|tojson }}</script>
-{% include 'tool.html' %}
-{% if props.kind == 'core' %}</main>{% endif %}
-{% else %}{{ body|safe }}{% endif %}
-</div>{{ (site.homeFooter if path == '/' else site.footer)|safe }}</div></div><div id="analytics" hidden></div></body></html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description }}">
+    <meta name="robots" content="{{ 'index' if meta.index else 'noindex' }}, follow">
+    <meta name="googlebot" content="{{ 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' if meta.index else 'noindex, follow' }}">
+    {% if meta.canonical %}
+    <link rel="canonical" href="{{ meta.canonical }}">
+    {% for lang in ['en', 'x-default'] %}
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ meta.canonical }}">
+    {% endfor %}
+    <meta property="og:url" content="{{ meta.canonical }}">
+    {% endif %}
+    {% if meta.keywords %}
+    <meta name="keywords" content="{{ meta.keywords|join(', ') }}">
+    {% endif %}
+    <meta name="application-name" content="CodeConvert.net">
+    <meta name="author" content="CodeConvert.net">
+    <meta name="creator" content="CodeConvert.net">
+    <meta name="publisher" content="CodeConvert.net">
+
+    <!-- Social previews -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CodeConvert.net">
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:description" content="{{ meta.description }}">
+    <meta property="og:image" content="{{ site.siteUrl }}/android-chrome-512x512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="CodeConvert.net">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta.title }}">
+    <meta name="twitter:description" content="{{ meta.description }}">
+    <meta name="twitter:image" content="{{ site.siteUrl }}/android-chrome-512x512.png">
+
+    <!-- Site assets -->
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="/favicon.ico">
+    {% for size in [16, 32, 192, 512] %}
+    <link rel="icon" type="image/png" sizes="{{ size }}x{{ size }}" href="/{{ 'favicon' if size <= 32 else 'android-chrome' }}-{{ size }}x{{ size }}.png">
+    {% endfor %}
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="{{ assets.css }}">
+    <script type="module" src="{{ assets.js }}"></script>
+  </head>
+
+  <body>
+    <!-- Site header -->
+    <div id="site-header" class="contents">
+{{ site.header|fragment(3)|safe }}
+    </div>
+
+    <div class="site-columns">
+      <!-- Tool navigation -->
+      <div id="navigation" class="contents" data-path="{{ path }}">
+{{ navigation|fragment(4)|safe }}
+      </div>
+
+      <!-- Page content -->
+      <div class="flex min-w-0 flex-col">
+        <div class="flex-1">
+          {% if props %}
+          {% set core = props.kind == 'core' %}
+          {% set level = 6 if core else 5 %}
+          {% if core %}
+          <main class="page-column">
+          {% endif %}
+{{ '  ' * level }}<div id="workspace" class="contents">
+{{ body|fragment(level + 1)|safe }}
+{{ '  ' * level }}</div>
+
+{{ '  ' * level }}<!-- Tool guide and examples -->
+          {% set guide %}{% include 'tool.html' %}{% endset %}
+{{ guide|fragment(level)|safe }}
+          {% if core %}
+          </main>
+          {% endif %}
+          {% else %}
+{{ body|fragment(5)|safe }}
+          {% endif %}
+        </div>
+
+        <!-- Site footer -->
+{{ (site.homeFooter if path == '/' else site.footer)|fragment(4)|safe }}
+      </div>
+    </div>
+    <div id="analytics" hidden></div>
+    {% if props %}
+
+    <!-- Tool settings -->
+    <script type="application/json" id="workspace-data">
+{{ props|tojson(indent=2)|indent(6, first=true) }}
+    </script>
+    {% endif %}
+    {% if schemas %}
+
+    <!-- Structured data -->
+    {% for schema in schemas %}
+    <script type="application/ld+json">
+{{ schema|tojson(indent=2)|indent(6, first=true) }}
+    </script>
+    {% endfor %}
+    {% endif %}
+  </body>
+</html>

@@ -25,11 +25,11 @@ export function OutputBox({ label, placeholder, value, onCopy, onDownload }: Out
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="sm" onClick={onCopy} disabled={!value}>
             <Copy className="h-4 w-4" />
-            {t("tool.copy")}
+            <span>{t("tool.copy")}</span>
           </Button>
           <Button type="button" variant="outline" size="sm" onClick={onDownload} disabled={!value}>
             <Download className="h-4 w-4" />
-            {t("tool.download")}
+            <span>{t("tool.download")}</span>
           </Button>
         </div>
       </div>
