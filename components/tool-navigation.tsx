@@ -81,7 +81,7 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
         <a href={tool.href} aria-current={current ? "page" : undefined}
           className="tool-nav-link" onClick={() => setMobileOpen(false)}>
           <svg aria-hidden="true" className="rail-icon"><use href={`/navigation-icons.svg#${tool.iconName}`} /></svg>
-          {tool.name}
+          <span>{tool.name}</span>
         </a>
         <button
           type="button"
@@ -111,12 +111,13 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
       <button type="button" className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold lg:hidden"
         aria-expanded={mobileOpen} aria-controls="tool-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
         <List className="h-4 w-4" aria-hidden="true" />
-        {t("home.sidebar")}
+        <span>{t("home.sidebar")}</span>
         <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
       </button>
       <nav id="tool-navigation" aria-label={t("home.sidebar")} className={`${mobileOpen ? "block" : "hidden"} p-3 lg:block`}>
         <a href="/" className="tool-nav-link" onClick={() => setMobileOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
-          <House className="h-4 w-4" aria-hidden="true" /> {t("nav.home")}
+          <House className="h-4 w-4" aria-hidden="true" />
+          <span>{t("nav.home")}</span>
         </a>
         {pins.length > 0 && (
           <section aria-label={t("nav.pinned")} className="my-2 border-b pb-2">
@@ -134,7 +135,7 @@ function NavigationPanel({ pathname, t, pins, togglePin }: {
           return (
             <details key={id} open>
               <summary className="tool-nav-link cursor-pointer list-none font-semibold">
-                {t(labels[id])}
+                <span>{t(labels[id])}</span>
                 <ChevronDown className="ml-auto h-4 w-4" aria-hidden="true" />
               </summary>
               <div className="ml-2 border-l pl-2">

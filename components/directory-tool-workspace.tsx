@@ -1407,11 +1407,11 @@ export function DirectoryToolWorkspace({ tool, unavailableReason }: { tool: Dire
                 <div className="col-span-full flex flex-wrap justify-center gap-3">
                   <Button type="button" variant="gradient" onClick={run} disabled={loading || Boolean(availabilityNote)}>
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-                    {loading ? t("online.running") : t("online.runTool")}
+                    <span>{loading ? t("online.running") : t("online.runTool")}</span>
                   </Button>
                   <Button type="button" variant="outline" onClick={clearAll}>
                     <Trash2 className="h-4 w-4" />
-                    {t("online.clear")}
+                    <span>{t("online.clear")}</span>
                   </Button>
                 </div>
               </div>
@@ -1504,11 +1504,11 @@ export function DirectoryToolWorkspace({ tool, unavailableReason }: { tool: Dire
               <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" disabled={resultText === null} onClick={copy}>
                   <Copy className="h-4 w-4" />
-                  {t("online.copy")}
+                  <span>{t("online.copy")}</span>
                 </Button>
                 <Button type="button" variant="outline" size="sm" disabled={resultText === null} onClick={download}>
                   <Download className="h-4 w-4" />
-                  {t("tool.download")}
+                  <span>{t("tool.download")}</span>
                 </Button>
               </div>
             </div>
@@ -1526,11 +1526,11 @@ export function DirectoryToolWorkspace({ tool, unavailableReason }: { tool: Dire
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button type="button" variant="gradient" onClick={run} disabled={loading || Boolean(availabilityNote)}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-            {loading ? t("online.running") : t("online.runTool")}
+            <span>{loading ? t("online.running") : t("online.runTool")}</span>
           </Button>
           <Button type="button" variant="outline" onClick={clearAll}>
             <Trash2 className="h-4 w-4" />
-            {t("online.clear")}
+            <span>{t("online.clear")}</span>
           </Button>
         </div>
         </section>

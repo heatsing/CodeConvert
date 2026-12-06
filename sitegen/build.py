@@ -9,6 +9,8 @@ from xml.etree import ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from markup import indent_fragment
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
@@ -75,7 +77,8 @@ def build():
             redirects["/" + slug] = "/json-to-any?format=" + item["id"]
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.policies["json.dumps_kwargs"] = {"separators": (",", ":"), "sort_keys": False}
+    env.policies["json.dumps_kwargs"] = {"sort_keys": False}
+    env.filters["fragment"] = indent_fragment
     env.globals["how_heading"] = how_heading
     template = env.get_template("page.html")
     sitemap, paths = [], set()

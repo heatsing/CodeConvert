@@ -186,11 +186,11 @@ export function ToolLayout({ tool }: ToolLayoutProps) {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Button type="button" variant="gradient" onClick={runTool} disabled={loading}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-            {loading ? t("tool.working") : tool.actionLabel}
+            <span>{loading ? t("tool.working") : tool.actionLabel}</span>
           </Button>
           <Button type="button" variant="outline" onClick={clearAll}>
             <Trash2 className="h-4 w-4" />
-            {t("tool.clear")}
+            <span>{t("tool.clear")}</span>
           </Button>
         </div>
       </section>

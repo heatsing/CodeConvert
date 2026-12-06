@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { categories, directoryTools, getCategoryId, getCategoryLabel } from "@/lib/home-tools";
 import { isDiscoverableTool } from "@/lib/tool-capabilities";
 import { useI18n } from "@/lib/i18n";
@@ -42,18 +41,20 @@ function localizedCategoryLabel(category: string, t: (key: string) => string) {
 }
 
 function ToolTile({ tool }: { tool: (typeof directoryTools)[number] }) {
-  const Icon = toolIcons[tool.iconName];
-
   return (
     <a href={tool.href} className="directory-row group">
       <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${tool.accent}`}>
-        <Icon className="h-4 w-4" aria-hidden="true" />
+        <svg aria-hidden="true" className="rail-icon">
+          <use href={`/navigation-icons.svg#${tool.iconName}`} />
+        </svg>
       </span>
       <span className="min-w-0">
         <span className="block font-semibold text-slate-950">{tool.name}</span>
         <span className="block text-xs leading-5 text-slate-500">{tool.description}</span>
       </span>
-      <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-slate-400 group-hover:text-orange-700" aria-hidden="true" />
+      <svg aria-hidden="true" className="rail-icon ml-auto text-slate-400 group-hover:text-orange-700">
+        <use href="/navigation-icons.svg#arrow-up-right" />
+      </svg>
     </a>
   );
 }
