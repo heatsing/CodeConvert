@@ -42,7 +42,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "saxes": "^6.0.0",
-    "tailwind-merge": "^2.6.0",
+    "tailwind-merge": "^3.7.3",
     "terser": "5.51.4",
     "turndown": "^7.2.5",
     "xml-formatter": "^3.7.1",
